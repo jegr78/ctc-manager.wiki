@@ -1,0 +1,84 @@
+# Features
+
+## Seasons
+
+- **League format:** Traditional league with all teams competing across matchdays
+- **Swiss format:** Swiss-system tournament with automatic pairing (see [Swiss Pairing](#swiss-pairing))
+- Each season has a pool of eligible cars and tracks
+- Season drivers are assigned to teams per season via `SeasonDriver`
+
+## Matchdays
+
+- A season is divided into matchdays (race days)
+- Each matchday contains one or more races
+- Matchday lineups define which drivers from each team compete
+
+## Races and Results
+
+- Each race is linked to a track and optionally to cars
+- Race results record per driver: finishing position, qualifying position, fastest lap flag
+- Scoring is automatic based on the [scoring table](Architecture#scoring-system):
+  - **Race points:** 20, 17, 14, 12, 10, 8, 7, 6, 5, 4, 3, 2 (positions 1-12)
+  - **Qualifying bonus:** 3, 2, 1 (top 3)
+  - **Fastest lap bonus:** 2 points
+- Race attachments: upload files or add links (replays, screenshots, etc.)
+
+## Teams and Sub-Teams
+
+- Teams can have a parent-child hierarchy (e.g., "CTC Alpha" and "CTC Bravo" under "CTC")
+- Sub-teams allow organizing larger communities into competitive units
+- Each team competes as a unit in matchdays and playoffs
+
+## Matchday Lineups
+
+- Define which season drivers represent their team on a specific matchday
+- Supports roster rotation across matchdays
+
+## Drivers
+
+- Identified by **PSN ID** (PlayStation Network) and an optional nickname
+- Assigned to teams per season via `SeasonDriver`
+- Driver profiles track participation across seasons
+
+## Standings and Rankings
+
+### Season Standings
+- Calculated from aggregated race results per team
+- Updated automatically after each race result import
+
+### All-Time Driver Rankings
+- Cross-season rankings based on cumulative driver performance
+- Managed by `DriverRankingService`
+
+### Buchholz Tiebreaker (Swiss Format)
+- When teams are tied on points in Swiss format seasons, the Buchholz score (sum of opponents' points) is used as a tiebreaker
+
+## Playoffs
+
+- Support for **4-team** or **8-team** brackets
+- **Best-of-legs** format: each matchup consists of multiple legs (races)
+- Bracket structure:
+  - 8 teams: Round of 8 -> Quarterfinals -> Semifinals -> Final
+  - 4 teams: Semifinals -> Final
+- Bracket visualization in the admin UI
+- Playoff results can be imported via the data import flow
+
+## Swiss Pairing
+
+- Automatic round generation via `SwissPairingService`
+- Pairs teams with similar point totals
+- **Rematch avoidance:** teams that already faced each other are not paired again
+- Generates balanced matchups for fair competition
+
+## Cars and Tracks
+
+- **Master data:** Full GT7 car and track catalog (importable via [GT7 Sync](GT7-Sync))
+- **Season pools:** Each season defines which cars and tracks are eligible
+- **Image upload:** Car and track images stored locally
+- Cars linked to race results, tracks linked to races
+
+## Race Attachments
+
+- Attach files (screenshots, replays) or links (YouTube, Twitch) to any race
+- Two attachment types: `FILE` (uploaded) and `LINK` (URL reference)
+- Managed via `FileStorageService`

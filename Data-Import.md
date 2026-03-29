@@ -1,0 +1,97 @@
+# Data Import
+
+The data import system allows importing race results from CSV files or Google Sheets scorecards.
+
+## Import Flow
+
+```
+Select Season
+  → Select Matchday (or create inline)
+    → Select Import Type (Regular / Playoff)
+      → Select Source (CSV / Google Sheets)
+        → Upload/Configure
+          → Preview results
+            → Execute import
+```
+
+## CSV Import
+
+### Supported Format
+
+| Column | Description | Example |
+|--------|-------------|---------|
+| Team | Team name | CTC Alpha |
+| PSN ID | Driver's PlayStation Network ID | RacerX_99 |
+| Position | Finishing position (1-based) | 3 |
+| Quali | Qualifying position (1-based) | 1 |
+| FL | Fastest lap flag (1 = yes, 0 = no) | 0 |
+
+### Supported Separators
+
+- Comma (`,`)
+- Semicolon (`;`)
+- Tab
+
+### Example CSV
+
+```csv
+Team,PSN ID,Position,Quali,FL
+CTC Alpha,RacerX_99,1,2,1
+CTC Alpha,SpeedDemon,4,1,0
+CTC Bravo,NightRider,2,3,0
+CTC Bravo,TurboKing,3,4,0
+```
+
+## Google Sheets Import
+
+### Scorecard Format
+
+The Google Sheets scorecard uses a two-team-block layout with a variable number of drivers per team:
+
+```
+| Team A Name |          |       |    |    |
+| PSN ID      | Position | Quali | FL |    |
+| Driver1     | 1        | 2     | 1  |    |
+| Driver2     | 4        | 1     | 0  |    |
+|             |          |       |    |    |
+| Team B Name |          |       |    |    |
+| PSN ID      | Position | Quali | FL |    |
+| Driver3     | 2        | 3     | 0  |    |
+| Driver4     | 3        | 4     | 0  |    |
+```
+
+### Service Account Setup
+
+1. **Create a Google Cloud project** in the [Google Cloud Console](https://console.cloud.google.com/)
+2. **Enable the Google Sheets API** (APIs & Services -> Library -> Google Sheets API)
+3. **Create a Service Account** (APIs & Services -> Credentials -> Create Credentials -> Service Account)
+4. **Download the JSON key file** and configure its path in application properties
+5. **Share the spreadsheet** with the service account email address (read access)
+
+### URL Input
+
+Paste the full Google Sheets URL. The system extracts the spreadsheet ID and reads the scorecard via the Sheets API v4.
+
+## Fuzzy Driver Matching
+
+When importing results, the system matches PSN IDs to existing drivers using a multi-step strategy:
+
+| Step | Method | Match Condition |
+|------|--------|----------------|
+| 1 | Exact match | PSN ID matches exactly |
+| 2 | Case-insensitive | PSN ID matches ignoring case |
+| 3 | Levenshtein distance | Similarity >= 80% |
+| 4 | New driver | No match found, creates a new driver record |
+
+This is handled by `DriverMatchingService` and ensures robust imports even with minor typos in PSN IDs.
+
+## Playoff Import
+
+- Select "Playoff" as the import type
+- Choose the target playoff round and matchup
+- Same CSV/Sheets format as regular imports
+- Results are linked to the playoff matchup instead of a regular matchday
+
+## Matchday Inline Creation
+
+The matchday dropdown in the import form supports creating a new matchday directly without leaving the import flow. This allows quick imports when the matchday does not yet exist.
