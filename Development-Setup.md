@@ -8,6 +8,44 @@
 | Maven | 3.9+ (or use included `mvnw` wrapper) |
 | Docker | Optional, for local/production deployment |
 | `gh` CLI | For GitHub PR workflow |
+| Playwright Chromium | For team card generation and E2E tests |
+
+## Playwright Setup
+
+Team card generation and E2E tests require a local Chromium browser managed by Playwright.
+
+### Install Chromium (all platforms)
+
+```bash
+./mvnw exec:java -Dexec.mainClass=com.microsoft.playwright.CLI -Dexec.args="install chromium"
+```
+
+The Chromium binary is downloaded to the platform-specific cache:
+
+| Platform | Cache Location |
+| -------- | -------------- |
+| macOS | `~/Library/Caches/ms-playwright/` |
+| Linux | `~/.cache/ms-playwright/` |
+| Windows | `%LOCALAPPDATA%\ms-playwright\` |
+
+### Linux: Additional OS Dependencies
+
+On Linux (Debian/Ubuntu), Chromium requires native shared libraries. Install them via Playwright or manually:
+
+```bash
+# Via Playwright (recommended — installs exactly what's needed)
+./mvnw exec:java -Dexec.mainClass=com.microsoft.playwright.CLI -Dexec.args="install-deps chromium"
+
+# Or manually (Debian/Ubuntu)
+sudo apt-get install -y libnss3 libatk-bridge2.0-0 libdrm2 libxkbcommon0 \
+    libgbm1 libpango-1.0-0 libcairo2 libasound2t64 libxshmfence1
+```
+
+macOS and Windows include these libraries natively — no extra setup needed.
+
+### Docker
+
+The Dockerfile installs Chromium automatically during the image build. No manual setup required.
 
 ## Running the Application
 

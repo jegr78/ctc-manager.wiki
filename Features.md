@@ -28,6 +28,19 @@
 - Teams can have a parent-child hierarchy (e.g., "CTC Alpha" and "CTC Bravo" under "CTC")
 - Sub-teams allow organizing larger communities into competitive units
 - Each team competes as a unit in matchdays and playoffs
+- **Brand Colors:** Primary, secondary, and accent color per team (Color Picker + Hex input)
+- **Logo Upload:** Team logo stored via `FileStorageService`
+- **SeasonTeam:** Per-season team data (rating, optional color/logo overrides)
+- Sub-teams inherit colors and logo from their parent team via `getEffective*()` fallback
+
+## Team Cards
+
+- Generate 1080x1920px team card PNGs (Instagram Story format) from the admin UI
+- **Design:** Gradient Fade — vertical gradient with team colors, rating circle, logo, points, and W-L-D record
+- **Tool page** at `/admin/tools/team-cards`: season selector, card gallery with thumbnails, single/batch generation, PNG download, ZIP download
+- **Rendering:** Thymeleaf HTML template → Playwright headless Chromium screenshot
+- **Data sources:** Rating from `SeasonTeam`, points and record from `StandingsService`, colors/logo via `getEffective*()` fallback chain (SeasonTeam → Team → Parent Team)
+- Requires Chromium installed via Playwright (see [Development Setup](Development-Setup#playwright-setup))
 
 ## Matchday Lineups
 
