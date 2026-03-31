@@ -17,7 +17,7 @@
 ## Package Structure
 
 ```
-de.ctc
+org.ctc
 ├── admin
 │   ├── controller      # Admin CRUD controllers (Season, Matchday, Race, Team, Driver, ...)
 │   └── dto             # Form and display DTOs (CarForm, RaceForm, RaceResultForm, ...)
