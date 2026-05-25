@@ -13,6 +13,7 @@ CTC Manager is a Spring Boot 4.x administration application for managing a Gran 
 | [Features](Features) | Seasons, races, teams, drivers, standings, playoffs, Swiss pairing |
 | [Data Import](Data-Import) | CSV and Google Sheets import, fuzzy driver matching |
 | [Backup & Restore](Backup-and-Restore) | Database export/import, schema versioning, recovery |
+| [Discord Integration](Discord-Integration) | Per-match channels, 11 structured post types, forum threads, auto-edit, pre-flight gates |
 | [GT7 Sync](GT7-Sync) | Car and track scraping from gran-turismo.com |
 | [Static Site Generation](Static-Site-Generation) | GitHub Pages output, generated pages |
 | [Docker](Docker) | Local and production Docker Compose setups |
