@@ -80,7 +80,9 @@ The production profile (`SPRING_PROFILES_ACTIVE=prod`) reads database connection
 | Volume | Mount Point | Purpose |
 |--------|-------------|---------|
 | `ctc-db-data` | `/var/lib/mysql` | MariaDB data persistence (local only) |
-| `ctc-uploads` | `/app/uploads` | Uploaded files (car/track images, attachments) |
-| `ctc-site-output` | `/app/ctc-site-output` | Generated static site output |
+| `ctc-data` | `/app/data` | `uploads/` (car/track images, attachments, custom graphic templates), `site/` (generated static site), `backup-staging/`, `import-backups/` (pre-import recovery archives) |
+| `ctc-logs` | `/app/logs` | Log files |
 
-All volumes are Docker named volumes, persisted across container restarts.
+All volumes are Docker named volumes, persisted across container restarts and recreation. The `docker` and `prod` profiles point `app.upload-dir`, `ctc.site.output-dir`, `app.backup.staging-dir` and `app.backup.import-backups-dir` below `/app/data`. The uploads directory is deliberately not a mount root: a backup import replaces it by renaming it next to the recovery archive.
+
+Upgrading from the earlier layout (`ctc-uploads`, `ctc-site-output`) needs a one-time copy of the uploads. The commands are in the README section "Docker".

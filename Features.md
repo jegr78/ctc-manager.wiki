@@ -104,7 +104,7 @@
 - **Export:** streaming ZIP download (`ctc-backup-<ISO-instant>.zip`) with `manifest.json` (schema version + per-table row counts) + `data/<entity>.json` + `uploads/`
 - **Import:** preview screen with row-count diff and schema-version check; replace-all transaction — database is only touched after explicit confirmation
 - **Schema-version gate:** strict-equality check rejects mismatched backups with HTTP 400 before any DB write — guards against catastrophic cross-version data loss
-- **Auto-backup-before-import:** every import is preceded by an automatic ZIP at `data/.import-backups/<timestamp>/auto-backup-before-import.zip`, retained for 24 hours along with the previous `uploads-old/` tree
+- **Auto-backup-before-import:** every import is preceded by an automatic ZIP at `<import-backups-dir>/<timestamp>/auto-backup-before-import.zip`, retained for 24 hours along with the previous `uploads-old/` tree
 - **Import lock:** while an import runs, every admin page shows a yellow read-only banner; concurrent writes are rejected with HTTP 503
 - **Audit log:** every import is recorded in the `data_import_audit` table
 - Operator runbook for manual recovery: [`docs/operations/import-runbook.md`](https://github.com/jegr78/ctc-manager/blob/master/docs/operations/import-runbook.md)

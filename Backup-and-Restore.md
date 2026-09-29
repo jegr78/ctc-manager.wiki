@@ -10,7 +10,7 @@ CTC Manager v1.10 ships a full database backup/restore feature for admins. A bac
 database atomically — schema-version-gated to prevent catastrophic data loss across major versions.
 
 The feature lives at `/admin/backup`. Every import is preceded by an automatic backup-before-import
-ZIP stored at `data/.import-backups/<timestamp>/` for 24-hour manual recovery.
+ZIP stored at `<import-backups-dir>/<timestamp>/` for 24-hour manual recovery.
 
 ## Export
 
@@ -33,7 +33,7 @@ ZIP stored at `data/.import-backups/<timestamp>/` for 24-hour manual recovery.
    indicator, and the upload-file count. The database is NOT touched until you confirm.
 3. Check the **I understand** confirmation and click **Execute Import**. The entire database is
    wiped and replaced inside a single transaction. The previous `uploads/` tree is preserved at
-   `data/.import-backups/<timestamp>/uploads-old/` for 24-hour manual recovery.
+   `<import-backups-dir>/<timestamp>/uploads-old/` for 24-hour manual recovery.
 
 While an import is in flight, every admin page shows a yellow read-only banner; any write attempt
 on another admin page is rejected with HTTP 503 until the import completes.
@@ -54,9 +54,10 @@ catastrophic-data-loss guard for v1.x; cross-version migration is a future featu
 
 If an import fails or you need to revert to the pre-import state:
 
-1. The pre-import automatic backup is at `data/.import-backups/<timestamp>/auto-backup-before-import.zip`.
-2. The previous `uploads/` tree is at `data/.import-backups/<timestamp>/uploads-old/`.
-3. Both are retained for 24 hours. Step-by-step recovery is documented in the operator runbook:
+1. The pre-import automatic backup is at `<import-backups-dir>/<timestamp>/auto-backup-before-import.zip`.
+2. The previous `uploads/` tree is at `<import-backups-dir>/<timestamp>/uploads-old/`.
+3. `<import-backups-dir>` is `data/<profile>/import-backups/` on a host JVM and `/app/data/import-backups/` (volume `ctc-data`) in a container.
+4. Both are retained for 24 hours. Step-by-step recovery is documented in the operator runbook:
 
 [`docs/operations/import-runbook.md`](https://github.com/jegr78/ctc-manager/blob/master/docs/operations/import-runbook.md)
 

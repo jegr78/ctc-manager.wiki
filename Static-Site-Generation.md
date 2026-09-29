@@ -31,7 +31,7 @@ The output directory is configurable. Default location:
 ~/ctc-site-output
 ```
 
-In Docker deployments, this is mapped to a named volume (`ctc-site-output`) for persistence.
+In Docker deployments, the output goes to `/app/data/site` inside the `ctc-data` named volume.
 
 ## Triggering Generation
 
