@@ -95,6 +95,7 @@
 - Automatic round generation via `SwissPairingService`
 - Pairs teams with similar point totals
 - **Rematch avoidance:** teams that already faced each other are not paired again
+- The next round needs an outcome for every pairing of the current one: a bye, a walkover, results or a score. A walkover pairing shows `w/o` and takes no quick score
 - Generates balanced matchups for fair competition
 
 ## Cars and Tracks
