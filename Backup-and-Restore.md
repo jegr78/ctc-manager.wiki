@@ -10,7 +10,7 @@ CTC Manager v1.10 ships a full database backup/restore feature for admins. A bac
 database atomically — schema-version-gated to prevent catastrophic data loss across major versions.
 
 The feature lives at `/admin/backup`. Every import is preceded by an automatic backup-before-import
-ZIP stored at `<import-backups-dir>/<timestamp>/` for 24-hour manual recovery.
+ZIP stored at `<import-backups-dir>/<timestamp>/` for 24-hour manual recovery. The directory name is the import time plus the first eight characters of the audit id, so two imports in the same second keep separate archives.
 
 ## Export
 
