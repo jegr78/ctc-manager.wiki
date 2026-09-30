@@ -76,6 +76,10 @@
   - 4 teams: Semifinals -> Final
 - Bracket visualization in the admin UI
 - Playoff results can be imported via the data import flow
+- **Winner rules:** auto-determine needs results for every scheduled leg. A manual winner who does not lead on points after every leg (early completion, tie, adjudication) needs a reason, which the matchup shows. Race points stay unchanged
+- **Decided matchups are locked:** results, lineups, legs and imports of a matchup with a winner are rejected until it is reopened
+- **Reopening** needs a reason and is blocked while a later matchup has results or a winner. It removes the advancement into the next round and the revoked team's lineups there, and keeps schedules and results. Every decision and reopening is kept in the matchup's decision history
+- **Seeding freezes** once any matchup has results or a winner
 
 ## Swiss Pairing
 
