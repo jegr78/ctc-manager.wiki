@@ -18,6 +18,10 @@ Execute is all or nothing. A parse error in any row, an unknown team, an existin
 **Overwrite**, a driver that cannot be assigned, or a matchday of another season rejects the whole import. The message lists every
 detected error and the database stays unchanged, including races an overwrite would have replaced.
 
+Imported results are scored with the points table of their matchday's phase. A playoff import that
+names its matchday by label finds or creates that matchday in the playoff phase, so its legs are
+scored and ranked as playoff races. A phase without a race scoring rejects the import.
+
 ## CSV Import
 
 ### Supported Format
