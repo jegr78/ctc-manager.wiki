@@ -15,7 +15,7 @@ Select Season
 ```
 
 Execute is all or nothing. A parse error in any row, an unknown team, an existing match without
-**Overwrite**, or a driver that cannot be assigned rejects the whole import. The message lists every
+**Overwrite**, a driver that cannot be assigned, or a matchday of another season rejects the whole import. The message lists every
 detected error and the database stays unchanged, including races an overwrite would have replaced.
 
 ## CSV Import
