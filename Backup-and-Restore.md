@@ -38,6 +38,10 @@ ZIP stored at `<import-backups-dir>/<timestamp>/` for 24-hour manual recovery.
 While an import is in flight, every admin page shows a yellow read-only banner; any write attempt
 on another admin page is rejected with HTTP 503 until the import completes.
 
+A save that started before the import finishes first: the import waits up to 30 seconds
+(`app.backup.writer-drain-timeout`) for such requests. If one is still running after that, the import
+aborts before the auto-backup and before any table or upload changes, and asks you to try again.
+
 ![Read-only banner during import](https://raw.githubusercontent.com/jegr78/ctc-manager/master/.screenshots/77/03-import-banner.png)
 
 ## Schema Version
