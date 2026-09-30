@@ -22,6 +22,11 @@ Imported results are scored with the points table of their matchday's phase. A p
 names its matchday by label finds or creates that matchday in the playoff phase, so its legs are
 scored and ranked as playoff races. A phase without a race scoring rejects the import.
 
+Scorecards of the same two teams on one matchday form one pairing, whichever team block comes first.
+The first leg decides the pairing's home team; a later leg that lists the teams the other way round is
+stored as a reversed leg. A re-import in either block order counts as the existing pairing, both for the
+duplicate warning and for **Overwrite**.
+
 ## CSV Import
 
 ### Supported Format
