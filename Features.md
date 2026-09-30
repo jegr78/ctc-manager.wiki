@@ -60,6 +60,12 @@
 - Updated automatically after each race result import
 - Deleting a race, clearing its results, removing a scored guest from a lineup or merging drivers re-sums the match from its remaining legs. A match without any scored leg counts as unplayed again, not as a 0:0 draw
 
+### All-Time Team Standings
+- Sum every phase of every season: regular, placement and playoff
+- A playoff matchup counts once it has a winner, as one game however many legs it had. The winner gets the playoff phase's win points and the loser its loss points. Points for and against are the summed race points of all legs
+- A bye is a win with 0:0 race points. A walkover credits the regular walkover score once and gives the forfeiting team no match points
+- A running or reopened matchup does not count
+
 ### All-Time Driver Rankings
 - Cross-season rankings based on cumulative driver performance
 - Managed by `DriverRankingService`
@@ -80,6 +86,8 @@
 - **Decided matchups are locked:** results, lineups, legs and imports of a matchup with a winner are rejected until it is reopened
 - **Reopening** needs a reason and is blocked while a later matchup has results or a winner. It removes the advancement into the next round and the revoked team's lineups there, and keeps schedules and results. Every decision and reopening is kept in the matchup's decision history
 - **Seeding freezes** once any matchup has results or a winner
+- **Bye:** a matchup with a single team and no legs can advance that team on a bye. It is rejected while an earlier matchup still feeds the open slot
+- **Walkover:** a matchup with both teams and no results can be decided for the opponent of the team that forfeits. Reopening clears the bye or walkover
 
 ## Swiss Pairing
 
