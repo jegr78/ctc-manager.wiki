@@ -6,6 +6,7 @@
 - **Swiss format:** Swiss-system tournament with automatic pairing (see [Swiss Pairing](#swiss-pairing))
 - Each season has a pool of eligible cars and tracks
 - Season drivers are assigned to teams per season via `SeasonDriver`
+- A team can leave a season once it holds no place in any of the season's phases and nothing in the season references it: no match, lineup, season driver, playoff place or team replacement. Other teams do not block it. When the last sub-team leaves, its parent leaves too, unless the parent is still referenced
 
 ## Matchdays
 
