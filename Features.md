@@ -58,6 +58,7 @@
 ### Season Standings
 - Calculated from aggregated race results per team
 - Updated automatically after each race result import
+- Deleting a race, clearing its results, removing a scored guest from a lineup or merging drivers re-sums the match from its remaining legs. A match without any scored leg counts as unplayed again, not as a 0:0 draw
 
 ### All-Time Driver Rankings
 - Cross-season rankings based on cumulative driver performance
