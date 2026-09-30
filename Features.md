@@ -87,7 +87,7 @@
 - **Winner rules:** auto-determine needs results for every scheduled leg. A manual winner who does not lead on points after every leg (early completion, tie, adjudication) needs a reason, which the matchup shows. Race points stay unchanged
 - **Decided matchups are locked:** results, lineups, legs and imports of a matchup with a winner are rejected until it is reopened
 - **Reopening** needs a reason and is blocked while a later matchup has results or a winner. It removes the advancement into the next round and the revoked team's lineups there, and keeps schedules and results. Every decision and reopening is kept in the matchup's decision history
-- **Seeding freezes** once any matchup has results or a winner
+- **Seeding freezes** once any matchup has results or a winner, and the seeding page then becomes read-only. Before that, an empty slot is cleared on save, and an all-empty save removes the seed numbers
 - **Bye:** a matchup with a single team and no legs can advance that team on a bye. It is rejected while an earlier matchup still feeds the open slot
 - **Walkover:** a matchup with both teams and no results can be decided for the opponent of the team that forfeits. Reopening clears the bye or walkover
 
