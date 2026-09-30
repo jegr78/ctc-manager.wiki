@@ -95,6 +95,7 @@
 - Automatic round generation via `SwissPairingService`
 - Pairs teams with similar point totals
 - **Rematch avoidance:** teams that already faced each other are not paired again
+- Each pairing gets the phase's configured number of legs, every second leg with home and away reversed. A bye stays a single race
 - The next round needs an outcome for every pairing of the current one: a bye, a walkover, results or a score. A walkover pairing shows `w/o` and takes no quick score
 - Generates balanced matchups for fair competition
 
