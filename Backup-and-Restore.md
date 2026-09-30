@@ -42,13 +42,17 @@ on another admin page is rejected with HTTP 503 until the import completes.
 
 ## Schema Version
 
-The backup format carries a `schema_version` integer (currently `1`). If you upload a backup whose
-schema version does NOT match the running application's `SCHEMA_VERSION`, the import is rejected
-with HTTP 400 BEFORE any database write — no rollback necessary, the database is untouched.
+The backup format carries a `schema_version` integer (currently `2`). The import accepts versions
+`1` and `2` and rejects any other version BEFORE any database write.
+
+Every data file must hold exactly the rows the manifest announces for its table. A missing data file,
+a manifest-only archive or a changed row count rejects the backup at preview and again before the
+import wipes any table. The only permitted gap is a version `1` backup without the Discord tables,
+which that version did not export. The error names every table that does not match. An archive
+with two entries of the same name is rejected as unsafe.
 
 The schema version is bumped manually when the on-disk wire shape changes incompatibly (added /
-removed / renamed entity fields, FK changes). The strict-equality check is a deliberate
-catastrophic-data-loss guard for v1.x; cross-version migration is a future feature.
+removed / renamed entity fields, FK changes).
 
 ## Recovery
 
