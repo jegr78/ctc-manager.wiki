@@ -72,6 +72,7 @@
 
 ### Buchholz Tiebreaker (Swiss Format)
 - When teams are tied on points in Swiss format seasons, the Buchholz score (sum of opponents' points) is used as a tiebreaker
+- Only opponents from the same phase count, and in a group view only opponents from that group's matchdays. A placement or playoff match never changes a regular phase's Buchholz
 
 ## Playoffs
 
