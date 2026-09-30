@@ -22,6 +22,12 @@ Imported results are scored with the points table of their matchday's phase. A p
 names its matchday by label finds or creates that matchday in the playoff phase, so its legs are
 scored and ranked as playoff races. A phase without a race scoring rejects the import.
 
+The import also checks its target before it writes anything. A playoff matchup must belong to the
+selected season, and its two teams must be the teams on every scorecard. A selected matchday must lie in
+the matchup's playoff phase. A playoff matchday is only accepted together with its playoff matchup.
+Every scorecard of a playoff import lists exactly the matchup's two teams, and a sub-team counts for its
+parent team. **Overwrite** never replaces the legs of another playoff matchup on the same matchday.
+
 Scorecards of the same two teams on one matchday form one pairing, whichever team block comes first.
 The first leg decides the pairing's home team; a later leg that lists the teams the other way round is
 stored as a reversed leg. A re-import in either block order counts as the existing pairing, both for the
