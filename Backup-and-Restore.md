@@ -46,13 +46,13 @@ aborts before the auto-backup and before any table or upload changes, and asks y
 
 ## Schema Version
 
-The backup format carries a `schema_version` integer (currently `2`). The import accepts versions
-`1` and `2` and rejects any other version BEFORE any database write.
+The backup format carries a `schema_version` integer (currently `3`). The import accepts versions
+`1`, `2` and `3` and rejects any other version BEFORE any database write.
 
 Every data file must hold exactly the rows the manifest announces for its table. A missing data file,
 a manifest-only archive or a changed row count rejects the backup at preview and again before the
-import wipes any table. The only permitted gap is a version `1` backup without the Discord tables,
-which that version did not export. The error names every table that does not match. An archive
+import wipes any table. The only permitted gaps are tables an older version did not export: a version `1` backup has
+neither the Discord tables nor `site_slugs`, a version `2` backup has no `site_slugs`. The error names every table that does not match. An archive
 with two entries of the same name is rejected as unsafe.
 
 The schema version is bumped manually when the on-disk wire shape changes incompatibly (added /
