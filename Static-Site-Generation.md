@@ -23,6 +23,13 @@ CTC Manager generates a complete static HTML website from the current database s
 | **Playoff Brackets** | Visual bracket display for playoff tournaments |
 | **Archive** | Historical season data |
 
+## Profile URLs
+
+Team and driver profiles live at `season/<season>/team/<slug>.html` and `season/<season>/driver/<slug>.html`. The slug is derived from the team short name or PSN ID the first time a profile is generated and then stored, so it stays the same after a rename.
+
+- Names that slugify alike, such as `A_B` and `A-B`, get separate URLs. The profile that already had the URL keeps it, and the newer one gets a `-2`, `-3` suffix.
+- If several profiles shared one URL before slugs were stored, each of them gets a suffixed URL. The shared URL then shows a page linking to all of them, and the generation page lists every such URL as a warning.
+
 ## Output Directory
 
 The output directory is configurable. Default location:
