@@ -40,6 +40,7 @@
 - **Design:** Gradient Fade — vertical gradient with team colors, rating circle, logo, points, and W-L-D record
 - **Tool page** at `/admin/tools/team-cards`: season selector, card gallery with thumbnails, single/batch generation, PNG download, ZIP download
 - **Rendering:** Thymeleaf HTML template → Playwright headless Chromium screenshot
+- **Sandboxed renderer:** all graphics, custom templates included, render without JavaScript and without network access. Images and fonts must be embedded as `data:` URIs, and team names are HTML-escaped
 - **Data sources:** Rating from `SeasonTeam`, points and record from `StandingsService`, colors/logo via `getEffective*()` fallback chain (SeasonTeam → Team → Parent Team)
 - Requires Chromium installed via Playwright (see [Development Setup](Development-Setup#playwright-setup))
 
