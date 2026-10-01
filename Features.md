@@ -61,6 +61,7 @@
 - Calculated from aggregated race results per team
 - Updated automatically after each race result import
 - Deleting a race, clearing its results, removing a scored guest from a lineup or merging drivers re-sums the match from its remaining legs. A match without any scored leg counts as unplayed again, not as a 0:0 draw
+- A phase without match scoring still counts its games, wins, draws and losses but awards no match points. Without race scoring the phase accepts no race results; the results form says so
 
 ### All-Time Team Standings
 - Sum every phase of every season: regular, placement and playoff
