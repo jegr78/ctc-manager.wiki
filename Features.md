@@ -118,10 +118,10 @@
 
 > Available since v1.10. Detailed guide: [Backup & Restore](Backup-and-Restore).
 
-- Full database backup/restore at `/admin/backup` — captures all 24 operative entity tables and the `uploads/` tree into a single ZIP
+- Full database backup/restore at `/admin/backup` — captures all 27 entity tables and the `uploads/` tree into a single ZIP
 - **Export:** streaming ZIP download (`ctc-backup-<ISO-instant>.zip`) with `manifest.json` (schema version + per-table row counts) + `data/<entity>.json` + `uploads/`
 - **Import:** preview screen with row-count diff and schema-version check; replace-all transaction — database is only touched after explicit confirmation
-- **Schema-version gate:** strict-equality check rejects mismatched backups with HTTP 400 before any DB write — guards against catastrophic cross-version data loss
+- **Schema-version gate:** accepts schema versions 1, 2 and 3 and rejects any other version with HTTP 400 before any DB write
 - **Auto-backup-before-import:** every import is preceded by an automatic ZIP at `<import-backups-dir>/<timestamp>/auto-backup-before-import.zip`, retained for 24 hours along with the previous `uploads-old/` tree
 - **Import lock:** while an import runs, every admin page shows a yellow read-only banner; concurrent writes are rejected with HTTP 503
 - **Audit log:** every import is recorded in the `data_import_audit` table
