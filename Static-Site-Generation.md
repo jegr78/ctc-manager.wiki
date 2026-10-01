@@ -46,8 +46,9 @@ Site generation is triggered manually from the admin UI. The process:
 
 1. Navigate to the site generation page in the admin panel
 2. Click "Generate" to start the process
-3. All pages are rendered from current database state
-4. Output files are written to the configured directory
+3. All pages are rendered from current database state into a staging directory next to the output directory
+4. Only a complete site replaces the output directory. If generation fails, the previously generated site stays in place, and the error is shown
+5. A second generation started while one is running is rejected. Start it again when the first has finished
 
 ## GitHub Pages Hosting
 
