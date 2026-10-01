@@ -108,6 +108,13 @@
 - **Image upload:** Car and track images stored locally
 - Cars linked to race results, tracks linked to races
 
+## Data Audit
+
+Detailed guide: [Data Audit](Data-Audit).
+
+- Read-only check at `/admin/data-audit` for stale aggregates, duplicate or reversed pairings, phase and group inconsistencies, succession problems, playoff decisions and advancement, and ambiguous public URLs
+- Every finding carries its evidence and a proposed correction, marked as reconstructible, needing a decision, or not inferable
+
 ## Race Attachments
 
 - Attach files (screenshots, replays) or links (YouTube, Twitch) to any race
