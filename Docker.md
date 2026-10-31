@@ -118,3 +118,13 @@ Follow the [deployment runbook](https://github.com/jegr78/ctc-manager/blob/maste
 for protected configuration and commands. [Issue294](https://github.com/jegr78/ctc-manager/issues/294)
 tracks host provisioning, complete recovery, updates, scheduled backups, migration and Pages.
 The recipe alone does not mean that the real source data has already been migrated.
+
+### Dedicated CachyOS host and private ingress
+
+Run `bash deploy/setup-host.sh --check --backup-uuid UUID` as the host operator from verified operator-owned source. Check is read-only. Use `--apply` to create or validate the dedicated ctc-manager account, private installation/backup paths and rootless Docker user service with lingering.
+
+Setup verifies unique non-root UID/GID values, subordinate IDs, private ownership, cgroup memory support, the expected mounted backup device and free ports. It refuses a different existing Docker unit or an ambiguous deployment lock. It never stops system Docker or changes courtside's subordinate IDs.
+
+The private endpoint is https://jegr-linux-box.taile09c97.ts.net:9443, proxying loopback 9092. Application management uses the existing single-admin Basic authentication. CTC has no Funnel route or SQL host port. Existing courtside 443 Funnel and Mailpit 8443 settings remain intact. Repeating setup validates the existing route.
+
+The Tailnet owner manages grants and node-key expiry in the Tailscale admin console. Host setup changes no shared access policy and stores no node auth key. See the [host setup guide](https://github.com/jegr78/ctc-manager/blob/master/deploy/guides/host.md) for prerequisites, verification and CTC-only removal steps. Backup, recovery and Mac cutover remain separate deployment tasks.
