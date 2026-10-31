@@ -163,4 +163,6 @@ The Dependency Security workflow submits the resolved Maven dependency graph, in
 
 The production MariaDB reference includes a version tag and immutable digest so Renovate can propose database updates. Deployment still selects an exact release. Database-major transitions require an explicit migration procedure.
 
-The first successful graph submission on2026-10-31 increased the recorded Maven inventory from50 to197 packages. Both the trusted push and manual Dependency Security runs passed. GitHub reported no open Dependabot alerts after submission.
+The first successful graph submission on 2026-10-31 increased the recorded Maven inventory from 50 to 197 packages. Both the trusted push and manual Dependency Security runs passed. GitHub reported no open Dependabot alerts after submission.
+
+The first separate manual CodeQL scan passed with the all-open HIGH/CRITICAL gate. Run it after an active push analysis finishes because both share the same workflow concurrency group.
