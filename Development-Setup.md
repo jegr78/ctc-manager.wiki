@@ -152,3 +152,13 @@ When adding a new feature, update all relevant documentation:
 1. **CLAUDE.md** -- Project instructions for AI-assisted development
 2. **README.md** -- User-facing project overview
 3. **Wiki** -- Detailed documentation pages (this wiki)
+
+## Daily dependency and security checks
+
+Renovate may propose updates every day, including major versions. It has no hourly or concurrent PR limits and requires no dashboard approval for majors. Major upgrades remain reviewed PRs. Existing patch automerge requires successful checks. The hosted Renovate service controls actual execution times.
+
+CodeQL runs daily at 02:00 UTC. Scheduled and manual scans fail for any open, undismissed HIGH or CRITICAL finding. Push and PR scans retain their new-finding baseline checks. API failures fail the gate.
+
+The Dependency Security workflow submits the resolved Maven dependency graph, including transitive libraries, to GitHub after relevant trusted master pushes and daily at 01:30 UTC. Dependabot alerts and security updates use that graph. Renovate OSV checks supplement it for supported direct Maven dependencies.
+
+The production MariaDB reference includes a version tag and immutable digest so Renovate can propose database updates. Deployment still selects an exact release. Database-major transitions require an explicit migration procedure.
