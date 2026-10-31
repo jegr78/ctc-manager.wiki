@@ -19,7 +19,7 @@ docker compose build             # Build image only
 | Service | Image | Port (host:container) | Description |
 |---------|-------|----------------------|-------------|
 | `app` | Built from Dockerfile | 8080:8080 | CTC Manager application |
-| `db` | `mariadb:11` | 3307:3306 | MariaDB database |
+| `db` | `mariadb:13` | 3307:3306 | MariaDB database |
 
 ### Configuration
 
@@ -86,3 +86,35 @@ The production profile (`SPRING_PROFILES_ACTIVE=prod`) reads database connection
 All volumes are Docker named volumes, persisted across container restarts and recreation. The `docker` and `prod` profiles point `app.upload-dir`, `ctc.site.output-dir`, `app.backup.staging-dir` and `app.backup.import-backups-dir` below `/app/data`. The uploads directory is deliberately not a mount root: a backup import replaces it by renaming it next to the recovery archive.
 
 Upgrading from the earlier layout (`ctc-uploads`, `ctc-site-output`) needs a one-time copy of the uploads. The commands are in the README section "Docker".
+
+## Permanent private deployment
+
+The production recipe under [deploy/](https://github.com/jegr78/ctc-manager/tree/master/deploy)
+is separate from the local and external-database recipes above. It runs authenticated prod
+and MariaDB under a dedicated rootless Docker user. It publishes only loopback 9092 and no SQL
+port. The host setup adds Tailnet-only HTTPS 9443 without changing courtside's routes.
+
+Use the versioned release deployment archive and its checksum inventory. App and database
+images are selected by immutable digest. The launcher refuses unowned configuration, exposed
+secrets, a foreign/rootful Docker socket or missing memory enforcement. Google credentials
+stay private on the host; a networkless helper creates the app's read-only credential volume.
+
+```sh
+/srv/ctc-manager/current/ctc-manager --directory /srv/ctc-manager doctor
+/srv/ctc-manager/current/ctc-manager --directory /srv/ctc-manager up
+/srv/ctc-manager/current/ctc-manager --directory /srv/ctc-manager status
+/srv/ctc-manager/current/ctc-manager --directory /srv/ctc-manager stop
+```
+
+The app uses a 2 GiB limit, MariaDB 1 GiB, and the JVM heap at most half the app allowance.
+The JVM timezone is Europe/Berlin. Both console and application file logs rotate. Image builds
+install matching Playwright dependencies and prove a non-root Chromium screenshot.
+
+Mutations share an installation lock and record operation state. An ambiguous stale lock
+requires reconciliation. Do not delete data or restart unrelated services to repair it.
+The production stack preserves database, application data and logs when containers are recreated.
+
+Follow the [deployment runbook](https://github.com/jegr78/ctc-manager/blob/master/deploy/README.md)
+for protected configuration and commands. [Issue294](https://github.com/jegr78/ctc-manager/issues/294)
+tracks host provisioning, complete recovery, updates, scheduled backups, migration and Pages.
+The recipe alone does not mean that the real source data has already been migrated.
