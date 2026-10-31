@@ -162,3 +162,5 @@ CodeQL runs daily at 02:00 UTC. Scheduled and manual scans fail for any open, un
 The Dependency Security workflow submits the resolved Maven dependency graph, including transitive libraries, to GitHub after relevant trusted master pushes and daily at 01:30 UTC. Dependabot alerts and security updates use that graph. Renovate OSV checks supplement it for supported direct Maven dependencies.
 
 The production MariaDB reference includes a version tag and immutable digest so Renovate can propose database updates. Deployment still selects an exact release. Database-major transitions require an explicit migration procedure.
+
+The first successful graph submission on2026-10-31 increased the recorded Maven inventory from50 to197 packages. Both the trusted push and manual Dependency Security runs passed. GitHub reported no open Dependabot alerts after submission.
