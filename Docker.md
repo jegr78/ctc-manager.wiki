@@ -140,3 +140,21 @@ Live `restore` requires this installation's ID and an unused `recovery-` storage
 The final filesystem flush runs as the application owner, so restored mode-0700 directories stay private without adding filesystem access bypass capabilities. Docker CI verifies private-root ownership, exact file contents, credential access and propagation of a real syncfs I/O error. Release verification explicitly installs the selected Playwright Chromium before testing, including resumed releases.
 
 Native qualification restored synthetic domain data and a generated team card. The separate Mac cutover remains tracked by [issue #300](https://github.com/jegr78/ctc-manager/issues/300). Backups and recovery tooling alone do not mean that real source data has already been migrated.
+
+## Exact release updates
+
+The private deployment launcher supports `update-check --release VERSION` and
+`update --release VERSION`. Both select one published GitHub release, verify its deployment
+archive and immutable images, and reject an incompatible database major or app ownership.
+Create the initial complete backup first so the installation has its canonical identity.
+
+An update holds the shared installation lock and keeps the application continuously stopped
+from its final backup through isolated restore proof and activation. The candidate first starts
+with integrations paused. A pre-activation failure can resume the unchanged source. A failure
+after possible migrations stops the candidate and requires the complete pre-update unit in
+fresh storage; it never starts the old image against a possibly migrated database.
+
+Keep `state/protected-recovery.json`, its protected unit and referenced releases. The matching
+trusted installed management tools restore older units and switch `current` consistently.
+Inspect unresolved update/operation journals before any retry. No automatic update timer is
+installed. See the [update runbook](https://github.com/jegr78/ctc-manager/blob/master/deploy/guides/updates.md).
