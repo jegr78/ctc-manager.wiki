@@ -22,7 +22,7 @@ Each finding has four columns:
 
 | Column | Content |
 | ------ | ------- |
-| Record | The affected match, leg, matchday, roster place, team, playoff matchup or URL, with its id |
+| Record | The affected car, match, leg, matchday, roster place, team, playoff matchup or URL, with its id |
 | Resolution | How the correction can be found (see below) |
 | Evidence | The stored values that contradict each other |
 | Proposed correction | What a later, reviewed repair would change |
@@ -47,6 +47,8 @@ Resolutions:
 | Succession collisions and cycles | Succession cycles; successors from another season; several teams replaced by one; replaced teams that still hold a roster place |
 | Playoff winners and advancement | Winners that are not participants; legacy decisions; winners that trail without a reason; winners that did not advance or were replaced in the next slot; slots filled from undecided matchups; decided matchups after undecided ones; wrong round links; shared bracket positions; inconsistent byes and walkovers |
 | Ambiguous public URLs | Base slugs shared by several profiles; slugs of deleted profiles; profiles without a stored slug that collide |
+| Inconsistent race settings | Equal Conditions with a numeric multiplier, negative multipliers or missing modes; missing numeric values remain incomplete drafts |
+| Car metadata without valid review evidence | Invalid accepted/proposed years or accepted years without source and review evidence; unknown years remain valid |
 
 ## Repairs
 

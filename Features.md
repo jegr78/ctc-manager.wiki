@@ -117,6 +117,8 @@ indicator and `v.timeSpeed` for the mode-aware time-progression label.
 ## Cars and Tracks
 
 - **Master data:** Full GT7 car and track catalog (importable via [GT7 Sync](GT7-Sync))
+- Official car categories and drivetrains, accepted model years and proposed-year evidence are editable per field. Manual overrides include explicitly unknown years
+- [GT7 Sync](GT7-Sync) selects existing-car metadata updates separately from new imports, preserves identities/images/relationships, and requires fresh review when source or local data changes. Backup/restore keeps the metadata and review decisions
 - **Season pools:** Each season defines which cars and tracks are eligible
 - **Image upload:** Car and track images stored locally
 - Cars linked to race results, tracks linked to races
