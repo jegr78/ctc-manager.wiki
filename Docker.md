@@ -158,3 +158,28 @@ Keep `state/protected-recovery.json`, its protected unit and referenced releases
 trusted installed management tools restore older units and switch `current` consistently.
 Inspect unresolved update/operation journals before any retry. No automatic update timer is
 installed. See the [update runbook](https://github.com/jegr78/ctc-manager/blob/master/deploy/guides/updates.md).
+
+## Scheduled recovery maintenance
+
+Use a release containing the maintenance tools and follow the
+[backup runbook](https://github.com/jegr78/ctc-manager/blob/master/deploy/guides/backups.md).
+The deployment does not enable its timers automatically. Provision the chosen off-host restic
+repository, external key custody and private failure-alert hook before the cutover window.
+
+`maintenance` records local capture, isolated application proof and encrypted remote completion
+separately. Failed or interrupted attempts remain incomplete and cannot trigger retention.
+`doctor` and `backup-check` report stale protection or an unavailable expected backup device.
+The daily user timer targets 03:45 Europe/Berlin with up to 15 minutes of jitter; the hourly check
+also catches a missed daily run. The independent OnFailure handler can notify when Docker or
+the installation lock prevents the main backup service from starting.
+
+Local retention keeps 14 daily, eight weekly and twelve monthly calendar buckets, plus unreplicated and
+protected recovery states. It validates sealed units and exact remote snapshot identity before
+local deletion. Remote snapshots currently accumulate, so provision their capacity and retention
+separately. `retrieve-check` retrieves an exact encrypted snapshot and uses its matching trusted
+installed source release for the isolated application proof, even when a newer version is active.
+
+A local synthetic restic repository or local-file-only alert test does not establish production
+off-host or external-alert readiness. Observe a real scheduled cycle, remote retrieval and safe
+failure alert before accepting the installation. Keep credentials in private files and preserve
+the existing courtside services and timers.
