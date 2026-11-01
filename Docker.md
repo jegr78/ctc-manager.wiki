@@ -137,4 +137,6 @@ The [recovery guide](https://github.com/jegr78/ctc-manager/blob/master/deploy/gu
 
 Live `restore` requires this installation's ID and an unused `recovery-` storage generation. It keeps the old volumes and configuration, verifies the independent target before activation, and leaves integrations paused. Review pending external work before explicitly running `resume-integrations --confirm INSTALLATION_ID`. Completed units stay immutable; private restore receipts and diagnostics are separate installation state.
 
-Native qualification restored synthetic domain data and a generated team card. The separate Mac cutover remains tracked by [issue300](https://github.com/jegr78/ctc-manager/issues/300). Backups and recovery tooling alone do not mean that real source data has already been migrated.
+The final filesystem flush runs as the application owner, so restored mode-0700 directories stay private without adding filesystem access bypass capabilities. Docker CI verifies private-root ownership, exact file contents, credential access and propagation of a real syncfs I/O error. Release verification explicitly installs the selected Playwright Chromium before testing, including resumed releases.
+
+Native qualification restored synthetic domain data and a generated team card. The separate Mac cutover remains tracked by [issue #300](https://github.com/jegr78/ctc-manager/issues/300). Backups and recovery tooling alone do not mean that real source data has already been migrated.
