@@ -178,3 +178,21 @@ the local systemd journal. Inspect the journal and installation lock before retr
 
 Observe a scheduled invocation and its complete recovery proof before accepting the setup. Keep
 the existing courtside services and timers untouched. Mac data cutover remains a separate step.
+
+## native Mac migration
+
+The [migration guide](https://github.com/jegr78/ctc-manager/blob/master/deploy/guides/migration.md)
+covers the supported native MariaDB 13.0 and Flyway 6 source. Export preserves original provenance,
+private configuration and exact checksums. An unrecorded old application version remains null.
+The existing local observer must prove global connection visibility without new grants.
+
+Rehearsal uses the existing isolated recovery policy and fresh storage. It checks every original
+column and file before and after the actual target migrations, then creates and proves a supported
+complete recovery unit. Original exports remain separate. Cutover accepts only its exact proof and
+the empty paused qualification installation; it adds no migration service or application accounts.
+
+A durable authority receipt precedes target HTTP activation. Before that boundary the unchanged
+source can remain authoritative after a verified failure. After possible target writes, preserve and
+reverse-migrate the latest complete state into independent storage. Never restart the stale Mac
+database as rollback. Validate private ingress, real data, credentials and a new local backup before
+marking the box authoritative and resuming the intended integrations.
