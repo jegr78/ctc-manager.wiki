@@ -128,3 +128,13 @@ Setup verifies unique non-root UID/GID values, subordinate IDs, private ownershi
 The private endpoint is https://jegr-linux-box.taile09c97.ts.net:9443, proxying loopback 9092. Application management uses the existing single-admin Basic authentication. CTC has no Funnel route or SQL host port. Existing courtside 443 Funnel and Mailpit 8443 settings remain intact. Repeating setup validates the existing route.
 
 The Tailnet owner manages grants and node-key expiry in the Tailscale admin console. Host setup changes no shared access policy and stores no node auth key. See the [host setup guide](https://github.com/jegr78/ctc-manager/blob/master/deploy/guides/host.md) for prerequisites, verification and CTC-only removal steps. Backup, recovery and Mac cutover remain separate deployment tasks.
+
+### complete recovery units
+
+The [recovery guide](https://github.com/jegr78/ctc-manager/blob/master/deploy/guides/recovery.md) covers full application recovery alongside the existing ZIP import/export. Units contain the application database, all persistent app files, original configuration and required app secrets. Capture checks the expected backup device and actual destination filesystem, stops only CTC, and restores the previous app state afterward. The update coordinator can hold the app stopped across capture and activation.
+
+`restore-check --recovery PATH` uses a supported matching installed release, a separate internal Docker network and fresh run-owned volumes. It has no host port or Tailscale listener. Restored credentials stay configured while the recovery profile disables external integration reads and writes. The check verifies database records, files, authenticated admin pages and local graphics. Historical images without the supported recovery capability fail explicitly.
+
+Live `restore` requires this installation's ID and an unused `recovery-` storage generation. It keeps the old volumes and configuration, verifies the independent target before activation, and leaves integrations paused. Review pending external work before explicitly running `resume-integrations --confirm INSTALLATION_ID`. Completed units stay immutable; private restore receipts and diagnostics are separate installation state.
+
+Native qualification restored synthetic domain data and a generated team card. The separate Mac cutover remains tracked by [issue300](https://github.com/jegr78/ctc-manager/issues/300). Backups and recovery tooling alone do not mean that real source data has already been migrated.
