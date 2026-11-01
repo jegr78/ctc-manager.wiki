@@ -159,27 +159,22 @@ trusted installed management tools restore older units and switch `current` cons
 Inspect unresolved update/operation journals before any retry. No automatic update timer is
 installed. See the [update runbook](https://github.com/jegr78/ctc-manager/blob/master/deploy/guides/updates.md).
 
-## Scheduled recovery maintenance
+## scheduled local backups
 
-Use a release containing the maintenance tools and follow the
-[backup runbook](https://github.com/jegr78/ctc-manager/blob/master/deploy/guides/backups.md).
-The deployment does not enable its timers automatically. Provision the chosen off-host restic
-repository, external key custody and private failure-alert hook before the cutover window.
+The [backup runbook](https://github.com/jegr78/ctc-manager/blob/master/deploy/guides/backups.md)
+uses the existing complete capture and isolated restore proof. Install one daily user service/timer
+from the selected verified release. It targets 03:45 Europe/Berlin with up to 15 minutes of jitter.
+There is no remote repository, notification hook or separate monitoring service to configure.
 
-`maintenance` records local capture, isolated application proof and encrypted remote completion
-separately. Failed or interrupted attempts remain incomplete and cannot trigger retention.
-`doctor` and `backup-check` report stale protection or an unavailable expected backup device.
-The daily user timer targets 03:45 Europe/Berlin with up to 15 minutes of jitter; the hourly check
-also catches a missed daily run. The independent OnFailure handler can notify when Docker or
-the installation lock prevents the main backup service from starting.
+Retention keeps the newest backup on each of two Berlin calendar days and the first successful
+backup of the newest Berlin calendar month. A monthly stand can also be a daily stand. The last
+proven unit remains protected until the next successful maintenance proof. Pending update recovery
+stays protected until a verified backup of the active image exists. No weekly stands are kept.
 
-Local retention keeps 14 daily, eight weekly and twelve monthly calendar buckets, plus unreplicated and
-protected recovery states. It validates sealed units and exact remote snapshot identity before
-local deletion. Remote snapshots currently accumulate, so provision their capacity and retention
-separately. `retrieve-check` retrieves an exact encrypted snapshot and uses its matching trusted
-installed source release for the isolated application proof, even when a newer version is active.
+`maintenance` records capture, its exact isolated proof and the last attempt in private state.
+Failed or interrupted runs cannot prune backups. `doctor` checks the expected device, freshness
+and the retained proof; `prune --dry-run` previews retention. Errors return nonzero and remain in
+the local systemd journal. Inspect the journal and installation lock before retrying.
 
-A local synthetic restic repository or local-file-only alert test does not establish production
-off-host or external-alert readiness. Observe a real scheduled cycle, remote retrieval and safe
-failure alert before accepting the installation. Keep credentials in private files and preserve
-the existing courtside services and timers.
+Observe a scheduled invocation and its complete recovery proof before accepting the setup. Keep
+the existing courtside services and timers untouched. Mac data cutover remains a separate step.
