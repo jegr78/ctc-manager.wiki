@@ -204,3 +204,11 @@ The native Mac cutover was accepted on 2026-11-01 with the published 1.26.0 rele
 The Box is authoritative, intended outgoing integrations are resumed, and the native Mac application remains stopped. Private HTTPS, authenticated records and original artwork passed. A fresh complete local backup and independent restore proof passed before acceptance. A separate subsequent synthetic Box write was successfully reverse-restored onto Mac Docker in isolation without changing the native source.
 
 Daily local backup is enabled with two daily stands and one monthly stand. Failures remain in the local journal. No off-host backup or notification service is required. The old Mac database must not be restarted as rollback after Box writes.
+
+## operating the shared Box
+
+The Box also provides Pi-hole DNS for the home LAN. Routine CTC installation, updates and tests do not reboot the host. A CTC-only daemon restart passed in 16.31 seconds after correcting the dedicated rootless unit's readiness and shutdown ordering. Application and database containers restarted automatically with their original identities and volumes. LAN DNS, courtside, Mailpit and shared Serve configuration stayed intact. A complete host boot test remains unperformed.
+
+Use the [operator runbook](https://github.com/jegr78/ctc-manager/blob/master/deploy/guides/operations.md) for routine commands, exact release updates, disk-full handling, local recovery, private keys and CTC-only shutdown. The [acceptance record](https://github.com/jegr78/ctc-manager/blob/master/docs/deployment/acceptance.md) documents observed measurements and limits. `bash deploy/tests/acceptance.sh` runs the existing fixture suites together without operating the installed service.
+
+A measured complete maintenance run took 60.697 seconds. CTC stop through healthy restart took 17.863 seconds, the SQL dump 0.112 seconds and the isolated restore proof 39.836 seconds. These observations are not a recovery SLA. Retention remains two daily backups and one monthly backup, with unresolved update recovery protected.
