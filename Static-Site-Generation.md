@@ -1,4 +1,4 @@
-# Static Site Generation
+# Static site generation
 
 CTC Manager generates a complete static HTML website from the current database state, suitable for hosting on GitHub Pages or any static file server.
 
@@ -10,7 +10,7 @@ CTC Manager generates a complete static HTML website from the current database s
 | Controller | `SiteGeneratorController` | Admin UI trigger for site generation |
 | View Models | `sitegen.model` package | Data models for the generated pages |
 
-## Generated Pages
+## Generated pages
 
 | Page | Content |
 |------|---------|
@@ -30,17 +30,17 @@ Team and driver profiles live at `season/<season>/team/<slug>.html` and `season/
 - Names that slugify alike, such as `A_B` and `A-B`, get separate URLs. The profile that already had the URL keeps it, and the newer one gets a `-2`, `-3` suffix.
 - If several profiles shared one URL before slugs were stored, each of them gets a suffixed URL. The shared URL then shows a page linking to all of them, and the generation page lists every such URL as a warning.
 
-## Output Directory
+## Output directory
 
 The output directory is configurable. Default location:
 
 ```
-~/ctc-site-output
+docs/site
 ```
 
-In Docker deployments, the output goes to `/app/data/site` inside the `ctc-data` named volume.
+The permanent Docker recipe writes to `/app/data/site` on the selected persistent data volume. Private review snapshots live separately under `/app/data/site-publication`.
 
-## Triggering Generation
+## Triggering generation
 
 Site generation is triggered manually from the admin UI. The process:
 
@@ -50,12 +50,22 @@ Site generation is triggered manually from the admin UI. The process:
 4. Only a complete site replaces the output directory. If generation fails, the previously generated site stays in place, and the error is shown
 5. A second generation started while one is running is rejected. Start it again when the first has finished
 
-## GitHub Pages Hosting
+## private review and publication
 
-The generated static files can be published directly to GitHub Pages:
+The existing Generate Site workspace remains part of the single-admin Manager. It uses the existing production Basic authentication and CSRF protection. There are no application accounts or role screens.
 
-1. Generate the site via the admin UI
-2. Copy the output directory contents to a GitHub Pages repository
-3. Push to trigger GitHub Pages deployment
+1. Generate the site. A complete generation creates an immutable private snapshot before replacing local output.
+2. Review the selected snapshot through the private preview. Its ID, generation time, app version and manifest SHA-256 identify the exact files. Generating another site does not change this snapshot.
+3. Confirm "Publish this snapshot". Generation alone never publishes. The first production publication requires the same explicit owner action as every later publication.
+4. The host publisher opens one docs/site-only pull request, waits for trusted CI for its exact commit and merges it. Repeated clicks reuse the active request.
+5. The status stays in deployment until the matching GitHub Pages workflow succeeds and the public index matches. A merge alone is not publication success.
 
-The generated HTML is self-contained and requires no server-side processing.
+Preview responses use an opaque sandbox and no-store caching. Local website assets work, while generated scripts cannot access Manager pages or backend endpoints. External connections and embeds are disabled in the private preview. Storage retains three recent snapshots plus the snapshot referenced by the current request.
+
+The publisher runs outside the app container through one user service/timer and the existing installation lock. It has its own checkout and a fine-grained PAT from the owner's account, restricted to this repository. Contents and Pull requests need read/write, and Actions needs read/write. No Checks permission is needed. The token stays in a private host file, outside app mounts, and the app has no Docker socket.
+
+App startup revokes stored approvals. Valid completed status remains visible, but open or restored requests require reconciliation and fresh approval. A failed check, expired credential, uncertain remote result or failed Pages run cannot become a reported success. Review the existing PR/run before retrying the same snapshot.
+
+The configured public project URL is https://jegr78.github.io/ctc-manager/. The Manager and its preview remain Tailnet-only. Configuration does not upload the first website. See the [Pages setup and recovery guide](https://github.com/jegr78/ctc-manager/blob/master/deploy/guides/pages.md).
+
+The generated HTML requires no application server. GitHub continues serving the last deployed static version independently of the Box.

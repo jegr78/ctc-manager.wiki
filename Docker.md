@@ -127,7 +127,7 @@ Setup verifies unique non-root UID/GID values, subordinate IDs, private ownershi
 
 The private endpoint is https://jegr-linux-box.taile09c97.ts.net:9443, proxying loopback 9092. Application management uses the existing single-admin Basic authentication. CTC has no Funnel route or SQL host port. Existing courtside 443 Funnel and Mailpit 8443 settings remain intact. Repeating setup validates the existing route.
 
-The Tailnet owner manages grants and node-key expiry in the Tailscale admin console. Host setup changes no shared access policy and stores no node auth key. See the [host setup guide](https://github.com/jegr78/ctc-manager/blob/master/deploy/guides/host.md) for prerequisites, verification and CTC-only removal steps. Backup, recovery and Mac cutover remain separate deployment tasks.
+The Tailnet owner manages grants and node-key expiry in the Tailscale admin console. Host setup changes no shared access policy and stores no node auth key. See the [host setup guide](https://github.com/jegr78/ctc-manager/blob/master/deploy/guides/host.md) for prerequisites, verification and CTC-only removal steps. The accepted real Mac cutover is recorded below.
 
 ### complete recovery units
 
@@ -139,7 +139,7 @@ Live `restore` requires this installation's ID and an unused `recovery-` storage
 
 The final filesystem flush runs as the application owner, so restored mode-0700 directories stay private without adding filesystem access bypass capabilities. Docker CI verifies private-root ownership, exact file contents, credential access and propagation of a real syncfs I/O error. Release verification explicitly installs the selected Playwright Chromium before testing, including resumed releases.
 
-Native qualification restored synthetic domain data and a generated team card. The separate Mac cutover remains tracked by [issue #300](https://github.com/jegr78/ctc-manager/issues/300). Backups and recovery tooling alone do not mean that real source data has already been migrated.
+Native qualification restored synthetic domain data and a generated team card. The subsequent real Mac cutover was accepted in [issue #300](https://github.com/jegr78/ctc-manager/issues/300).
 
 ## Exact release updates
 
@@ -177,7 +177,7 @@ and the retained proof; `prune --dry-run` previews retention. Errors return nonz
 the local systemd journal. Inspect the journal and installation lock before retrying.
 
 Observe a scheduled invocation and its complete recovery proof before accepting the setup. Keep
-the existing courtside services and timers untouched. Mac data cutover remains a separate step.
+the existing courtside services and timers untouched. The real Mac cutover and its verified local backup have passed.
 
 ## native Mac migration
 
@@ -196,3 +196,11 @@ source can remain authoritative after a verified failure. After possible target 
 reverse-migrate the latest complete state into independent storage. Never restart the stale Mac
 database as rollback. Validate private ingress, real data, credentials and a new local backup before
 marking the box authoritative and resuming the intended integrations.
+
+## real migration acceptance
+
+The native Mac cutover was accepted on 2026-11-01 with the published 1.26.0 release. All 26 original table projections matched after migration to Flyway 21 and 31 tables. The accepted data included 562 cars, 121 tracks, 33 teams, 287 drivers, four seasons and 715 original files. Credentials and integration identities matched without publishing their values.
+
+The Box is authoritative, intended outgoing integrations are resumed, and the native Mac application remains stopped. Private HTTPS, authenticated records and original artwork passed. A fresh complete local backup and independent restore proof passed before acceptance. A separate subsequent synthetic Box write was successfully reverse-restored onto Mac Docker in isolation without changing the native source.
+
+Daily local backup is enabled with two daily stands and one monthly stand. Failures remain in the local journal. No off-host backup or notification service is required. The old Mac database must not be restarted as rollback after Box writes.
