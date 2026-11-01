@@ -14,6 +14,18 @@
 - Each matchday contains one or more races
 - Matchday lineups define which drivers from each team compete
 
+## Time progression
+
+The race editor distinguishes **Equal Conditions** from a numeric multiplier.
+For Equal Conditions, select that mode and leave the multiplier empty. Numeric
+0 remains 0x, and existing numeric values such as 60 remain supported. Both the
+settings and lobby-settings graphics show the chosen mode. Backup/restore retains
+it; older backups without a mode remain numeric, with missing values incomplete.
+Custom settings templates should use `timeProgressionDisplay` for a complete
+mode-aware label. `timeProgressionMultiplier` remains available for numeric
+custom templates. Lobby templates can use `v.equalConditionsMode` for the On/Off
+indicator and `v.timeSpeed` for the mode-aware time-progression label.
+
 ## Races and Results
 
 - Each race is linked to a track and optionally to cars
