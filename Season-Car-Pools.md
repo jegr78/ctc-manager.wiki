@@ -64,6 +64,19 @@ Leaving both selection fields empty keeps an unconfigured draft. A partial pair,
 foreign entry or car outside its exact frozen membership is rejected. Fixed-car seasons retain
 their existing concrete-car and track restrictions.
 
+## Read saved setup
+
+Race details, race lists, result entry and the match/matchday leg summaries show the concrete
+one-make car together with the saved pool-entry label. Public matchdays and settings graphics
+show the same context. Long labels wrap, and label text is escaped. An unconfigured draft has
+no empty category placeholder. A pool label never replaces the required concrete car.
+
+Custom settings templates retain `carName` for the concrete vehicle. The optional
+`poolEntryLabel` contains the saved category label and is empty for fixed-car races. The
+settings template editor documents this variable and its preview shows an example category.
+Discord settings publication uses the existing generated graphic; saving or reading setup
+adds no publication action. Calendar events retain their pairing/time/duration format.
+
 ## Preserve selections during results import
 
 CSV and Sheets overwrites preserve configured category race IDs, concrete cars, entries,
