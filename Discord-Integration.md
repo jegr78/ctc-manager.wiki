@@ -55,8 +55,7 @@ dialog from confirming a pick.
 
 The consumer defaults off. `DISCORD_PICKS_ENABLED` uses the existing bot token and saved guild;
 confidentiality readiness also gates startup. No public interaction endpoint or message-content
-intent is required. Collection remains unavailable while the submission and confidentiality
-follow-ups are delivered.
+intent is required. Collection remains unavailable until confidentiality and rollout acceptance.
 
 After confidentiality acceptance, explicitly register **/picks for this guild** from this page.
 The action upserts only this feature's guild command. Startup and restore never register commands.
@@ -65,3 +64,28 @@ The existing match publishing and webhook workflows retain their current behavio
 
 See the [operator runbook](https://github.com/jegr78/ctc-manager/blob/master/docs/operations/discord-integration.md)
 for configuration and the separate rollout steps.
+
+
+## Private picks entry and recovery
+
+Run `/picks` in the configured team channel and choose the home race by season, matchday,
+opponent and leg. View the current saved revision or start a replacement. The private workflow
+provides searchable, paginated track/car choices from that season, including frozen category
+members where configured.
+
+Enter race values, fuel and tyres, then time and weather. Each form opens from its own private
+button. Equal Conditions and 0x are different; Default fuel and None mandatory tyres are explicit.
+The full 13-field summary precedes **Confirm submission**. Only a committed save produces a receipt.
+
+Other authorized team-channel members see the same latest saved revision. They cannot see an
+unfinished draft. An older draft cannot overwrite a newer team revision. Drafts expire after
+30 minutes and are discarded on restart or restore, without extending the race deadline.
+
+Use `/picks` after a lost response to retrieve the saved state. Repeated delivery of one
+confirmation returns its original receipt. Saved own picks remain readable after results close
+editing. Returned picks show the management reason; an explicit opening has no new deadline.
+Approval, manual closure and ordinary cutoff independently control whether entry is offered.
+
+Collection remains off until confidentiality and rollout checks pass. Automated verification
+uses offline transport and synthetic records. Live UAT requires separately authorized test-guild
+configuration; never use real team picks as fixtures.
