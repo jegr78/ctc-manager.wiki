@@ -33,6 +33,13 @@ The first leg decides the pairing's home team; a later leg that lists the teams 
 stored as a reversed leg. A re-import in either block order counts as the existing pairing, both for the
 duplicate warning and for **Overwrite**.
 
+Configured category races keep their stable race ID, frozen pool entry, concrete car, settings
+and effective home team during an overwrite. A single saved leg retains its ownership even
+when incoming team blocks are reversed. Multiple configured legs require an unambiguous
+one-to-one mapping through distinct effective home teams and equal leg counts. Incomplete or
+ambiguous category history rejects the entire import before any deletion or driver creation.
+See [Season car pools](Season-Car-Pools) for selection and consumption rules.
+
 ## CSV Import
 
 ### Supported Format

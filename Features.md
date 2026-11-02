@@ -4,7 +4,7 @@
 
 - **League format:** Traditional league with all teams competing across matchdays
 - **Swiss format:** Swiss-system tournament with automatic pairing (see [Swiss Pairing](#swiss-pairing))
-- Each season has eligible cars and tracks. [Season car pools](Season-Car-Pools) support fixed cars or named category entries with combined clauses and exact frozen membership
+- Each season has eligible cars and tracks. [Season car pools](Season-Car-Pools) support fixed cars or named category entries with combined clauses and exact frozen membership. Race setup selects one member car and consumes the whole entry for its effective home team
 - Season drivers are assigned to teams per season via `SeasonDriver`
 - A team can leave a season once it holds no place in any of the season's phases and nothing in the season references it: no match, lineup, season driver, playoff place or team replacement. Other teams do not block it. When the last sub-team leaves, its parent leaves too, unless the parent is still referenced
 
@@ -119,7 +119,7 @@ indicator and `v.timeSpeed` for the mode-aware time-progression label.
 - **Master data:** Full GT7 car and track catalog (importable via [GT7 Sync](GT7-Sync))
 - Official car categories and drivetrains, accepted model years and proposed-year evidence are editable per field. Manual overrides include explicitly unknown years
 - [GT7 Sync](GT7-Sync) selects existing-car metadata updates separately from new imports, preserves identities/images/relationships, and requires fresh review when source or local data changes. Backup/restore keeps the metadata and review decisions
-- **Season pools:** Configure fixed cars or combined category entries, preview local eligibility and freeze disjoint membership. Catalog changes preserve frozen choices; see [Season car pools](Season-Car-Pools)
+- **Season pools:** Configure fixed cars or combined category entries, preview local eligibility and freeze disjoint membership. Catalog changes preserve frozen choices. Native race setup and deterministic results overwrites retain the selected entry and concrete car; see [Season car pools](Season-Car-Pools)
 - **Image upload:** Car and track images stored locally
 - Cars linked to race results, tracks linked to races
 

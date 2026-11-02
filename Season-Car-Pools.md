@@ -41,9 +41,36 @@ old snapshot; review the current local preview before freezing again. A pool ref
 saved race cannot be reopened, edited or removed. Mode changes also refuse saved car selections.
 Cars referenced by frozen membership cannot be deleted.
 
-The category race-selection workflow is delivered separately in #276. The pool configuration
-step already preserves a nullable race entry reference in backups and refuses old endpoints that
-would save a category car without its entry or discard a saved entry during results overwrite.
+## Select the race car
+
+Open race setup, choose the pool entry, then choose one of its frozen member cars. All drivers
+use that concrete car. Saving consumes the entire entry for the effective home team in that
+season. Choosing MR from a combined MR + RR entry also makes its RR members unavailable to
+that home team. Other teams keep their own use of the entry.
+
+The effective home team comes from the return-leg override when present, otherwise the regular
+pairing or playoff matchup. Byes consume nothing. Editing the current race excludes its own
+selection, so its member car can change within the same entry. Replacing the entry, explicitly
+clearing both fields, or deleting the race releases the old use.
+
+Consumed entries are disabled and explained in race setup. Changing the home team or entry
+refreshes the choices. Without JavaScript, use Refresh choices before selecting the concrete
+car. Refresh does not save the race. Invalid input and unavailable submitted selections remain
+visible for correction. A simultaneous conflicting save asks for a reload and retains the
+stored selection and settings. Deleting an old matchday view also checks whether its loaded
+races have moved; reload before retrying so target-season selections remain intact.
+
+Leaving both selection fields empty keeps an unconfigured draft. A partial pair, unfrozen pool,
+foreign entry or car outside its exact frozen membership is rejected. Fixed-car seasons retain
+their existing concrete-car and track restrictions.
+
+## Preserve selections during results import
+
+CSV and Sheets overwrites preserve configured category race IDs, concrete cars, entries,
+settings and effective home ownership. A single existing leg can be matched even if the
+scorecard lists the teams in reverse order. Return legs require a distinct effective home for
+each saved and incoming leg. Counts and ownership must agree. An ambiguous overwrite rejects
+the entire import before deleting races or creating drivers; edit those results individually.
 
 ## Backup and audit
 
