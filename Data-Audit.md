@@ -52,6 +52,7 @@ Resolutions:
 | Car metadata without valid review evidence | Invalid accepted/proposed years or accepted years without source and review evidence; unknown years remain valid |
 | Car eligibility information | Unknown category, drivetrain or accepted year; explains which explicit filters cannot match. Unknown years are valid, including deliberately cleared years. No values or frozen snapshots are filled or recomputed |
 | Season car pool inconsistencies | Invalid definitions, empty or overlapping frozen membership, draft members, foreign race references, selections outside membership, bye selections and repeated entry use by the effective home team; snapshots remain unchanged |
+| Confidential pick history | The first inconsistent original target, immutable revision/decision sequence, state pointer, approved setup or pending reservation; expired deadlines remain valid history and no payload text is displayed |
 
 ## Repairs
 

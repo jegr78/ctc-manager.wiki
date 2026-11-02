@@ -5,7 +5,7 @@
 ## Overview
 
 CTC Manager provides database backup and restore for admins. A backup captures all
-30 operative entity tables (seasons, matchdays, races, results, drivers, teams, etc.) and the
+33 operative entity tables (seasons, matchdays, races, results, drivers, teams, etc.) and the
 referenced uploaded files, including logos, car/track images and saved race attachments, into a single ZIP. An import replaces the live
 database in one transaction and accepts only supported backup schema versions.
 
@@ -46,8 +46,8 @@ aborts before the auto-backup and before any table or upload changes, and asks y
 
 ## Schema Version
 
-The backup format carries a `schema_version` integer (currently `4`). The import accepts versions
-`1`, `2`, `3` and `4` and rejects any other version BEFORE any database write.
+The backup format carries a `schema_version` integer (currently `5`). The import accepts versions
+`1`, `2`, `3`, `4` and `5` and rejects any other version BEFORE any database write.
 
 Every data file must hold exactly the rows the manifest announces for its table. A missing data file,
 a manifest-only archive or a changed row count rejects the backup at preview and again before the
@@ -56,7 +56,7 @@ neither the Discord tables nor `site_slugs`, a version `2` backup has no `site_s
 with two entries of the same name is rejected as unsafe.
 
 Versions 1 through 3 may omit the three season car pool files and default missing season fields
-to fixed cars and draft state. Schema 4 requires those files even when empty. It preserves entry,
+to fixed cars and draft state. Schemas 4 and 5 require those files even when empty. It preserves entry,
 clause and member IDs, frozen mode/state and saved race references. Restore never reevaluates
 membership against the current car catalog.
 
@@ -65,6 +65,19 @@ and duplicate entry use by the effective home team before replacing data. Malfor
 and duplicate IDs fail immediately. Schema 4 retains at most 100,000 compact reference rows;
 archives exceeding that validation budget are refused before replacement. Legacy fixed-only rows
 are validated without retention. See [Season car pools](Season-Car-Pools).
+
+Schema 5 also retains confidential-pick aggregates, immutable revisions and management decisions,
+including original receipts, target identities and deadline overrides. Versions 1 through 4 may omit
+these three history tables and default absent collection/enrollment flags to false. Private-history
+validation checks typed payloads, references, sequential versions, replayed state, approved settings
+and pending reservations before replacing data, with a 100,000-value validation budget. Byes do
+not consume car or track choices.
+
+Collection remains unavailable while its Discord Gateway and confidentiality follow-ups are pending.
+This release provides the internal model without collection commands or a public portal. Until
+confidentiality support is ready, archives containing an enabled collection flag, a private race
+marker or pick history are rejected at preview and execution before any database wipe. Disabling
+the bot does not clear existing private history or enrollment.
 
 The schema version is bumped manually when the on-disk wire shape changes incompatibly (added /
 removed / renamed entity fields, FK changes).
