@@ -39,3 +39,29 @@ UAT-08 live-Discord verification, and extended troubleshooting.
 ## Screenshot
 
 ![Discord Configuration Page](images/discord-config.png)
+
+
+## Private team channel setup
+
+Open **Discord Config → Private team picks** to inspect Gateway health and bind an exact season,
+team and private server text channel. Saving the same season/team again replaces its channel.
+The bot must currently be able to view the channel. Shared match channels are refused.
+The form reads current permissions and saves the binding without creating a channel or message.
+
+Any current member of the bound private channel follows that team's workflow. Role names and
+parent-team roles do not infer another team. Access and effective-home ownership are checked
+again when reading or confirming a target. Revoking access or removing a binding prevents an old
+dialog from confirming a pick.
+
+The consumer defaults off. `DISCORD_PICKS_ENABLED` uses the existing bot token and saved guild;
+confidentiality readiness also gates startup. No public interaction endpoint or message-content
+intent is required. Collection remains unavailable while the submission and confidentiality
+follow-ups are delivered.
+
+After confidentiality acceptance, explicitly register **/picks for this guild** from this page.
+The action upserts only this feature's guild command. Startup and restore never register commands.
+A busy queue, expired callback or successful restore requires starting the interaction again.
+The existing match publishing and webhook workflows retain their current behavior.
+
+See the [operator runbook](https://github.com/jegr78/ctc-manager/blob/master/docs/operations/discord-integration.md)
+for configuration and the separate rollout steps.

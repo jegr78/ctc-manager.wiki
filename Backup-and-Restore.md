@@ -5,7 +5,7 @@
 ## Overview
 
 CTC Manager provides database backup and restore for admins. A backup captures all
-33 operative entity tables (seasons, matchdays, races, results, drivers, teams, etc.) and the
+34 operative entity tables (seasons, matchdays, races, results, drivers, teams, etc.) and the
 referenced uploaded files, including logos, car/track images and saved race attachments, into a single ZIP. An import replaces the live
 database in one transaction and accepts only supported backup schema versions.
 
@@ -46,8 +46,8 @@ aborts before the auto-backup and before any table or upload changes, and asks y
 
 ## Schema Version
 
-The backup format carries a `schema_version` integer (currently `5`). The import accepts versions
-`1`, `2`, `3`, `4` and `5` and rejects any other version BEFORE any database write.
+The backup format carries a `schema_version` integer (currently `6`). The import accepts versions
+`1`, `2`, `3`, `4`, `5` and `6` and rejects any other version BEFORE any database write.
 
 Every data file must hold exactly the rows the manifest announces for its table. A missing data file,
 a manifest-only archive or a changed row count rejects the backup at preview and again before the
@@ -56,7 +56,7 @@ neither the Discord tables nor `site_slugs`, a version `2` backup has no `site_s
 with two entries of the same name is rejected as unsafe.
 
 Versions 1 through 3 may omit the three season car pool files and default missing season fields
-to fixed cars and draft state. Schemas 4 and 5 require those files even when empty. It preserves entry,
+to fixed cars and draft state. Schemas 4 through 6 require those files even when empty. It preserves entry,
 clause and member IDs, frozen mode/state and saved race references. Restore never reevaluates
 membership against the current car catalog.
 
@@ -73,8 +73,13 @@ validation checks typed payloads, references, sequential versions, replayed stat
 and pending reservations before replacing data, with a 100,000-value validation budget. Byes do
 not consume car or track choices.
 
-Collection remains unavailable while its Discord Gateway and confidentiality follow-ups are pending.
-This release provides the internal model without collection commands or a public portal. Until
+Schema 6 also stores exact season/team/guild/channel bindings. Versions 1 through 5 may omit the
+binding file and restore without channel grants. Preflight checks binding references, numeric IDs,
+team/channel scope uniqueness and shared match-channel conflicts. A committed restore invalidates
+pending interaction generations, so members must start their interaction again.
+
+Collection remains unavailable while submission and confidentiality follow-ups are pending.
+The outgoing Gateway and internal channel setup are available as a gated foundation. Until
 confidentiality support is ready, archives containing an enabled collection flag, a private race
 marker or pick history are rejected at preview and execution before any database wipe. Disabling
 the bot does not clear existing private history or enrollment.
