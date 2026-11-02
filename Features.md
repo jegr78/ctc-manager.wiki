@@ -128,7 +128,8 @@ indicator and `v.timeSpeed` for the mode-aware time-progression label.
 Detailed guide: [Data Audit](Data-Audit).
 
 - Read-only check at `/admin/data-audit` for stale aggregates, duplicate or reversed pairings, phase and group inconsistencies, succession problems, playoff decisions and advancement, and ambiguous public URLs
-- Every finding carries its evidence and a proposed correction, marked as reconstructible, needing a decision, or not inferable
+- Every finding carries its evidence and review guidance, marked as reconstructible, needing a decision, or not inferable
+- Seasonal pool checks report foreign references, invalid membership, overlaps and duplicate whole-entry use. Separate car eligibility information explains unknown metadata; unknown years remain valid
 
 ## Race Attachments
 
@@ -140,7 +141,7 @@ Detailed guide: [Data Audit](Data-Audit).
 
 > Available since v1.10. Detailed guide: [Backup & Restore](Backup-and-Restore).
 
-- Full database backup/restore at `/admin/backup` — captures all 30 entity tables and the `uploads/` tree into a single ZIP
+- Full database backup/restore at `/admin/backup` — captures all 30 entity tables and referenced uploaded files into a single ZIP
 - **Export:** streaming ZIP download (`ctc-backup-<ISO-instant>.zip`) with `manifest.json` (schema version + per-table row counts) + `data/<entity>.json` + `uploads/`
 - **Import:** preview screen with row-count diff and schema-version check; replace-all transaction — database is only touched after explicit confirmation
 - **Schema-version gate:** accepts schema versions 1, 2, 3 and 4 and rejects any other version with HTTP 400 before any DB write

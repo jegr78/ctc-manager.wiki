@@ -1,7 +1,7 @@
 # Data Audit
 
 The Data Audit page at `/admin/data-audit` (sidebar group **Data**) checks the stored league data
-for inconsistencies that older versions could write. It only reads. Opening the page runs the
+for inconsistencies that older versions could write and for informational eligibility limits. It only reads. Opening the page runs the
 audit in a read-only transaction and changes no record, no slug and no Discord state.
 
 A green build does not show that historical data is correct. Open the page after each update that
@@ -24,8 +24,8 @@ Each finding has four columns:
 | ------ | ------- |
 | Record | The affected car, match, leg, matchday, roster place, team, playoff matchup or URL, with its id |
 | Resolution | How the correction can be found (see below) |
-| Evidence | The stored values that contradict each other |
-| Proposed correction | What a later, reviewed repair would change |
+| Evidence | The stored values and their effect on integrity or eligibility |
+| Proposed correction | Review guidance, including when no repair is needed |
 
 Resolutions:
 
@@ -35,7 +35,8 @@ Resolutions:
 - **Needs an individual decision**: the data allows more than one correct answer, for example
   which of two matches for the same pairing keeps the results.
 - **Cannot be inferred; do not invent a value**: a legacy playoff decision made before outcomes
-  were recorded. Keep the recorded winner, and add a reason only from league records.
+  were recorded, or car metadata that remains unknown. Keep the recorded winner and accepted source
+  decisions. Unknown car metadata is information about eligibility, not proof of corruption.
 
 ## Sections
 
@@ -49,6 +50,7 @@ Resolutions:
 | Ambiguous public URLs | Base slugs shared by several profiles; slugs of deleted profiles; profiles without a stored slug that collide |
 | Inconsistent race settings | Equal Conditions with a numeric multiplier, negative multipliers or missing modes; missing numeric values remain incomplete drafts |
 | Car metadata without valid review evidence | Invalid accepted/proposed years or accepted years without source and review evidence; unknown years remain valid |
+| Car eligibility information | Unknown category, drivetrain or accepted year; explains which explicit filters cannot match. Unknown years are valid, including deliberately cleared years. No values or frozen snapshots are filled or recomputed |
 | Season car pool inconsistencies | Invalid definitions, empty or overlapping frozen membership, draft members, foreign race references, selections outside membership, bye selections and repeated entry use by the effective home team; snapshots remain unchanged |
 
 ## Repairs

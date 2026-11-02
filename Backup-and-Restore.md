@@ -6,8 +6,8 @@
 
 CTC Manager provides database backup and restore for admins. A backup captures all
 30 operative entity tables (seasons, matchdays, races, results, drivers, teams, etc.) and the
-`uploads/` tree (team logos, race attachments) into a single ZIP. An import replaces the live
-database atomically — schema-version-gated to prevent catastrophic data loss across major versions.
+referenced uploaded files, including logos, car/track images and saved race attachments, into a single ZIP. An import replaces the live
+database in one transaction and accepts only supported backup schema versions.
 
 The feature lives at `/admin/backup`. Every import is preceded by an automatic backup-before-import
 ZIP stored at `<import-backups-dir>/<timestamp>/` for 24-hour manual recovery. The directory name is the import time plus the first eight characters of the audit id, so two imports in the same second keep separate archives.
@@ -22,7 +22,7 @@ ZIP stored at `<import-backups-dir>/<timestamp>/` for 24-hour manual recovery. T
 3. Store the ZIP in a safe location. The ZIP layout is:
    - `manifest.json` (first entry) — schema version + per-table row counts + export timestamp.
    - `data/<entity>.json` files — one per entity, JSON-serialized via the dedicated `backupObjectMapper`.
-   - `uploads/` — mirror of files actually referenced by entities (logos, attachments).
+   - `uploads/` contains files actually referenced by entities, including team/season logos, car/track images and FILE race attachments. Unreferenced generated files are not exported. Use the normal Generate Settings action so its PNG is saved as a race attachment.
 
 ## Import
 

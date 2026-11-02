@@ -96,3 +96,16 @@ Before replacing data, import checks relationships, complete category selections
 byes and duplicate use by the effective home team. It rejects malformed retained scalar fields,
 duplicate IDs and an excessive reference-row budget before accumulating unsafe payloads.
 [Data Audit](Data-Audit) reports inconsistent pools and saved references without changing them.
+
+## Prepare a future season
+
+Keep existing fixed seasons and saved races as they are. Review or sync the local car catalog,
+accept a proposed year only after checking its evidence, and keep a year explicitly unknown when
+appropriate. Create the future season, choose its mode and define its clauses. Preview unknown
+metadata and overlaps before freezing. A later catalog correction applies to future pools; it
+cannot replace the exact membership of a used frozen pool.
+
+Data Audit separates pool integrity problems from Car eligibility information. Unknown category
+cannot satisfy category clauses. Unknown drivetrain or year only excludes a car when that value
+is explicitly filtered. These notices do not repair metadata or classify an unknown-year vehicle
+as fictional. Backups preserve accepted source decisions, explicit unknowns and derived entry use.
