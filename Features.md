@@ -4,7 +4,7 @@
 
 - **League format:** Traditional league with all teams competing across matchdays
 - **Swiss format:** Swiss-system tournament with automatic pairing (see [Swiss Pairing](#swiss-pairing))
-- Each season has a pool of eligible cars and tracks
+- Each season has eligible cars and tracks. [Season car pools](Season-Car-Pools) support fixed cars or named category entries with combined clauses and exact frozen membership
 - Season drivers are assigned to teams per season via `SeasonDriver`
 - A team can leave a season once it holds no place in any of the season's phases and nothing in the season references it: no match, lineup, season driver, playoff place or team replacement. Other teams do not block it. When the last sub-team leaves, its parent leaves too, unless the parent is still referenced
 
@@ -119,7 +119,7 @@ indicator and `v.timeSpeed` for the mode-aware time-progression label.
 - **Master data:** Full GT7 car and track catalog (importable via [GT7 Sync](GT7-Sync))
 - Official car categories and drivetrains, accepted model years and proposed-year evidence are editable per field. Manual overrides include explicitly unknown years
 - [GT7 Sync](GT7-Sync) selects existing-car metadata updates separately from new imports, preserves identities/images/relationships, and requires fresh review when source or local data changes. Backup/restore keeps the metadata and review decisions
-- **Season pools:** Each season defines which cars and tracks are eligible
+- **Season pools:** Configure fixed cars or combined category entries, preview local eligibility and freeze disjoint membership. Catalog changes preserve frozen choices; see [Season car pools](Season-Car-Pools)
 - **Image upload:** Car and track images stored locally
 - Cars linked to race results, tracks linked to races
 
@@ -140,10 +140,10 @@ Detailed guide: [Data Audit](Data-Audit).
 
 > Available since v1.10. Detailed guide: [Backup & Restore](Backup-and-Restore).
 
-- Full database backup/restore at `/admin/backup` — captures all 27 entity tables and the `uploads/` tree into a single ZIP
+- Full database backup/restore at `/admin/backup` — captures all 30 entity tables and the `uploads/` tree into a single ZIP
 - **Export:** streaming ZIP download (`ctc-backup-<ISO-instant>.zip`) with `manifest.json` (schema version + per-table row counts) + `data/<entity>.json` + `uploads/`
 - **Import:** preview screen with row-count diff and schema-version check; replace-all transaction — database is only touched after explicit confirmation
-- **Schema-version gate:** accepts schema versions 1, 2 and 3 and rejects any other version with HTTP 400 before any DB write
+- **Schema-version gate:** accepts schema versions 1, 2, 3 and 4 and rejects any other version with HTTP 400 before any DB write
 - **Auto-backup-before-import:** every import is preceded by an automatic ZIP at `<import-backups-dir>/<timestamp>/auto-backup-before-import.zip`, retained for 24 hours along with the previous `uploads-old/` tree
 - **Import lock:** while an import runs, every admin page shows a yellow read-only banner; concurrent writes are rejected with HTTP 503
 - **Audit log:** every import is recorded in the `data_import_audit` table

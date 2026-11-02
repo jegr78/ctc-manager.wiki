@@ -49,6 +49,7 @@ Resolutions:
 | Ambiguous public URLs | Base slugs shared by several profiles; slugs of deleted profiles; profiles without a stored slug that collide |
 | Inconsistent race settings | Equal Conditions with a numeric multiplier, negative multipliers or missing modes; missing numeric values remain incomplete drafts |
 | Car metadata without valid review evidence | Invalid accepted/proposed years or accepted years without source and review evidence; unknown years remain valid |
+| Season car pool inconsistencies | Invalid definitions, empty or overlapping frozen membership, draft members, foreign race references, selections outside membership, bye selections and repeated entry use by the effective home team; snapshots remain unchanged |
 
 ## Repairs
 

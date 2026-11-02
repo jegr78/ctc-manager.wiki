@@ -4,8 +4,8 @@
 
 ## Overview
 
-CTC Manager v1.10 ships a full database backup/restore feature for admins. A backup captures all
-24 operative entity tables (seasons, matchdays, races, results, drivers, teams, etc.) and the
+CTC Manager provides database backup and restore for admins. A backup captures all
+30 operative entity tables (seasons, matchdays, races, results, drivers, teams, etc.) and the
 `uploads/` tree (team logos, race attachments) into a single ZIP. An import replaces the live
 database atomically — schema-version-gated to prevent catastrophic data loss across major versions.
 
@@ -46,14 +46,25 @@ aborts before the auto-backup and before any table or upload changes, and asks y
 
 ## Schema Version
 
-The backup format carries a `schema_version` integer (currently `3`). The import accepts versions
-`1`, `2` and `3` and rejects any other version BEFORE any database write.
+The backup format carries a `schema_version` integer (currently `4`). The import accepts versions
+`1`, `2`, `3` and `4` and rejects any other version BEFORE any database write.
 
 Every data file must hold exactly the rows the manifest announces for its table. A missing data file,
 a manifest-only archive or a changed row count rejects the backup at preview and again before the
 import wipes any table. The only permitted gaps are tables an older version did not export: a version `1` backup has
 neither the Discord tables nor `site_slugs`, a version `2` backup has no `site_slugs`. The error names every table that does not match. An archive
 with two entries of the same name is rejected as unsafe.
+
+Versions 1 through 3 may omit the three season car pool files and default missing season fields
+to fixed cars and draft state. Schema 4 requires those files even when empty. It preserves entry,
+clause and member IDs, frozen mode/state and saved race references. Restore never reevaluates
+membership against the current car catalog.
+
+Preflight checks complete category selections, same-season ownership, frozen membership, byes
+and duplicate entry use by the effective home team before replacing data. Malformed scalar fields
+and duplicate IDs fail immediately. Schema 4 retains at most 100,000 compact reference rows;
+archives exceeding that validation budget are refused before replacement. Legacy fixed-only rows
+are validated without retention. See [Season car pools](Season-Car-Pools).
 
 The schema version is bumped manually when the on-disk wire shape changes incompatibly (added /
 removed / renamed entity fields, FK changes).
