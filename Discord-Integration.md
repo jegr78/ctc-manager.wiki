@@ -89,3 +89,29 @@ Approval, manual closure and ordinary cutoff independently control whether entry
 Collection remains off until confidentiality and rollout checks pass. Automated verification
 uses offline transport and synthetic records. Live UAT requires separately authorized test-guild
 configuration; never use real team picks as fixtures.
+
+
+## Review submissions and manage exceptions
+
+Open **Review team picks** from a race or matchday workspace. The internal review list filters
+season, matchday and submission state. A passed deadline does not make a saved submission missing.
+The detail page shows the exact target, current and approved revision, authors/timestamps,
+current return reason and the complete immutable revision/decision history.
+
+Choose a decision and enter its reason. Missing submissions can be opened and unapproved
+submissions returned for correction without a new deadline. Closing blocks team entry; approval
+applies the exact selected revision and locks team editing. These actions never post to Discord.
+
+Compare the current submission with existing internal settings. Differing settings require an
+explicit replacement decision. If the submission or internal settings changed while the page
+was open, the save is refused and the reason remains available. Reload and review the current
+version before applying another decision.
+
+**Correct approved settings** saves a separate correction with its reason. The original approved
+revision, history and team lock remain. For category pools, choose an entry and use native
+**Refresh choices** before choosing a member car. The forms work without JavaScript and retain
+invalid values beside field errors. A correction stays internal until separately published.
+A restore or application restart invalidates open review and correction forms; reload before deciding.
+
+Collection remains disabled until confidentiality and operational rollout acceptance. Existing
+management publication controls remain separate.
