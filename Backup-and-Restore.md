@@ -5,7 +5,7 @@
 ## Overview
 
 CTC Manager provides database backup and restore for admins. A backup captures all
-34 operative entity tables (seasons, matchdays, races, results, drivers, teams, etc.) and the
+36 operative entity tables (seasons, matchdays, races, results, drivers, teams, etc.) and the
 referenced uploaded files, including logos, car/track images and saved race attachments, into a single ZIP. An import replaces the live
 database in one transaction and accepts only supported backup schema versions.
 
@@ -46,8 +46,8 @@ aborts before the auto-backup and before any table or upload changes, and asks y
 
 ## Schema Version
 
-The backup format carries a `schema_version` integer (currently `6`). The import accepts versions
-`1`, `2`, `3`, `4`, `5` and `6` and rejects any other version BEFORE any database write.
+The backup format carries a `schema_version` integer (currently `7`). The import accepts versions
+`1`, `2`, `3`, `4`, `5`, `6` and `7` and rejects any other version BEFORE any database write.
 
 Every data file must hold exactly the rows the manifest announces for its table. A missing data file,
 a manifest-only archive or a changed row count rejects the backup at preview and again before the
@@ -56,7 +56,7 @@ neither the Discord tables nor `site_slugs`, a version `2` backup has no `site_s
 with two entries of the same name is rejected as unsafe.
 
 Versions 1 through 3 may omit the three season car pool files and default missing season fields
-to fixed cars and draft state. Schemas 4 through 6 require those files even when empty. It preserves entry,
+to fixed cars and draft state. Schemas 4 through 7 require those files even when empty. It preserves entry,
 clause and member IDs, frozen mode/state and saved race references. Restore never reevaluates
 membership against the current car catalog.
 
@@ -78,7 +78,12 @@ binding file and restore without channel grants. Preflight checks binding refere
 team/channel scope uniqueness and shared match-channel conflicts. A committed restore invalidates
 pending interaction generations, so members must start their interaction again.
 
-Collection remains unavailable while submission and confidentiality follow-ups are pending.
+Schema 7 retains immutable publication attempts and confirmed field masks. Versions 1 through 6
+may omit both publication files. Restore preserves exact captured content, unresolved deliveries
+and season catalog memberships without querying Discord or resending messages. Legacy-only
+publication receipts do not activate the private-archive gate.
+
+Collection remains unavailable until final confidentiality and rollout acceptance in #286.
 The outgoing Gateway and internal channel setup are available as a gated foundation. Until
 confidentiality support is ready, archives containing an enabled collection flag, a private race
 marker or pick history are rejected at preview and execution before any database wipe. Disabling
