@@ -83,11 +83,11 @@ may omit both publication files. Restore preserves exact captured content, unres
 and season catalog memberships without querying Discord or resending messages. Legacy-only
 publication receipts do not activate the private-archive gate.
 
-Collection remains unavailable until final confidentiality and rollout acceptance in #286.
-The outgoing Gateway and internal channel setup are available as a gated foundation. Until
-confidentiality support is ready, archives containing an enabled collection flag, a private race
-marker or pick history are rejected at preview and execution before any database wipe. Disabling
-the bot does not clear existing private history or enrollment.
+The delivered confidentiality capability supports valid private-history archives under the complete
+preflight and writer-admission rules. Invalid ownership, history pointers and publication evidence
+are rejected before any wipe. Disabling the Gateway does not clear enrollment or immutable history.
+Restored sessions are invalidated; reconnecting never registers commands or resends public outputs.
+Follow the [operator rollout checklist](Discord-Integration#operator-rollout-checklist) before accepting real submissions.
 
 The schema version is bumped manually when the on-disk wire shape changes incompatibly (added /
 removed / renamed entity fields, FK changes).
