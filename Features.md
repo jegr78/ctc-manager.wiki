@@ -141,11 +141,19 @@ Detailed guide: [Data Audit](Data-Audit).
 
 > Available since v1.10. Detailed guide: [Backup & Restore](Backup-and-Restore).
 
-- Full database backup/restore at `/admin/backup` — captures all 30 entity tables and referenced uploaded files into a single ZIP
+- Full database backup/restore at `/admin/backup` — captures all 41 entity tables and referenced uploaded files into a single ZIP
 - **Export:** streaming ZIP download (`ctc-backup-<ISO-instant>.zip`) with `manifest.json` (schema version + per-table row counts) + `data/<entity>.json` + `uploads/`
 - **Import:** preview screen with row-count diff and schema-version check; replace-all transaction — database is only touched after explicit confirmation
-- **Schema-version gate:** accepts schema versions 1, 2, 3 and 4 and rejects any other version with HTTP 400 before any DB write
+- **Schema-version gate:** accepts schema versions 1 through 8 and rejects any other version with HTTP 400 before any DB write
 - **Auto-backup-before-import:** every import is preceded by an automatic ZIP at `<import-backups-dir>/<timestamp>/auto-backup-before-import.zip`, retained for 24 hours along with the previous `uploads-old/` tree
 - **Import lock:** while an import runs, every admin page shows a yellow read-only banner; concurrent writes are rejected with HTTP 503
 - **Audit log:** every import is recorded in the `data_import_audit` table
 - Operator runbook for manual recovery: [`docs/operations/import-runbook.md`](https://github.com/jegr78/ctc-manager/blob/master/docs/operations/import-runbook.md)
+
+## Incident reporting
+
+Prepare reporting from a regular match or playoff pairing through native management forms.
+Explicit channel binding and future deadline confirmation precede reporting. Permanent cases
+retain their original race, creator, party, revisions and withdrawal history. Backups and the
+read-only audit cover incident integrity. Live Discord intake, notices, linked threads and
+rulings remain separate delivery units. See [Incident reporting](Incident-Reporting).

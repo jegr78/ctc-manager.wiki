@@ -168,8 +168,8 @@ per captured image. No live Discord messages or command registration are needed 
 
 ## Publication backup and recovery
 
-Schema 7 exports all 36 entity tables, including immutable publication attempts and confirmed
-snapshots. Schemas 1 through 6 may omit the new publication files. Restore preserves exact masks,
+Current schema 8 exports all 41 entity tables, including immutable publication attempts, confirmed
+snapshots and permanent incident history. Schemas 1 through 6 may omit the new publication files. Restore preserves exact masks,
 versions, unresolved outcomes and season catalog memberships without querying Discord or resending
 messages. Legacy-only publication receipts remain restorable without enabling collection. Archives
 with valid private enrollment and history restore after the complete preflight. Invalid references,
@@ -254,3 +254,10 @@ live guild registration, messages, production changes and test-guild UAT need se
   before accepting real submissions.
 - [ ] Keep the existing Google Forms available until the operator deliberately retires them.
   Do not delete Forms or migrate old responses automatically.
+
+## Incident reporting
+
+Management prepares canonical regular or playoff reporting contexts and explicitly confirms a
+future deadline. Stored cases retain immutable history and original attribution. This foundation
+does not register incident commands or enable live Discord intake, notices or publication.
+See [Incident reporting](Incident-Reporting) for native management and backup behavior.

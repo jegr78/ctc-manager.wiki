@@ -5,7 +5,7 @@
 ## Overview
 
 CTC Manager provides database backup and restore for admins. A backup captures all
-36 operative entity tables (seasons, matchdays, races, results, drivers, teams, etc.) and the
+41 operative entity tables (seasons, matchdays, races, results, drivers, teams, etc.) and the
 referenced uploaded files, including logos, car/track images and saved race attachments, into a single ZIP. An import replaces the live
 database in one transaction and accepts only supported backup schema versions.
 
@@ -46,8 +46,8 @@ aborts before the auto-backup and before any table or upload changes, and asks y
 
 ## Schema Version
 
-The backup format carries a `schema_version` integer (currently `7`). The import accepts versions
-`1`, `2`, `3`, `4`, `5`, `6` and `7` and rejects any other version BEFORE any database write.
+The backup format carries a `schema_version` integer (currently `8`). The import accepts versions
+`1`, `2`, `3`, `4`, `5`, `6`, `7` and `8` and rejects any other version BEFORE any database write.
 
 Every data file must hold exactly the rows the manifest announces for its table. A missing data file,
 a manifest-only archive or a changed row count rejects the backup at preview and again before the
@@ -56,7 +56,7 @@ neither the Discord tables nor `site_slugs`, a version `2` backup has no `site_s
 with two entries of the same name is rejected as unsafe.
 
 Versions 1 through 3 may omit the three season car pool files and default missing season fields
-to fixed cars and draft state. Schemas 4 through 7 require those files even when empty. It preserves entry,
+to fixed cars and draft state. Schemas 4 through 8 require those files even when empty. It preserves entry,
 clause and member IDs, frozen mode/state and saved race references. Restore never reevaluates
 membership against the current car catalog.
 
@@ -88,6 +88,13 @@ preflight and writer-admission rules. Invalid ownership, history pointers and pu
 are rejected before any wipe. Disabling the Gateway does not clear enrollment or immutable history.
 Restored sessions are invalidated; reconnecting never registers commands or resends public outputs.
 Follow the [operator rollout checklist](Discord-Integration#operator-rollout-checklist) before accepting real submissions.
+
+Schema 8 adds five permanent incident tables for canonical contexts, reporting windows, cases,
+revisions and events. All five files are required even when empty. Versions 1 through 7 restore
+without incident records or invented windows. Preflight verifies exact ownership, original party
+snapshots, sequential immutable decisions and cutoff evidence before replacing live data. It
+retains at most 100,000 compact reference values and does not retain private report payload text.
+No restore sends incident messages. See [Incident reporting](Incident-Reporting).
 
 The schema version is bumped manually when the on-disk wire shape changes incompatibly (added /
 removed / renamed entity fields, FK changes).

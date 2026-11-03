@@ -53,6 +53,7 @@ Resolutions:
 | Car eligibility information | Unknown category, drivetrain or accepted year; explains which explicit filters cannot match. Unknown years are valid, including deliberately cleared years. No values or frozen snapshots are filled or recomputed |
 | Season car pool inconsistencies | Invalid definitions, empty or overlapping frozen membership, draft members, foreign race references, selections outside membership, bye selections and repeated entry use by the effective home team; snapshots remain unchanged |
 | Private picks and channel bindings | The first inconsistent channel binding, original target, immutable revision/decision sequence, state pointer, approved setup or pending reservation. Binding checks cover references, numeric IDs, scope uniqueness and shared match-channel conflicts. Expired deadlines remain valid history; no payload text is displayed and no Discord lookup or repair occurs |
+| Permanent incident history | Canonical pairing/race ownership, original attribution, window decisions, sequential revisions and frozen pointers. Reports the first inconsistent row using a safe identity, without private payload text, repairs or Discord calls |
 
 ## Repairs
 
