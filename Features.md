@@ -153,7 +153,9 @@ Detailed guide: [Data Audit](Data-Audit).
 ## Incident reporting
 
 Prepare reporting from a regular match or playoff pairing through native management forms.
-Explicit channel binding and future deadline confirmation precede reporting. Permanent cases
-retain their original race, creator, party, revisions and withdrawal history. Backups and the
-read-only audit cover incident integrity. Live Discord intake, notices, linked threads and
-rulings remain separate delivery units. See [Incident reporting](Incident-Reporting).
+Explicit channel binding and future deadline confirmation precede reporting. Private `/incidents`
+dialogs resolve current match roles, collect four source fields and require explicit confirmation.
+Reporters can retrieve their own cases, edit or withdraw before cutoff. Permanent cases retain
+their original race, creator, party, revisions and withdrawal history. Backups and the read-only
+audit cover incident integrity. Neutral notices, linked threads and rulings remain separate
+delivery units; command registration and activation are explicit operator actions. See [Incident reporting](Incident-Reporting).

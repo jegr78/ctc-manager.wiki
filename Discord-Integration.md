@@ -258,6 +258,8 @@ live guild registration, messages, production changes and test-guild UAT need se
 ## Incident reporting
 
 Management prepares canonical regular or playoff reporting contexts and explicitly confirms a
-future deadline. Stored cases retain immutable history and original attribution. This foundation
-does not register incident commands or enable live Discord intake, notices or publication.
+future deadline. Stored cases retain immutable history and original attribution. Private `/incidents` dialogs reuse the existing connection and derive team/organization
+attribution from current match roles. Reporter-only views, versioned edits and withdrawal remain
+private. Command registration and activation are explicit operator steps; notices, linked threads
+and rulings remain later delivery units.
 See [Incident reporting](Incident-Reporting) for native management and backup behavior.
