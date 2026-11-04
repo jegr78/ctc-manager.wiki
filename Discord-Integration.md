@@ -168,7 +168,7 @@ per captured image. No live Discord messages or command registration are needed 
 
 ## Publication backup and recovery
 
-Current schema 8 exports all 41 entity tables, including immutable publication attempts, confirmed
+Current schema 10 exports all 43 entity tables, including immutable publication attempts, confirmed
 snapshots and permanent incident history. Schemas 1 through 6 may omit the new publication files. Restore preserves exact masks,
 versions, unresolved outcomes and season catalog memberships without querying Discord or resending
 messages. Legacy-only publication receipts remain restorable without enabling collection. Archives
@@ -306,3 +306,20 @@ review every unresolved restored operation afresh. Then use **Resume this report
 with a reason and confirmation. A stale form from before restore cannot authorize resumption.
 Restarting the application does not remove the pause. Recovery-check and outbound-disabled mode
 continue to block external calls regardless of the worker switch.
+
+
+### Linked incident discussions
+
+After the confirmed cutoff, active frozen reports receive linked match and private stewards
+threads, with a private reference back to the match discussion. Configure the exact stewards
+text/forum parent, staff-role allowlist and forum tags in **Discord Config**. Every detailed post
+checks current guild, type, parent visibility and bot rights. Text threads start from their own
+new detailed message. Forum posts use the documented nested starter and required tags.
+
+Public content keeps the reporting party and complete incident facts; personal submitting-account
+metadata and private destination links stay internal. Stored per-step outcomes make partial
+success visible. Unknown creates, ambiguous markers and deleted known objects never trigger
+blind replacement. Native recovery verifies existing objects or a bounded complete absence,
+including archived records and standalone public starters. Restored steps require fresh review
+individually. The existing worker switch and outbound policy still control all sends. See
+[Incident reporting](Incident-Reporting) for setup, recovery controls and search bounds.

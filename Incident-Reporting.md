@@ -4,7 +4,7 @@ Permanent incident records belong to their original match and concrete race. Reg
 views of the same pairing share one incident context. Management explicitly prepares reporting
 and confirms its deadline. The private `/incidents` workflow supports confirmed submission,
 My reports, editing and withdrawal. Operator activation follows the complete rollout acceptance;
-neutral notices, discussion threads and rulings are separate delivery units.
+neutral notices and linked post-deadline discussions retain separate delivery state. Ruling publication is not yet available.
 
 ## Prepare a reporting window
 
@@ -88,12 +88,58 @@ mappings reject the full import before race or driver changes. Protected case re
 cannot be silently reassigned or deleted. Open reporting blocks channel archival; archiving a
 closed reporting context preserves its frozen history.
 
+## Linked discussions after cutoff
+
+In **Discord Config**, open **Private incident discussions**. Set the exact **Stewards parent
+channel ID** and the comma-separated **Stewards and management role IDs**. For a forum, also
+set **Stewards forum tag IDs**, including any required tags. The parent must belong to the saved
+guild and be a private text or forum channel. The bot needs current view, history, message and
+thread permissions. Its message-bound text threads additionally require public-thread creation;
+forum posts use the forum's message permission and selected tags.
+
+Include the authorized stewards/management roles that can see the parent. Everyone, match-team
+roles and other broad role/member access are rejected. The server owner and the bot's own managed
+integration role are the built-in exceptions. These settings do not rewrite Discord permissions.
+Threads inherit the parent's visibility, so confirm that visibility before activation.
+
+After cutoff, the worker publishes only active reports' frozen revisions. It creates the private
+stewards thread first, then a new detailed starter and thread in the recorded match channel, then
+a private link back to the match discussion. A private forum uses its forum-post endpoint with a
+nested starter. Each successful step is stored separately. The earlier neutral receipt remains
+a separate historical message. Once the public discussion is complete, an unsent neutral receipt is superseded.
+
+Public details identify the reporting party and include involved drivers, replay timestamp,
+description and evidence references. Long text stays complete across ordered messages. The bot
+adds no submitting-account name, ID, avatar, personal mention or private stewards link. Mentions
+are suppressed. Original facts, case identity and both references remain in the Manager.
+
+The delivery page shows the current step and each known thread link. **Existing case message or
+thread, verify and adopt** requires the existing message ID, or the forum thread ID for an unknown
+forum starter. The server verifies actual target, bot authorship and the permanent case/step marker,
+including recorded earlier successes. **Confirmed missing** performs a bounded remote absence
+check; finding an existing result adopts it instead of posting again. No recovery action itself
+posts a message. A reason, explicit review and the current form version/generation are required.
+
+Unknown creations check active and archived records in the actual target. Searches stop at fifty
+target threads, ten archive pages and ten pages of one hundred messages per channel. Missing
+completeness information, conflicting facts/markers, ambiguous starters or a reached limit keep
+recovery unresolved. An orphaned public starter also prevents treating the private side as absent.
+Known deleted threads retain their historical references and do not cause automatic replacement.
+
+Claims last ten minutes. Every detailed HTTP attempt and retry checks its captured deadline;
+a late response still needs the current token, version, generation and lease before recording
+success. After restore, each later disclosure step needs its own fresh remote review. Resuming a
+context authorizes its reviewed work; a completed step consumes that step's operational review.
+This protects against messages posted after the restored backup was taken.
+
 ## Backup and restore
 
-Schema 9 exports all 42 entity tables, including incident history and permanent delivery operations. These archives
+Schema 10 exports all 43 entity tables, including incident history and permanent delivery operations. These archives
 contain private reports and require restricted handling. Restore validates ownership and
 immutable history before replacing live data. Supported schema versions 1 through 7 restore
-without incident records or invented reporting windows. No restore sends incident messages.
+without incident records or invented reporting windows. Schemas 1 through 9 invent no linked
+publication mapping. New archives preserve exact configuration, step outcomes and thread/message
+references; operational delivery approvals reset. No restore sends incident messages.
 
 A committed restore resets transient dialogs. Reporters begin a new interaction; permanent case history and original receipts remain stored. No restore sends incident messages.
 
@@ -111,8 +157,8 @@ The worker defaults off. After the complete incident rollout acceptance, explici
 The worker does not require a connected Gateway or browser and never opens reporting windows.
 Every five seconds after its previous run, it discovers up to ten due windows and ten receipts
 from the database. It closes due windows under their current stored deadline and captures each
-active report's final immutable revision. Withdrawn reports are excluded. Detailed thread
-publication is a separate operation and is not performed by the neutral receipt sender.
+active report's final immutable revision. Withdrawn reports are excluded. It then discovers up to
+ten due disclosure steps. Neutral receipts and detailed thread publication keep separate outcomes.
 
 Strict cutoff checks run in every report mutation, independently of worker availability.
 A manual deadline change invalidates the old scheduled assumption because closure reads the

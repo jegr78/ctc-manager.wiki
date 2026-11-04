@@ -92,8 +92,8 @@ Follow the [operator rollout checklist](Discord-Integration#operator-rollout-che
 Schema 8 adds five permanent incident tables for canonical contexts, reporting windows, cases,
 revisions and events. All five files are required even when empty. Versions 1 through 7 restore
 without incident records or invented windows. Preflight verifies exact ownership, original party
-snapshots, sequential immutable decisions and cutoff evidence before replacing live data. It
-retains at most 100,000 compact reference values and does not retain private report payload text.
+snapshots, sequential immutable decisions and cutoff evidence before replacing live data. Preflight
+enforces the archive's existing per-entry limits and a 100,000-reference budget.
 No restore sends incident messages. See [Incident reporting](Incident-Reporting).
 
 Schema 9 adds incident delivery operations with exact immutable revision references, operation
@@ -103,6 +103,19 @@ new work later queued in that context. Historical review reasons remain stored, 
 review grants are excluded from export and reset on import. Review every unresolved operation
 against Discord and explicitly resume the context before external work can continue. Preflight
 rejects forged pause/review fields and foreign revision or destination references before wipe.
+
+Schema 10 adds permanent incident thread-publication mappings and the explicit private stewards
+parent, staff-role allowlist and forum-tag configuration. All 43 entity tables round-trip. The
+archive preserves original facts, immutable revision ownership, each successful starter/message
+and both thread identities. Preflight rejects contradictory destinations, source/chunk counts,
+step order, reused remote identities and forged operational approvals before any wipe. The
+read-only Data Audit applies the same consistency rules without repairing evidence.
+
+Schemas 1 through 9 invent no thread mapping. Every restored context stays paused and previous
+operational review grants reset. Each later disclosure step needs fresh remote proof, including
+work that may have happened after the backup point. A current case marker with conflicting
+remotely published facts remains unresolved. See [Incident reporting](Incident-Reporting) for
+known-ID adoption, bounded active/archived searches and resumption controls.
 
 The schema version is bumped manually when the on-disk wire shape changes incompatibly (added /
 removed / renamed entity fields, FK changes).

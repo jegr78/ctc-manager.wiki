@@ -141,10 +141,10 @@ Detailed guide: [Data Audit](Data-Audit).
 
 > Available since v1.10. Detailed guide: [Backup & Restore](Backup-and-Restore).
 
-- Full database backup/restore at `/admin/backup` — captures all 42 entity tables and referenced uploaded files into a single ZIP
+- Full database backup/restore at `/admin/backup` — captures all 43 entity tables and referenced uploaded files into a single ZIP
 - **Export:** streaming ZIP download (`ctc-backup-<ISO-instant>.zip`) with `manifest.json` (schema version + per-table row counts) + `data/<entity>.json` + `uploads/`
 - **Import:** preview screen with row-count diff and schema-version check; replace-all transaction — database is only touched after explicit confirmation
-- **Schema-version gate:** accepts schema versions 1 through 9 and rejects any other version with HTTP 400 before any DB write
+- **Schema-version gate:** accepts schema versions 1 through 10 and rejects any other version with HTTP 400 before any DB write
 - **Auto-backup-before-import:** every import is preceded by an automatic ZIP at `<import-backups-dir>/<timestamp>/auto-backup-before-import.zip`, retained for 24 hours along with the previous `uploads-old/` tree
 - **Import lock:** while an import runs, every admin page shows a yellow read-only banner; concurrent writes are rejected with HTTP 503
 - **Audit log:** every import is recorded in the `data_import_audit` table
@@ -159,4 +159,7 @@ Reporters can retrieve their own cases, edit or withdraw before cutoff. Permanen
 their original race, creator, party, revisions and withdrawal history. Backups and the read-only
 audit cover incident integrity. First submissions atomically request a detail-free public receipt. A bounded worker closes due
 windows and recovers persisted work. Unknown sends require management reconciliation; restored
-contexts pause external delivery. Detailed threads and rulings remain separate delivery units; command registration and activation are explicit operator actions. See [Incident reporting](Incident-Reporting).
+contexts pause external delivery. Active frozen cases receive linked match and private stewards discussions after cutoff, with
+separately stored step outcomes, current permission checks and verified recovery. Long facts stay
+complete and personal submitting-account metadata stays internal. Command registration and
+activation are explicit operator actions. See [Incident reporting](Incident-Reporting).
