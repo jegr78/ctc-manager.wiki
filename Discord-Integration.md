@@ -168,7 +168,7 @@ per captured image. No live Discord messages or command registration are needed 
 
 ## Publication backup and recovery
 
-Current schema 10 exports all 43 entity tables, including immutable publication attempts, confirmed
+Current schema 11 exports all 46 entity tables, including immutable publication attempts, confirmed
 snapshots and permanent incident history. Schemas 1 through 6 may omit the new publication files. Restore preserves exact masks,
 versions, unresolved outcomes and season catalog memberships without querying Discord or resending
 messages. Legacy-only publication receipts remain restorable without enabling collection. Archives
@@ -260,8 +260,10 @@ live guild registration, messages, production changes and test-guild UAT need se
 Management prepares canonical regular or playoff reporting contexts and explicitly confirms a
 future deadline. Stored cases retain immutable history and original attribution. Private `/incidents` dialogs reuse the existing connection and derive team/organization
 attribution from current match roles. Reporter-only views, versioned edits and withdrawal remain
-private. Command registration and activation are explicit operator steps; notices, linked threads
-and rulings remain later delivery units.
+private. Command registration and activation are explicit operator steps. Durable notices and linked
+threads retain their own delivery state. Management explicitly approves saved ruling versions for
+the known match incident thread; corrections edit the verified known bot post. Unknown outcomes
+and restored ruling work require fresh review. Saving a draft sends nothing and changes no scores.
 See [Incident reporting](Incident-Reporting) for native management and backup behavior.
 
 

@@ -46,8 +46,8 @@ aborts before the auto-backup and before any table or upload changes, and asks y
 
 ## Schema Version
 
-The backup format carries a `schema_version` integer (currently `9`). The import accepts versions
-`1`, `2`, `3`, `4`, `5`, `6`, `7`, `8` and `9` and rejects any other version BEFORE any database write.
+The backup format carries a `schema_version` integer (currently `11`). The import accepts versions
+`1` through `11` and rejects any other version BEFORE any database write.
 
 Every data file must hold exactly the rows the manifest announces for its table. A missing data file,
 a manifest-only archive or a changed row count rejects the backup at preview and again before the
@@ -116,6 +116,14 @@ operational review grants reset. Each later disclosure step needs fresh remote p
 work that may have happened after the backup point. A current case marker with conflicting
 remotely published facts remains unresolved. See [Incident reporting](Incident-Reporting) for
 known-ID adoption, bounded active/archived searches and resumption controls.
+
+Schema 11 adds ruling aggregates, immutable ruling revisions and exact publication attempts.
+All 46 entity tables round-trip, including prior confirmed text, known bot-message IDs, uncertain
+corrections and internal management attribution. New disclosures retain their captured pairing
+and concrete race/leg captions. Schemas 1 through 10 invent neither ruling history nor captions.
+Preflight validates current and historical confirmation pointers, exact payloads/nonces and
+reserved incident-message identities before wipe. Restored contexts stay paused; unresolved
+ruling work needs fresh remote review before resumption. Previous operational grants reset.
 
 The schema version is bumped manually when the on-disk wire shape changes incompatibly (added /
 removed / renamed entity fields, FK changes).

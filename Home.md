@@ -15,7 +15,7 @@ CTC Manager is a Spring Boot 4.x administration application for managing a Gran 
 | [Backup & Restore](Backup-and-Restore) | Database export/import, schema versioning, recovery |
 | [Data Audit](Data-Audit) | Read-only check of historical data for inconsistencies |
 | [Discord Integration](Discord-Integration) | Per-match channels, private team picks and management review, confirmed publication, forum threads and pre-flight gates |
-| [Incident Reporting](Incident-Reporting) | Private reports, post-deadline linked discussions and verified delivery recovery |
+| [Incident Reporting](Incident-Reporting) | Private reports, permanent case history, explicit steward rulings and verified delivery recovery |
 | [GT7 Sync](GT7-Sync) | Car and track scraping from gran-turismo.com |
 | [Static Site Generation](Static-Site-Generation) | GitHub Pages output, generated pages |
 | [Docker](Docker) | Local and production Docker Compose setups |

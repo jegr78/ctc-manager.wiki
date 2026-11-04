@@ -4,7 +4,7 @@ Permanent incident records belong to their original match and concrete race. Reg
 views of the same pairing share one incident context. Management explicitly prepares reporting
 and confirms its deadline. The private `/incidents` workflow supports confirmed submission,
 My reports, editing and withdrawal. Operator activation follows the complete rollout acceptance;
-neutral notices and linked post-deadline discussions retain separate delivery state. Ruling publication is not yet available.
+neutral notices and linked post-deadline discussions retain separate delivery state. Management saves versioned ruling drafts and explicitly approves their publication into the known match incident thread.
 
 ## Prepare a reporting window
 
@@ -132,14 +132,50 @@ success. After restore, each later disclosure step needs its own fresh remote re
 context authorizes its reviewed work; a completed step consumes that step's operational review.
 This protects against messages posted after the restored backup was taken.
 
+## Case history and steward rulings
+
+1. Open **Incident reports** at the pairing, then follow the case reference to its permanent detail page.
+   Active and withdrawn reports retain their original race, reporting party, creator, immutable
+   report revisions, deadline decisions and both known Discord thread links.
+2. Enter **Public ruling text** and choose **Save draft version**. Saving retains the exact text,
+   manager, time and internal reason as a new version. It sends no Discord message. The escaped
+   **Public preview** shows the saved version that can be approved.
+3. After the report is frozen and the match incident thread is confirmed, choose
+   **Publish saved ruling version**. This explicitly queues that version for the stored thread.
+   A later draft does not change the approved payload. Reload after a stale version or restore.
+4. Check **Ruling delivery** and **Confirmed ruling** separately. Queued work is not a confirmed
+   Discord judgment. A correction needs a new saved version and an internal reason, then another
+   explicit approval. It edits the verified known ruling post and keeps prior versions internally.
+
+Public ruling text contains the case reference and permanent case marker. The management author
+and internal correction reason are not appended. Neither drafts, publication nor reconciliation
+change race results, penalty points or standings. Discord discussion is not interpreted as a ruling.
+
+Unknown sends and edits require **Review ruling delivery**. Inspect the exact approved ruling in
+the known match incident thread, choose the verified outcome, enter a reason and confirm the
+review checkbox. The server independently verifies an existing exact ruling or its absence before
+recording confirmation or permitting a retry. Conflicting or multiple ruling posts remain unresolved.
+Corrections preserve the same known bot-message ID. A verified archived target can be reopened;
+a deleted or mismatched target does not cause a replacement thread or post.
+
+A restored context remains paused. Fresh review of unresolved ruling work joins review of its
+receipt and disclosure steps before **Resume delivery** is available. A prior review grant
+is not imported. The bounded worker remains explicitly opt-in; creating a draft never enables it.
+
+New disclosures freeze the visible pairing and concrete race/leg labels before first persistence.
+Later team renames or race reordering cannot rewrite that approved public identity. Existing
+schema-10 disclosures retain their original exact format and known delivery evidence.
+
 ## Backup and restore
 
-Schema 10 exports all 43 entity tables, including incident history and permanent delivery operations. These archives
+Schema 11 exports all 46 entity tables, including incident history and permanent delivery operations. These archives
 contain private reports and require restricted handling. Restore validates ownership and
 immutable history before replacing live data. Supported schema versions 1 through 7 restore
 without incident records or invented reporting windows. Schemas 1 through 9 invent no linked
 publication mapping. New archives preserve exact configuration, step outcomes and thread/message
-references; operational delivery approvals reset. No restore sends incident messages.
+references; operational delivery approvals reset. Schema 11 also preserves ruling drafts, immutable
+versions, exact approved publication snapshots and known confirmed message IDs. Schemas 1 through
+10 invent no rulings or new frozen captions. No restore sends incident messages.
 
 A committed restore resets transient dialogs. Reporters begin a new interaction; permanent case history and original receipts remain stored. No restore sends incident messages.
 
