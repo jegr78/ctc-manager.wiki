@@ -46,8 +46,8 @@ aborts before the auto-backup and before any table or upload changes, and asks y
 
 ## Schema Version
 
-The backup format carries a `schema_version` integer (currently `8`). The import accepts versions
-`1`, `2`, `3`, `4`, `5`, `6`, `7` and `8` and rejects any other version BEFORE any database write.
+The backup format carries a `schema_version` integer (currently `9`). The import accepts versions
+`1`, `2`, `3`, `4`, `5`, `6`, `7`, `8` and `9` and rejects any other version BEFORE any database write.
 
 Every data file must hold exactly the rows the manifest announces for its table. A missing data file,
 a manifest-only archive or a changed row count rejects the backup at preview and again before the
@@ -56,7 +56,7 @@ neither the Discord tables nor `site_slugs`, a version `2` backup has no `site_s
 with two entries of the same name is rejected as unsafe.
 
 Versions 1 through 3 may omit the three season car pool files and default missing season fields
-to fixed cars and draft state. Schemas 4 through 8 require those files even when empty. It preserves entry,
+to fixed cars and draft state. Schemas 4 through 9 require those files even when empty. It preserves entry,
 clause and member IDs, frozen mode/state and saved race references. Restore never reevaluates
 membership against the current car catalog.
 
@@ -95,6 +95,14 @@ without incident records or invented windows. Preflight verifies exact ownership
 snapshots, sequential immutable decisions and cutoff evidence before replacing live data. It
 retains at most 100,000 compact reference values and does not retain private report payload text.
 No restore sends incident messages. See [Incident reporting](Incident-Reporting).
+
+Schema 9 adds incident delivery operations with exact immutable revision references, operation
+identifiers, claims, known failures, uncertain outcomes and confirmed message identities. Schema 8
+may omit this file. Restoring any reporting window persistently pauses external delivery, even for
+new work later queued in that context. Historical review reasons remain stored, but operational
+review grants are excluded from export and reset on import. Review every unresolved operation
+against Discord and explicitly resume the context before external work can continue. Preflight
+rejects forged pause/review fields and foreign revision or destination references before wipe.
 
 The schema version is bumped manually when the on-disk wire shape changes incompatibly (added /
 removed / renamed entity fields, FK changes).
