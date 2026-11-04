@@ -194,7 +194,8 @@ The worker does not require a connected Gateway or browser and never opens repor
 Every five seconds after its previous run, it discovers up to ten due windows and ten receipts
 from the database. It closes due windows under their current stored deadline and captures each
 active report's final immutable revision. Withdrawn reports are excluded. It then discovers up to
-ten due disclosure steps. Neutral receipts and detailed thread publication keep separate outcomes.
+ten due disclosure steps and ten ruling publications. Neutral receipts and detailed thread
+publication keep separate outcomes.
 
 Strict cutoff checks run in every report mutation, independently of worker availability.
 A manual deadline change invalidates the old scheduled assumption because closure reads the
@@ -217,7 +218,32 @@ Every restored reporting context persistently pauses external delivery, includin
 work in that context. Archives preserve exact operation IDs, claims, failure/unknown states,
 confirmed message identities and frozen revisions. Historical review records remain history;
 operational approval flags and context resumption grants are never imported. Check Discord and
-review every unresolved restored operation afresh. Then use **Resume this reporting context**
-with a reason and confirmation. A stale form from before restore cannot authorize resumption.
+review every unresolved restored operation afresh. Then use **Resume delivery** in
+**Resume this reporting context** with a reason and confirmation. A stale form from before restore cannot authorize resumption.
 Restarting the application does not remove the pause. Recovery-check and outbound-disabled mode
 continue to block external calls regardless of the worker switch.
+
+
+## Offline acceptance and operator rollout
+
+Verification and review are recorded in the [acceptance checklist](https://github.com/jegr78/ctc-manager/blob/master/docs/verification/incident-workflow-acceptance.md) and [PR #336](https://github.com/jegr78/ctc-manager/pull/336).
+
+The acceptance flow uses synthetic teams and fake external Discord with real Gateway, transaction
+and restore services. Team and shared-organization cases retain their original reporting party,
+private author, immutable revisions, planned-start/deadline, linked threads and confirmed ruling
+through a complete backup import. Restored delivery remains paused. Before-cutoff probes include
+neutral payloads, generic previews, generated public site artifacts, logs and errors. Public
+final disclosure does not append the submitting account or management's internal ruling reason.
+
+The read-only data audit also locates overdue open windows, unrelated participants sharing one
+role, failed/unknown receipts or rulings and partial thread pairs. It displays fixed status text
+and record IDs without publishing or repairing anything. Use the existing management and verified
+recovery controls to resolve findings. Reports and decisions remain stored after disclosure.
+
+Use the [incident rollout checklist](https://github.com/jegr78/ctc-manager/blob/master/docs/operations/discord-integration.md#incident-rollout-checklist)
+for an explicitly authorized isolated guild trial and later production activation. The checklist
+covers staff-only audience, current role/thread permissions, command registration, explicit
+opening/deadline, cutoff, unknown/partial delivery and restore. An automated test is not a live
+guild UAT. Keep historical Forms and responses; retire the manual process only through an
+explicit operator decision after successful acceptance. No code or acceptance test activates
+collection, posts a real report/decision, changes scoring or removes Forms automatically.
