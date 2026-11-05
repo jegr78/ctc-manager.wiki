@@ -159,3 +159,7 @@ any wiki-side change.
 ## Team penalty revisions
 
 Schema 13 adds immutable team penalty corrections with captured race, pairing and participant identity. Restore validates the complete revision sequence, full nonnegative penalty totals, current context and correction metadata before any wipe. Schemas 1 through 12 may omit `race-penalty-revisions.json` when they declare no such rows. Older schemas cannot carry penalty history. See [Team penalty points](Team-Penalty-Points).
+
+## Regular-season walkover markers
+
+Backups preserve the forfeiting team and the match's saved scores. New exports store the team UUID. Imports also accept the older embedded-team reference, reading only its ID and retaining the canonical team-table data. Missing or null markers remain supported for old archives. Every supported archive version rejects malformed references, a nonparticipant or missing team, and a bye carrying a walkover before any live-data wipe. Ordinary valid walkovers do not prevent a penalty backup from being restored.

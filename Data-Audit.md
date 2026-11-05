@@ -66,3 +66,5 @@ values; the audit itself does not keep a history.
 ## Team penalty history
 
 The audit checks captured race and pairing identity, participants, revision sequence, nonnegative totals and correction metadata. Valid deductions participate in the aggregate comparison. Invalid history is reported with its race ID and the affected aggregate comparison is skipped. The audit does not repair revisions or publish private reasons or manager identities. See [Team penalty points](Team-Penalty-Points).
+
+The pairing audit also checks regular-season walkovers. A forfeiting team must be a direct participant, and a bye cannot carry a walkover marker. Findings require an explicit review of the original decision; the audit neither guesses a team nor changes the saved marker.
