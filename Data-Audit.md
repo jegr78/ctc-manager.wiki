@@ -61,3 +61,8 @@ The audit proposes corrections but never applies them. Make an unambiguous corre
 normal admin pages, for example by re-saving a race's results. Repair ambiguous records only
 after a decision for each record. Keep the original race and driver history and the previous
 values; the audit itself does not keep a history.
+
+
+## Team penalty history
+
+The audit checks captured race and pairing identity, participants, revision sequence, nonnegative totals and correction metadata. Valid deductions participate in the aggregate comparison. Invalid history is reported with its race ID and the affected aggregate comparison is skipped. The audit does not repair revisions or publish private reasons or manager identities. See [Team penalty points](Team-Penalty-Points).

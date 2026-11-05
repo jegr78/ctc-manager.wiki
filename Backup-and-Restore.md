@@ -46,8 +46,8 @@ aborts before the auto-backup and before any table or upload changes, and asks y
 
 ## Schema Version
 
-The backup format carries a `schema_version` integer (currently `11`). The import accepts versions
-`1` through `11` and rejects any other version BEFORE any database write.
+The backup format carries a `schema_version` integer (currently `13`). The import accepts versions
+`1` through `13` and rejects any other version BEFORE any database write.
 
 Every data file must hold exactly the rows the manifest announces for its table. A missing data file,
 a manifest-only archive or a changed row count rejects the backup at preview and again before the
@@ -118,7 +118,7 @@ remotely published facts remains unresolved. See [Incident reporting](Incident-R
 known-ID adoption, bounded active/archived searches and resumption controls.
 
 Schema 11 adds ruling aggregates, immutable ruling revisions and exact publication attempts.
-All 46 entity tables round-trip, including prior confirmed text, known bot-message IDs, uncertain
+All 47 entity tables round-trip, including prior confirmed text, known bot-message IDs, uncertain
 corrections and internal management attribution. New disclosures retain their captured pairing
 and concrete race/leg captions. Schemas 1 through 10 invent neither ruling history nor captions.
 Preflight validates current and historical confirmation pointers, exact payloads/nonces and
@@ -154,3 +154,8 @@ stable `raw.githubusercontent.com/jegr78/ctc-manager/master/` URLs:
 The wiki repo does NOT carry binary screenshot copies — the URLs point at the main repo's master
 branch, so when screenshots are re-captured in a future phase, this wiki page auto-updates without
 any wiki-side change.
+
+
+## Team penalty revisions
+
+Schema 13 adds immutable team penalty corrections with captured race, pairing and participant identity. Restore validates the complete revision sequence, full nonnegative penalty totals, current context and correction metadata before any wipe. Schemas 1 through 12 may omit `race-penalty-revisions.json` when they declare no such rows. Older schemas cannot carry penalty history. See [Team penalty points](Team-Penalty-Points).
