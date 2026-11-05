@@ -46,8 +46,8 @@ aborts before the auto-backup and before any table or upload changes, and asks y
 
 ## Schema Version
 
-The backup format carries a `schema_version` integer (currently `14`). The import accepts versions
-`1` through `14` and rejects any other version BEFORE any database write.
+The backup format carries a `schema_version` integer (currently `15`). The import accepts versions
+`1` through `15` and rejects any other version BEFORE any database write.
 
 Every data file must hold exactly the rows the manifest announces for its table. A missing data file,
 a manifest-only archive or a changed row count rejects the backup at preview and again before the
@@ -165,3 +165,5 @@ Schema 14 retains the explicit season lobby profile, start type and race slipstr
 ## Regular-season walkover markers
 
 Backups preserve the forfeiting team and the match's saved scores. New exports store the team UUID. Imports also accept the older embedded-team reference, reading only its ID and retaining the canonical team-table data. Missing or null markers remain supported for old archives. Every supported archive version rejects malformed references, a nonparticipant or missing team, and a bye carrying a walkover before any live-data wipe. Ordinary valid walkovers do not prevent a penalty backup from being restored.
+
+Schema 15 adds typed Racing Intermediate/Wet availability and Sports compounds. Mandatory tyres remain dry available subsets; Sports requires the captured CTC 2027 profile and the saved explicit One-Make with its concrete car. Native settings, revisions, corrections and publication captures are checked before wipe at preview and execute. Schemas 1 through 14 keep the original typed RS/RM/RH array contract; historical native wet-tyre text remains valid. Restore preserves exact legacy text, receipts, fingerprints, confirmed masks, hashes and frozen template/request bytes. See [Tyre selections](Tyre-Selections).

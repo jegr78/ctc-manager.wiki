@@ -1,0 +1,20 @@
+# Tyre selections
+
+Each race uses either Racing or Sports tyres. Both offer Hard, Medium and Soft. Racing also offers
+Intermediate and Wet as available compounds; neither can be mandatory. Mandatory compounds may be
+empty and otherwise must be dry members of the available selection. Sports requires the CTC 2027
+rules profile and a frozen, explicitly defined One-Make entry with its concrete car. A category
+with one member remains a category. Racing stays available for One-Makes.
+
+Native race forms, the private pick wizard and management corrections enforce the same policy.
+Select compounds from one family and refresh choices after changing a pool entry. Saving does not
+publish settings. Lobby graphics show the actual family; custom lobby templates can use
+`v.tyreFamily`, and settings templates can use `tyreFamily`. Existing compound-text variables retain
+their saved strings. Withheld public fields remain withheld.
+
+V37 widens typed available-tyre storage to 12 characters. Backup schema 15 restores both families
+and all five Racing compounds, with entry permissions checked before wiping live data. Schemas 1
+through 14 retain their original typed RS/RM/RH contract; historical native text such as `All` or
+Intermediate/Wet remains compatible. Equivalent native selections preserve exact saved text and
+fingerprints. The read-only audit reports known invalid settings without rewriting history.
+

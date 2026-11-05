@@ -109,3 +109,5 @@ Data Audit separates pool integrity problems from Car eligibility information. U
 cannot satisfy category clauses. Unknown drivetrain or year only excludes a car when that value
 is explicitly filtered. These notices do not repair metadata or classify an unknown-year vehicle
 as fictional. Backups preserve accepted source decisions, explicit unknowns and derived entry use.
+
+Explicit CTC 2027 One-Makes may choose Sports or Racing tyres. A filtered category with one frozen member remains a category and does not gain Sports permission. Every race still uses one concrete car for all drivers and consumes its entry once per effective home team for the season. See [Tyre selections](Tyre-Selections).

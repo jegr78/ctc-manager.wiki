@@ -49,7 +49,7 @@ Resolutions:
 | Playoff winners and advancement | Winners that are not participants; legacy decisions; winners that trail without a reason; winners that did not advance or were replaced in the next slot; slots filled from undecided matchups; decided matchups after undecided ones; wrong round links; shared bracket positions; inconsistent byes and walkovers |
 | Ambiguous public URLs | Base slugs shared by several profiles; slugs of deleted profiles; profiles without a stored slug that collide |
 | Inconsistent race settings | Equal Conditions with a numeric multiplier, negative multipliers or missing modes; missing numeric values remain incomplete drafts |
-| Lobby rules | Missing or conflicting owning season/profile, disallowed race start/slipstream choices and ambiguous settings; no private pick text or repairs |
+| Lobby rules | Missing or conflicting owning season/profile, disallowed race start/slipstream or tyre choices and ambiguous settings; no private pick text or repairs |
 | Car metadata without valid review evidence | Invalid accepted/proposed years or accepted years without source and review evidence; unknown years remain valid |
 | Car eligibility information | Unknown category, drivetrain or accepted year; explains which explicit filters cannot match. Unknown years are valid, including deliberately cleared years. No values or frozen snapshots are filled or recomputed |
 | Season car pool inconsistencies | Invalid definitions, empty or overlapping frozen membership, draft members, foreign race references, selections outside membership, bye selections and repeated entry use by the effective home team; snapshots remain unchanged |
@@ -73,3 +73,5 @@ The pairing audit also checks regular-season walkovers. A forfeiting team must b
 ## Season lobby rules
 
 The separate lobby rules section reports race start/slipstream choices that conflict with the saved owning season profile, missing references or ambiguous settings. Findings use record IDs without private selection text. Audit remains read-only; compare authoritative records before making any correction.
+
+The lobby audit also checks known tyre family/compound consistency, dry mandatory subsets and saved One-Make permissions. Findings contain record IDs, never private selection text. Unclassified historical native wording is preserved and does not grant a new Sports permission. See [Tyre selections](Tyre-Selections).

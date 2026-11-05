@@ -2,6 +2,7 @@
 
 ## Seasons
 
+- [Tyre selections](Tyre-Selections) allow Racing or Sports for explicit CTC 2027 One-Makes, with one family per race and dry mandatory subsets.
 - [Season lobby rules](Season-Lobby-Rules) preserve previous seasons and enable the confirmed 2027 start/slipstream choices and Flag Rules. Qualifying remains ten minutes.
 
 - **League format:** Traditional league with all teams competing across matchdays
@@ -148,7 +149,7 @@ Detailed guide: [Data Audit](Data-Audit).
 - Full database backup/restore at `/admin/backup` — captures all 47 entity tables and referenced uploaded files into a single ZIP
 - **Export:** streaming ZIP download (`ctc-backup-<ISO-instant>.zip`) with `manifest.json` (schema version + per-table row counts) + `data/<entity>.json` + `uploads/`
 - **Import:** preview screen with row-count diff and schema-version check; replace-all transaction — database is only touched after explicit confirmation
-- **Schema-version gate:** accepts schema versions 1 through 13 and rejects any other version with HTTP 400 before any DB write
+- **Schema-version gate:** accepts schema versions 1 through 15 and rejects any other version with HTTP 400 before any DB write
 - **Auto-backup-before-import:** every import is preceded by an automatic ZIP at `<import-backups-dir>/<timestamp>/auto-backup-before-import.zip`, retained for 24 hours along with the previous `uploads-old/` tree
 - **Import lock:** while an import runs, every admin page shows a yellow read-only banner; concurrent writes are rejected with HTTP 503
 - **Audit log:** every import is recorded in the `data_import_audit` table
