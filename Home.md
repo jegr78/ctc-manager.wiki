@@ -12,6 +12,7 @@ CTC Manager is a Spring Boot 4.x administration application for managing a Gran 
 | [Development Setup](Development-Setup) | Prerequisites, commands, Git workflow |
 | [Features](Features) | Seasons, races, teams, drivers, standings, playoffs, Swiss pairing |
 | [Data Import](Data-Import) | CSV and Google Sheets import, fuzzy driver matching |
+| [Season lobby rules](Season-Lobby-Rules) | Season presets, home-selected start type and race slipstream |
 | [Team penalty points](Team-Penalty-Points) | Per-leg penalty offsets, corrections and official team scores |
 | [Backup & Restore](Backup-and-Restore) | Database export/import, schema versioning, recovery |
 | [Data Audit](Data-Audit) | Read-only check of historical data for inconsistencies |

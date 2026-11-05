@@ -5,7 +5,7 @@
 ## Overview
 
 CTC Manager provides database backup and restore for admins. A backup captures all
-41 operative entity tables (seasons, matchdays, races, results, drivers, teams, etc.) and the
+47 operative entity tables (seasons, matchdays, races, results, drivers, teams, etc.) and the
 referenced uploaded files, including logos, car/track images and saved race attachments, into a single ZIP. An import replaces the live
 database in one transaction and accepts only supported backup schema versions.
 
@@ -46,8 +46,8 @@ aborts before the auto-backup and before any table or upload changes, and asks y
 
 ## Schema Version
 
-The backup format carries a `schema_version` integer (currently `13`). The import accepts versions
-`1` through `13` and rejects any other version BEFORE any database write.
+The backup format carries a `schema_version` integer (currently `14`). The import accepts versions
+`1` through `14` and rejects any other version BEFORE any database write.
 
 Every data file must hold exactly the rows the manifest announces for its table. A missing data file,
 a manifest-only archive or a changed row count rejects the backup at preview and again before the
@@ -159,6 +159,8 @@ any wiki-side change.
 ## Team penalty revisions
 
 Schema 13 adds immutable team penalty corrections with captured race, pairing and participant identity. Restore validates the complete revision sequence, full nonnegative penalty totals, current context and correction metadata before any wipe. Schemas 1 through 12 may omit `race-penalty-revisions.json` when they declare no such rows. Older schemas cannot carry penalty history. See [Team penalty points](Team-Penalty-Points).
+
+Schema 14 retains the explicit season lobby profile, start type and race slipstream in settings, confidential selections and immutable publication captures. Archives through schema 13 normalize absent fields to the previous profile, checked grid start and Real slipstream without changing legacy hashes, masks, request manifests or template evidence. Current archives require known explicit choices and owning-profile consistency before wipe. See [Season lobby rules](Season-Lobby-Rules).
 
 ## Regular-season walkover markers
 

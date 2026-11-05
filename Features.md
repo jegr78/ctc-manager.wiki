@@ -2,6 +2,8 @@
 
 ## Seasons
 
+- [Season lobby rules](Season-Lobby-Rules) preserve previous seasons and enable the confirmed 2027 start/slipstream choices and Flag Rules. Qualifying remains ten minutes.
+
 - **League format:** Traditional league with all teams competing across matchdays
 - **Swiss format:** Swiss-system tournament with automatic pairing (see [Swiss Pairing](#swiss-pairing))
 - Each season has eligible cars and tracks. [Season car pools](Season-Car-Pools) support fixed cars or named category entries with combined clauses and exact frozen membership. Race setup selects one member car and consumes the whole entry for its effective home team. Admin summaries, public matchdays and settings graphics show both the concrete car and saved entry label

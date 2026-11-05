@@ -49,6 +49,7 @@ Resolutions:
 | Playoff winners and advancement | Winners that are not participants; legacy decisions; winners that trail without a reason; winners that did not advance or were replaced in the next slot; slots filled from undecided matchups; decided matchups after undecided ones; wrong round links; shared bracket positions; inconsistent byes and walkovers |
 | Ambiguous public URLs | Base slugs shared by several profiles; slugs of deleted profiles; profiles without a stored slug that collide |
 | Inconsistent race settings | Equal Conditions with a numeric multiplier, negative multipliers or missing modes; missing numeric values remain incomplete drafts |
+| Lobby rules | Missing or conflicting owning season/profile, disallowed race start/slipstream choices and ambiguous settings; no private pick text or repairs |
 | Car metadata without valid review evidence | Invalid accepted/proposed years or accepted years without source and review evidence; unknown years remain valid |
 | Car eligibility information | Unknown category, drivetrain or accepted year; explains which explicit filters cannot match. Unknown years are valid, including deliberately cleared years. No values or frozen snapshots are filled or recomputed |
 | Season car pool inconsistencies | Invalid definitions, empty or overlapping frozen membership, draft members, foreign race references, selections outside membership, bye selections and repeated entry use by the effective home team; snapshots remain unchanged |
@@ -68,3 +69,7 @@ values; the audit itself does not keep a history.
 The audit checks captured race and pairing identity, participants, revision sequence, nonnegative totals and correction metadata. Valid deductions participate in the aggregate comparison. Invalid history is reported with its race ID and the affected aggregate comparison is skipped. The audit does not repair revisions or publish private reasons or manager identities. See [Team penalty points](Team-Penalty-Points).
 
 The pairing audit also checks regular-season walkovers. A forfeiting team must be a direct participant, and a bye cannot carry a walkover marker. Findings require an explicit review of the original decision; the audit neither guesses a team nor changes the saved marker.
+
+## Season lobby rules
+
+The separate lobby rules section reports race start/slipstream choices that conflict with the saved owning season profile, missing references or ambiguous settings. Findings use record IDs without private selection text. Audit remains read-only; compare authoritative records before making any correction.
