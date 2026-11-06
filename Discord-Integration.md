@@ -70,12 +70,21 @@ for configuration and the separate rollout steps.
 
 Run `/picks` in the configured team channel and choose the home race by season, matchday,
 opponent and leg. View the current saved revision or start a replacement. The private workflow
-provides searchable, paginated track/car choices from that season, including frozen category
-members where configured.
+provides searchable track choices from that season, followed by the category or One-Make and
+then its eligible cars. Explicit One-Makes resolve their fixed car automatically. Categories with
+one member remain categories. Every track, entry and car page has at most 25 choices; search
+covers the complete eligible catalog, including catalogs with more than 100 entries.
 
-Enter race values, fuel and tyres, then time and weather. Each form opens from its own private
+**Replace picks** prefills the latest confirmed track, category/car and every applicable form
+value. It opens the page containing the saved selection. Use **Keep selected** to retain it.
+A choice that is no longer eligible requires a new selection.
+
+Enter race values and the permitted tyre family, fuel and available dry compounds, then mandatory
+tyres from those compounds, followed by time and weather. Racing always includes Intermediate
+and Wet; neither is selectable or mandatory. Each form opens from its own private
 button. Equal Conditions and 0x are different; Default fuel and None mandatory tyres are explicit.
-The full 13-field summary precedes **Confirm submission**. Only a committed save produces a receipt.
+The full 13-field summary precedes **Confirm submission**. Only a committed save produces a receipt. The receipt identifies its author through a readable
+Discord user reference with notifications suppressed, retaining the stored stable ID internally.
 
 Other authorized team-channel members see the same latest saved revision. They cannot see an
 unfinished draft. An older draft cannot overwrite a newer team revision. Drafts expire after

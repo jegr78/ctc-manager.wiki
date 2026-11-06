@@ -1,13 +1,16 @@
 # Tyre selections
 
 Each race uses either Racing or Sports tyres. Both offer Hard, Medium and Soft. Racing also offers
-Intermediate and Wet as available compounds; neither can be mandatory. Mandatory compounds may be
+Intermediate and Wet automatically whenever Racing is selected; neither can be deselected or mandatory. Mandatory compounds may be
 empty and otherwise must be dry members of the available selection. Sports requires the CTC 2027
 rules profile and a frozen, explicitly defined One-Make entry with its concrete car. A category
 with one member remains a category. Racing stays available for One-Makes.
 
 Native race forms, the private pick wizard and management corrections enforce the same policy.
-Select compounds from one family and refresh choices after changing a pool entry. Saving does not
+Select dry compounds from one family. The private wizard asks for mandatory tyres in the next step,
+showing only the available dry compounds and None. Native forms update mandatory choices when
+availability changes, or through **Update mandatory choices** without JavaScript. Refresh choices
+after changing a pool entry. Saving does not
 publish settings. Lobby graphics show the actual family; custom lobby templates can use
 `v.tyreFamily`, and settings templates can use `tyreFamily`. Existing compound-text variables retain
 their saved strings. Withheld public fields remain withheld.
