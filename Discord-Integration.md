@@ -334,3 +334,21 @@ blind replacement. Native recovery verifies existing objects or a bounded comple
 including archived records and standalone public starters. Restored steps require fresh review
 individually. The existing worker switch and outbound policy still control all sends. See
 [Incident reporting](Incident-Reporting) for setup, recovery controls and search bounds.
+
+## Pick deadlines and review navigation
+
+The matchday workspace shows **Pick deadline & event window** independently of Discord
+announcement configuration. **Edit pick deadline** opens the existing form; the cutoff applies
+to all home-race picks on that matchday in Europe/Berlin. Saving does not publish anything.
+The same action is available directly from team-pick review status.
+
+The picks overview returns directly to its selected matchday, including after filtering; the
+all-matchdays view does not invent a return target. Central matchday opening is tracked separately.
+
+## GT7 category in lobby graphics
+
+The selected car's structured metadata supplies **Filter by Category** in internal race details,
+pick review and newly generated lobby graphics. Supported values are Gr.1, Gr.2, Gr.3, Gr.4
+and Gr.B. Other or unknown classes show a dash. A custom pool name or One-Make label does
+not determine the GT7 category. Graphics regenerate and publish explicitly; old publication
+records and withheld full car identity stay unchanged. Custom templates may use `v.categoryFilter`.

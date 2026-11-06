@@ -31,9 +31,14 @@ without repairing it or copying private payload text into a finding.
 4. Review the private summary pages, including the automatically resolved reporting party, then
    choose **Confirm report**. The receipt confirms permanent storage and separately shows pending
    neutral-receipt delivery. The later delivery worker sends that notice.
-5. Use **My reports** to view only your own accessible cases. Choose **Edit report** to enter a
-   complete replacement or explicitly confirm **Withdraw report**. Saved text remains available
-   through the authorized paged view; the replacement modal starts empty.
+5. Use **My reports** to view only your own accessible cases. **Edit report** prefills the latest
+   saved values. Nothing changes until confirmation; earlier revisions remain stored. If a legacy
+   description or footage exceeds Discord's 4,000-character input limit, its labeled field stays
+   blank. Leave it blank to keep the complete saved text, enter a shorter replacement, or use
+   **Clear footage in draft** to explicitly remove oversized footage before confirming.
+6. Explicitly confirm **Withdraw report** to exclude the case from post-deadline disclosure.
+   **WITHDRAWN** appears first in the case selector. Its details remain available as history, and
+   the original detail-free receipt may remain in the channel.
 
 Every acknowledgement, preview, error and receipt is private. Other members do not gain your
 case through a shared team/organization role. Current channel access and original-party eligibility
