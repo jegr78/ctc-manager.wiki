@@ -99,8 +99,21 @@ forum posts use the forum's message permission and selected tags.
 
 Include the authorized stewards/management roles that can see the parent. Everyone, match-team
 roles and other broad role/member access are rejected. The server owner and the bot's own managed
-integration role are the built-in exceptions. These settings do not rewrite Discord permissions.
+integration role are the built-in exceptions. Saving these settings does not rewrite Discord permissions.
 Threads inherit the parent's visibility, so confirm that visibility before activation.
+
+Stewards can initially be absent from the match-channel permissions. Before an actual public
+incident discussion is posted after cutoff, the bot checks the configured staff roles for View
+Channel, Read Message History and Send Messages in Threads. It grants missing rights on that match
+channel only, preserving other roles/member overwrites and unrelated allow/deny bits. No staff
+management rights are added. Existing sufficient access requires no write. The bot needs Manage
+Roles when a grant is necessary. Access remains after the discussion.
+
+A grant must be confirmed by a fresh permission read before posting. Missing bot rights, rejected
+updates and ineffective readbacks stop the public post; retry retains verified prior grants and
+uses current permissions. Read-only reconciliation does not repair permissions. The same preflight
+runs after an archived thread is reopened. Match creation, report submission, an open reporting
+window and matches without reports do not trigger staff grants.
 
 After cutoff, the worker publishes only active reports' frozen revisions. It creates the private
 stewards thread first, then a new detailed starter and thread in the recorded match channel, then
