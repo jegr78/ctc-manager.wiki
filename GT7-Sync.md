@@ -28,8 +28,8 @@ new records. Uncheck an unchanged override to permit future source enrichment.
 
 1. Open GT7 Sync and choose **Fetch & Compare**.
 2. Review new entries, available metadata updates and identity or metadata warnings.
-3. Select new imports and existing car metadata updates separately. Metadata updates
-   start unchecked. Search, sorting and pagination retain all selections; each
+3. Select new imports, existing car metadata updates and missing track images separately.
+   Metadata and track-image updates start unchecked. Search, sorting and pagination retain all selections; each
    selection kind has its own count and bulk controls.
 4. Submit **Import Selected**. The service re-fetches the sources and compares
    them with the saved preview and locked local car state. Changed or expired
@@ -45,8 +45,23 @@ individual warnings.
 
 The official [track list](https://www.gran-turismo.com/gb/gt7/tracklist/) supplies
 track names, countries and images. Track duplicates are checked by name. Images
-for new imports download in parallel into local uploads. Updating an existing
-car's metadata does not download or replace its image.
+for new imports download in parallel into local uploads. Logo resolution supports
+current backtick bundles and older single- or double-quoted bundles.
+
+Existing tracks without an image show **Missing track image**. Select **Load missing
+image for ...** on the desired rows, or use **Select all missing track images**.
+This also works when there are no new catalog entries. The native checkboxes and
+submit button work without JavaScript. Existing images are never selected or
+replaced. The service re-fetches the source and keeps the same track UUID, season
+assignments and race links. If the track is renamed, removed or receives an image
+while a download runs, it does not apply that old selection. Unused downloads are
+removed. MariaDB snapshot conflicts abort the import and ask for a fresh comparison;
+failed source fetches also roll back earlier entries in the same import.
+Unavailable logos and download failures appear as individual warnings;
+the result reports updated track images separately from imported tracks. Repeat
+Fetch & Compare after resolving a source/download problem to retry missing images.
+
+Updating an existing car's metadata does not download or replace its image.
 
 ## Persistence and verification
 
