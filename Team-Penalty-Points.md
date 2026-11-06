@@ -38,3 +38,7 @@ Older races without any correction retain their existing score behavior. Recordi
 Schema 13 stores all immutable revisions and captured race, pairing and team references. Schemas 1 through 12 remain importable without penalty history. Restore rejects invalid totals, participant identity, revision sequences and private correction metadata before deleting live data.
 
 The [Data Audit](Data-Audit) reports inconsistent team penalty history without changing it. When invalid history prevents a meaningful score comparison, the audit reports the problem and skips that aggregate comparison.
+
+## Disqualification points
+
+Under the 2027 rule a driver DSQ contributes 20 team penalty points. Include them manually in the complete team total. Recording or clearing a [driver disqualification](Driver-Disqualifications) changes driver race points and reaggregates team scores, but never changes these saved penalty totals automatically. Review them after a DSQ correction, then regenerate and explicitly publish the corrected result.

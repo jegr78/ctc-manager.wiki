@@ -146,7 +146,7 @@ Detailed guide: [Data Audit](Data-Audit).
 
 > Available since v1.10. Detailed guide: [Backup & Restore](Backup-and-Restore).
 
-- Full database backup/restore at `/admin/backup` — captures all 47 entity tables and referenced uploaded files into a single ZIP
+- Full database backup/restore at `/admin/backup` — captures all 48 entity tables and referenced uploaded files into a single ZIP
 - **Export:** streaming ZIP download (`ctc-backup-<ISO-instant>.zip`) with `manifest.json` (schema version + per-table row counts) + `data/<entity>.json` + `uploads/`
 - **Import:** preview screen with row-count diff and schema-version check; replace-all transaction — database is only touched after explicit confirmation
 - **Schema-version gate:** accepts schema versions 1 through 15 and rejects any other version with HTTP 400 before any DB write
@@ -173,3 +173,5 @@ for the stored match incident thread. Corrections retain internal history and ed
 post. Uncertain outcomes require verified review; rulings never change scores automatically.
 Schema 11 preserves all evidence and requires fresh review after restore.
 See [Incident reporting](Incident-Reporting).
+
+[Driver disqualifications](Driver-Disqualifications) preserve the recorded position, remove race points and advance following drivers. Bonuses remain, and the separate team penalty total is entered manually. Native corrections keep immutable internal history; public results, graphics and rankings use the effective classification.

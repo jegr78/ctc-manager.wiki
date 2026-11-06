@@ -75,3 +75,7 @@ The pairing audit also checks regular-season walkovers. A forfeiting team must b
 The separate lobby rules section reports race start/slipstream choices that conflict with the saved owning season profile, missing references or ambiguous settings. Findings use record IDs without private selection text. Audit remains read-only; compare authoritative records before making any correction.
 
 The lobby audit also checks known tyre family/compound consistency, dry mandatory subsets and saved One-Make permissions. Findings contain record IDs, never private selection text. Unclassified historical native wording is preserved and does not grant a new Sports permission. See [Tyre selections](Tyre-Selections).
+
+## Driver disqualifications
+
+The read-only audit checks DSQ state against its permanent history, recorded result/driver and race ownership, revision chains and private metadata shape. Ambiguous finishing positions and inconsistent point totals are reported with record IDs. Valid DSQs keep their bonus points and do not produce a false result-points or stale-aggregate finding. Invalid DSQ history skips unsafe aggregate comparison. The audit never repairs or discloses internal reasons or manager identities. See [Driver disqualifications](Driver-Disqualifications).

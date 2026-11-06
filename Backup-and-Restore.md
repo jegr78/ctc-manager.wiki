@@ -5,7 +5,7 @@
 ## Overview
 
 CTC Manager provides database backup and restore for admins. A backup captures all
-47 operative entity tables (seasons, matchdays, races, results, drivers, teams, etc.) and the
+48 operative entity tables (seasons, matchdays, races, results, drivers, teams, etc.) and the
 referenced uploaded files, including logos, car/track images and saved race attachments, into a single ZIP. An import replaces the live
 database in one transaction and accepts only supported backup schema versions.
 
@@ -118,7 +118,7 @@ remotely published facts remains unresolved. See [Incident reporting](Incident-R
 known-ID adoption, bounded active/archived searches and resumption controls.
 
 Schema 11 adds ruling aggregates, immutable ruling revisions and exact publication attempts.
-All 47 entity tables round-trip, including prior confirmed text, known bot-message IDs, uncertain
+All 48 entity tables round-trip, including prior confirmed text, known bot-message IDs, uncertain
 corrections and internal management attribution. New disclosures retain their captured pairing
 and concrete race/leg captions. Schemas 1 through 10 invent neither ruling history nor captions.
 Preflight validates current and historical confirmation pointers, exact payloads/nonces and
@@ -167,3 +167,7 @@ Schema 14 retains the explicit season lobby profile, start type and race slipstr
 Backups preserve the forfeiting team and the match's saved scores. New exports store the team UUID. Imports also accept the older embedded-team reference, reading only its ID and retaining the canonical team-table data. Missing or null markers remain supported for old archives. Every supported archive version rejects malformed references, a nonparticipant or missing team, and a bye carrying a walkover before any live-data wipe. Ordinary valid walkovers do not prevent a penalty backup from being restored.
 
 Schema 15 adds typed Racing Intermediate/Wet availability and Sports compounds. Mandatory tyres remain dry available subsets; Sports requires the captured CTC 2027 profile and the saved explicit One-Make with its concrete car. Native settings, revisions, corrections and publication captures are checked before wipe at preview and execute. Schemas 1 through 14 keep the original typed RS/RM/RH array contract; historical native wet-tyre text remains valid. Restore preserves exact legacy text, receipts, fingerprints, confirmed masks, hashes and frozen template/request bytes. See [Tyre selections](Tyre-Selections).
+
+## Driver disqualifications
+
+Schema 16 adds typed driver DSQ flags and immutable result-specific history as the 48th table. Preview and execute validate flags, current result/driver and pairing ownership, unique race/driver results, revision/state chains and exact microsecond timestamps before any wipe. Schemas 1 through 15 default missing flags to false and may omit the empty history file. They cannot carry DSQ state or history. Restore keeps recorded positions, points, private reasons, actors, fingerprints and timestamps without recalculation or publication changes. See [Driver disqualifications](Driver-Disqualifications).
