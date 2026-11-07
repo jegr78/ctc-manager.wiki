@@ -27,3 +27,5 @@ Custom settings/lobby templates can use `lobbyRulesProfile`, `startType`, `slips
 
 
 [Tyre selections](Tyre-Selections) use this explicit profile rather than the calendar year. Sports is available only for a saved explicit One-Make in a frozen CTC 2027 category pool; Racing remains available.
+
+The match settings summary omits flag rules and qualifying duration because they are fixed season defaults. The full lobby-settings graphic still includes these reference values. Regenerate existing settings graphics explicitly to apply the built-in template change.

@@ -83,6 +83,8 @@ covers the complete eligible catalog, including catalogs with more than 100 entr
 value. It opens the page containing the saved selection. Use **Keep selected** to retain it.
 A choice that is no longer eligible requires a new selection.
 
+The rules form uses fixed selects for tyre wear 1x–7x, fuel consumption 1x–6x and refuelling speed 1–10 L/s. Laps remain a positive integer. The race strategy form collects initial fuel, pit stops and available dry tyres. Saved values remain preselected.
+
 Enter race values and the permitted tyre family, fuel and available dry compounds, then mandatory
 tyres from those compounds, followed by time and weather. Racing always includes Intermediate
 and Wet; neither is selectable or mandatory. Each form opens from its own private
@@ -144,7 +146,9 @@ setup as withheld, or as already public when a matching confirmed publication re
 An unresolved delivery blocks activation. Completed historical races remain on their legacy display
 rules. Classification neither approves a submission nor sends a message.
 
-Enable collection after reviewing all configured targets. Pause stops new collection without
+Enable collection after reviewing all configured targets. A concrete race date is not required. Management opens the planned matchday for picks; teams can agree their dates after publication. New unfinished legs inherit enrollment in an enabled season. If an older target was missed, reload **Review collection** and use **Enroll new races**, reviewing any configured settings. Collection stays enabled and saved picks remain unchanged.
+
+Pause stops new collection without
 removing race enrollment, private history or confirmed public content. The Gateway still requires
 its own explicit opt-in, even when the season is configured for collection.
 
