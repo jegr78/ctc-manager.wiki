@@ -121,6 +121,16 @@ Complete code/security review and fixes before the final full run. Freeze the te
 
 Complete [PR #376 CI](https://github.com/jegr78/ctc-manager/actions/runs/42364740305) passed 3,666 unit, 2,458 integration and 257 browser cases with no failures, errors or skips, 93.90% line coverage and passing security/Docker checks. Maven verification took 23:30 on that runner observation.
 
+### Distributed CI verification
+
+CI prepares one compiled source and a JUnit-discovered inventory, then runs four independent groups: unit/H2 core, two duration-balanced MariaDB groups and browser tests. Nested/inherited methods, parameterized templates and dynamic factories remain in the inventory. Mixed H2/MariaDB roots stay together, and each root belongs to exactly one group.
+
+The required `build-and-test` job checks successful expected workers, exact source/tree/bytecode/run/attempt receipts, every discovered execution ID, fresh XML case totals and all four coverage inputs. It then merges JaCoCo data and runs the existing 82% line gate, SpotBugs and FindSecBugs. Source and bytecode identities are checked again afterward. Missing, failed, skipped, duplicate or incompatible evidence cannot certify the build. The ordinary full local Maven command is unchanged.
+
+Artifact names include the Actions attempt. Rerun the complete workflow when needed; evidence from different attempts cannot be mixed. CodeQL, Docker/native checks, release eligibility and docs-only path behavior remain required. See [CI test partitions](https://github.com/jegr78/ctc-manager/blob/master/docs/ci-partitions.md) for inventory maintenance, measurement inputs and balancing.
+
+Complete [PR #377 CI](https://github.com/jegr78/ctc-manager/actions/runs/42369985229) passed all 6,387 actual cases: 3,672 unit, 2,458 integration and 257 browser, with 93.91% line coverage and every required check green. Complete CI elapsed was 12:54; an earlier complete run on the identical source tree took 17:29, compared with serial 24:56. Summed CI runner minutes were 36:53 and 42:01, compared with serial 30:53. Separate CodeQL/migration jobs are excluded consistently from those sums. These individual observations meet the CI timing target, with higher runner use; they are not timing guarantees.
+
 ## Git Workflow
 
 ### Branch Strategy
