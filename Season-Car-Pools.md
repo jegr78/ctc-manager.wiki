@@ -38,8 +38,14 @@ catalog syncs, new cars and metadata corrections do not change the frozen choice
 
 An unused frozen pool can be reopened explicitly. Reopening keeps its definitions but clears the
 old snapshot; review the current local preview before freezing again. A pool referenced by any
-saved race cannot be reopened, edited or removed. Mode changes also refuse saved car selections.
+saved race or confidential pick history cannot be reopened or switched to another mode. Mode changes also refuse saved car selections.
 Cars referenced by frozen membership cannot be deleted.
+
+## Add choices after freezing
+
+Use **Add pool entry** in the season editor to add a category or One-Make without reopening the pool. **Add and freeze entry** stores the new entry's exact membership immediately. The new entry must be nonempty and share no cars with an existing frozen snapshot. Existing labels, conditions, membership, order and submitted picks remain unchanged. A draft-save form cannot silently become a frozen addition if another manager changes the pool state; reload and use the displayed action.
+
+An existing frozen entry cannot be edited or removed. Use **Reopen unused pool** only before any race or pick history references the pool. Track choices are maintained separately in the season track pool.
 
 ## Select the race car
 

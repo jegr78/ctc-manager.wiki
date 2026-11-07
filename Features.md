@@ -176,3 +176,7 @@ Schema 11 preserves all evidence and requires fresh review after restore.
 See [Incident reporting](Incident-Reporting).
 
 [Driver disqualifications](Driver-Disqualifications) preserve the recorded position, remove race points and advance following drivers. Bonuses remain, and the separate team penalty total is entered manually. Native corrections keep immutable internal history; public results, graphics and rankings use the effective classification.
+
+## Admin navigation
+
+Ordinary links share the CTC palette across unvisited, visited, hover and keyboard-focus states. Entity names in frozen membership use the standard detail-link treatment; buttons and navigation keep their component styling.

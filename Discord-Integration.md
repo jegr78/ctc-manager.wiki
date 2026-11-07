@@ -68,6 +68,10 @@ for configuration and the separate rollout steps.
 
 ## Private picks entry and recovery
 
+Valid pick deadlines and receipt save times use Discord timestamps, displayed in each viewer's timezone and locale. The deadline also shows relative time. Management still enters deadlines in Europe/Berlin; missing or DST-invalid cutoffs remain explanatory text.
+
+Track search includes only the available season track pool, excluding tracks already used or reserved by the home team elsewhere. Clear the query to list all available choices. Empty results explain the pool restriction. Search does not import the GT7 catalog. Discord owns the password-warning banner displayed in its modal forms; the bot cannot hide it.
+
 Run `/picks` in the configured team channel and choose the home race by season, matchday,
 opponent and leg. View the current saved revision or start a replacement. The private workflow
 provides searchable track choices from that season, followed by the category or One-Make and
