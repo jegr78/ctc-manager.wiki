@@ -84,11 +84,13 @@ Starts on [http://localhost:8080](http://localhost:8080) with MariaDB on port 33
 
 ### Running Tests
 
+Owner policy of 2026-11-07: use bounded focused checks on the shared Box; complete verification runs in CI. Do not start routine full Box builds while the separate CPU/RAM-limit setup is installed or bypass its limits.
+
 ```bash
-./mvnw clean verify -Pe2e -Ddocker.available=true
+./scripts/test-feedback.py unit PickDeadlinePolicyTest
 ```
 
-The full verification requires Docker and Chromium and runs unit, H2/MariaDB integration and browser tests together with coverage and security checks.
+Complete reviewed exact-head CI retains unit, H2/MariaDB integration and browser tests together with coverage, security and Docker/native checks. A local full run is only for an explicit request or agreed resource-qualified environment.
 
 The full-site generation suite is `SiteGeneratorFixtureIsolationIT`. It retains all 86 original scenarios and adds a consecutive-scenario isolation regression. Every scenario owns its synthetic records and restores the previous active-season flags, output/upload paths and links. Committed fixtures remain necessary because slug allocation opens its own transaction. Additional seasons, shared scoring definitions, aliases, subteams and newly allocated slugs are included in cleanup. Temporary uploads belong to JUnit temporary directories. Existing `SiteGeneratorServiceIT` remains a separate suite.
 
@@ -111,13 +113,12 @@ Use `scripts/test-feedback.py` for the edit/test loop. It uses normal Maven life
 ```bash
 ./scripts/test-feedback.py unit PickDeadlinePolicyTest
 ./scripts/test-feedback.py integration MatchdayPickWindowManagementIT --unit PickDeadlinePolicyTest
-./scripts/test-feedback.py browser --tests TimeProgressionEditorE2ETest
-./scripts/test-feedback.py full
+./scripts/test-feedback.py browser TimeProgressionE2ETest --unit PickDeadlinePolicyTest
 ```
 
-Check selector names in the current source before copying an example. The full mode runs `clean verify -Pe2e -Ddocker.available=true`, with all test categories, coverage and security gates. It requires committed, unchanged source. Focused runs do not replace that final verification. The helper validates actual fresh XML cases and deferred Failsafe results, archives stale evidence, and records source/scope plus heap requests in `.test-feedback/`. A per-user lock serializes cooperating runs across worktrees. Default requests are 1,024 MiB per test/compiler JVM and 512 MiB for Maven; they do not change repository-wide fork counts.
+All focused modes request one test fork. Integration/browser checks require associated `--unit` selectors and cannot silently run the entire unit suite. Check selector names in the current source before copying an example. The opt-in full mode runs `clean verify -Pe2e -Ddocker.available=true`, with all test categories, coverage and security gates. It requires committed, unchanged source. Focused runs do not replace that final verification. The helper validates actual fresh XML cases and deferred Failsafe results, archives stale evidence, and records source/scope plus heap requests in `.test-feedback/`. A per-user lock serializes cooperating runs across worktrees. Default requests are 1,024 MiB per test/compiler JVM and 512 MiB for Maven; they do not change repository-wide fork counts.
 
-Complete code/security review and fixes before the final full run. Freeze the tested checkout while it runs. If the host uses a separate or small RAM-backed temporary filesystem, place both Python and Java temporary files on the same SSD filesystem as the checkout's test uploads. Setting `TMPDIR` alone does not change Java's temporary directory. Keep the 3-GiB staging check and atomic upload-swap guard unchanged. See [local verification](https://github.com/jegr78/ctc-manager/blob/master/docs/local-verification.md) for selectors, receipts, interruption handling and measured examples.
+Complete code/security review and fixes before requiring the complete green CI aggregate. Focused local evidence is supplementary, not a substitute for CI. Do not launch detached services/scopes to escape the installed CPU/RAM limits. If the host uses a separate or small RAM-backed temporary filesystem, place both Python and Java temporary files on the same SSD filesystem as the checkout's test uploads. Setting `TMPDIR` alone does not change Java's temporary directory. Keep the 3-GiB staging check and atomic upload-swap guard unchanged. See [local verification](https://github.com/jegr78/ctc-manager/blob/master/docs/local-verification.md) for selectors, receipts, interruption handling and measured examples.
 
 Complete [PR #376 CI](https://github.com/jegr78/ctc-manager/actions/runs/42364740305) passed 3,666 unit, 2,458 integration and 257 browser cases with no failures, errors or skips, 93.90% line coverage and passing security/Docker checks. Maven verification took 23:30 on that runner observation.
 
@@ -125,18 +126,18 @@ Complete [PR #376 CI](https://github.com/jegr78/ctc-manager/actions/runs/4236474
 
 CI prepares one compiled source and a JUnit-discovered inventory, then runs four independent groups: unit/H2 core, two duration-balanced MariaDB groups and browser tests. Nested/inherited methods, parameterized templates and dynamic factories remain in the inventory. Mixed H2/MariaDB roots stay together, and each root belongs to exactly one group.
 
-The required `build-and-test` job checks successful expected workers, exact source/tree/bytecode/run/attempt receipts, every discovered execution ID, fresh XML case totals and all four coverage inputs. It then merges JaCoCo data and runs the existing 82% line gate, SpotBugs and FindSecBugs. Source and bytecode identities are checked again afterward. Missing, failed, skipped, duplicate or incompatible evidence cannot certify the build. The ordinary full local Maven command is unchanged.
+The required `build-and-test` job checks successful expected workers, exact source/tree/bytecode/run/attempt receipts, every discovered execution ID, fresh XML case totals and all four coverage inputs. It then merges JaCoCo data and runs the existing 82% line gate, SpotBugs and FindSecBugs. Source and bytecode identities are checked again afterward. Missing, failed, skipped, duplicate or incompatible evidence cannot certify the build. CI is the complete merge verification authority; the opt-in full local command is unchanged.
 
 Artifact names include the Actions attempt. Rerun the complete workflow when needed; evidence from different attempts cannot be mixed. CodeQL, Docker/native checks, release eligibility and docs-only path behavior remain required. See [CI test partitions](https://github.com/jegr78/ctc-manager/blob/master/docs/ci-partitions.md) for inventory maintenance, measurement inputs and balancing.
 
 Complete [PR #377 CI](https://github.com/jegr78/ctc-manager/actions/runs/42369985229) passed all 6,387 actual cases: 3,672 unit, 2,458 integration and 257 browser, with 93.91% line coverage and every required check green. Complete CI elapsed was 12:54; an earlier complete run on the identical source tree took 17:29, compared with serial 24:56. Summed CI runner minutes were 36:53 and 42:01, compared with serial 30:53. Separate CodeQL/migration jobs are excluded consistently from those sums. These individual observations meet the CI timing target, with higher runner use; they are not timing guarantees.
 
-For that host setup, use an ignored private directory before full verification:
+For a needed local filesystem-sensitive check, use an ignored private temporary directory:
 
 ```bash
 mkdir -p -m 700 .test-feedback/tmp
 CTC_TEST_TMP="$PWD/.test-feedback/tmp"
-TMPDIR="$CTC_TEST_TMP" JAVA_TOOL_OPTIONS="-Djava.io.tmpdir=$CTC_TEST_TMP" ./scripts/test-feedback.py full
+TMPDIR="$CTC_TEST_TMP" JAVA_TOOL_OPTIONS="-Djava.io.tmpdir=\"$CTC_TEST_TMP\"" ./scripts/test-feedback.py unit PickDeadlinePolicyTest
 ```
 
 The Java property is inherited by Maven test forks. Temporary files and upload-swap targets must share a filesystem for the required atomic rename. The production guard also applies to synthetic test data.
@@ -157,15 +158,15 @@ The Java property is inherited by Maven test forks. Temporary files and upload-s
    git switch -c feature/my-feature master
    ```
 
-2. Implement changes, then run tests:
+2. Implement changes, then run a focused local check:
    ```bash
-   ./mvnw verify
+   ./scripts/test-feedback.py unit PickDeadlinePolicyTest
    ```
 
-3. Commit with a descriptive German commit message:
+3. Commit with a descriptive Conventional Commit message:
    ```bash
    git add <files>
-   git commit -m "Beschreibung der Aenderung"
+   git commit -m "fix(scope): describe the change"
    ```
 
 4. Push and create a PR:
