@@ -96,6 +96,14 @@ For focused diagnosis, select the integration class through the normal Maven lif
 
 The complete CI comparison for PR #374 retained all cases and passed coverage/security gates: Maven 34:23 versus the preceding run's 38:11, with 93.92% line coverage. These are individual CI observations, not a timing guarantee.
 
+### Test startup work
+
+Normal dev startup still seeds and renders the site. `app.seed.generate-site` defaults to true. Maven test JVMs set it to false so fixtures and guest validation remain available without rendering the complete seeded website for every context. Explicit generation scenarios continue running. Use `-Dapp.seed.generate-site=true` only for an intentional startup comparison.
+
+CI retains actual Spring cache size, hits and misses in `target/test-perf/context-loads-<PID>-cache.txt`. These numeric markers do not change cache size or fork counts. H2, MariaDB and genuinely different configurations remain separate; persistent container reuse is not enabled.
+
+Complete CI for [PR #375](https://github.com/jegr78/ctc-manager/pull/375) passed 3,665 unit, 2,458 integration phase and 257 browser cases, with no failures/errors/skips. Its Maven step took 28:40 versus the preceding isolated-fixture run's 34:23 and maintained 93.91% line coverage. These are individual observations rather than medians or timing guarantees. The local representative comparison retained identical seed rows and test counts while eliminating two automatic renders totaling 638 pages.
+
 ## Git Workflow
 
 ### Branch Strategy
