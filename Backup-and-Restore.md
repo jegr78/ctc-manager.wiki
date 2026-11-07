@@ -171,3 +171,12 @@ Schema 15 adds typed Racing Intermediate/Wet availability and Sports compounds. 
 ## Driver disqualifications
 
 Schema 16 adds typed driver DSQ flags and immutable result-specific history as the 48th table. Preview and execute validate flags, current result/driver and pairing ownership, unique race/driver results, revision/state chains and exact microsecond timestamps before any wipe. Schemas 1 through 15 default missing flags to false and may omit the empty history file. They cannot carry DSQ state or history. Restore keeps recorded positions, points, private reasons, actors, fingerprints and timestamps without recalculation or publication changes. See [Driver disqualifications](Driver-Disqualifications).
+
+
+## Season rule documents
+
+Schema 18 preserves each season's optional Rulebook and Racing Etiquette URLs. Native editing,
+archive staging, execution and generation use the same HTTPS validation. Schemas 1–17 restore
+absent/null links without adopting another season's documents; undeclared non-null document
+fields are rejected. See [Season rule documents](Season-Rule-Documents) for configuration and
+stable historical document versions.

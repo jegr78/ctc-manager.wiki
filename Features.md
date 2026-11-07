@@ -4,6 +4,7 @@
 
 - [Tyre selections](Tyre-Selections) allow Racing or Sports for explicit CTC 2027 One-Makes, with one family per race and dry mandatory subsets.
 - [Season lobby rules](Season-Lobby-Rules) preserve previous seasons and enable the confirmed 2027 start/slipstream choices and Flag Rules. Qualifying remains ten minutes.
+- [Season rule documents](Season-Rule-Documents) provide separate optional HTTPS Rulebook and Racing Etiquette links for every season and its archived pages. Saving configuration and publishing the generated snapshot remain separate actions.
 
 - **League format:** Traditional league with all teams competing across matchdays
 - **Swiss format:** Swiss-system tournament with automatic pairing (see [Swiss Pairing](#swiss-pairing))
