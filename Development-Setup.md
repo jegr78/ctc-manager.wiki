@@ -104,6 +104,23 @@ CI retains actual Spring cache size, hits and misses in `target/test-perf/contex
 
 Complete CI for [PR #375](https://github.com/jegr78/ctc-manager/pull/375) passed 3,665 unit, 2,458 integration phase and 257 browser cases, with no failures/errors/skips. Its Maven step took 28:40 versus the preceding isolated-fixture run's 34:23 and maintained 93.91% line coverage. These are individual observations rather than medians or timing guarantees. The local representative comparison retained identical seed rows and test counts while eliminating two automatic renders totaling 638 pages.
 
+### Focused local feedback
+
+Use `scripts/test-feedback.py` for the edit/test loop. It uses normal Maven lifecycles and distinguishes selected checks from complete verification:
+
+```bash
+./scripts/test-feedback.py unit PickDeadlinePolicyTest
+./scripts/test-feedback.py integration MatchdayPickWindowManagementIT --unit PickDeadlinePolicyTest
+./scripts/test-feedback.py browser --tests TimeProgressionEditorE2ETest
+./scripts/test-feedback.py full
+```
+
+Check selector names in the current source before copying an example. The full mode runs `clean verify -Pe2e -Ddocker.available=true`, with all test categories, coverage and security gates. It requires committed, unchanged source. Focused runs do not replace that final verification. The helper validates actual fresh XML cases and deferred Failsafe results, archives stale evidence, and records source/scope plus heap requests in `.test-feedback/`. A per-user lock serializes cooperating runs across worktrees. Default requests are 1,024 MiB per test/compiler JVM and 512 MiB for Maven; they do not change repository-wide fork counts.
+
+Complete code/security review and fixes before the final full run. Freeze the tested checkout while it runs. If the host's temporary filesystem has less than 3 GiB available, use an owned SSD `TMPDIR` for deployment fixture files; keep the production staging check unchanged. See [local verification](https://github.com/jegr78/ctc-manager/blob/master/docs/local-verification.md) for selectors, receipts, interruption handling and measured examples.
+
+Complete [PR #376 CI](https://github.com/jegr78/ctc-manager/actions/runs/42364740305) passed 3,666 unit, 2,458 integration and 257 browser cases with no failures, errors or skips, 93.90% line coverage and passing security/Docker checks. Maven verification took 23:30 on that runner observation.
+
 ## Git Workflow
 
 ### Branch Strategy
