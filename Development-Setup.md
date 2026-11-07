@@ -142,6 +142,16 @@ TMPDIR="$CTC_TEST_TMP" JAVA_TOOL_OPTIONS="-Djava.io.tmpdir=\"$CTC_TEST_TMP\"" ./
 
 The Java property is inherited by Maven test forks. Temporary files and upload-swap targets must share a filesystem for the required atomic rename. The production guard also applies to synthetic test data.
 
+### Browser caches and bounded Box feedback
+
+[PR #378](https://github.com/jegr78/ctc-manager/pull/378) is merged. Browser cache keys use the resolved matching Playwright/driver/driver-bundle versions, OS release and architecture, with separate browser sets for CI and release. Docker installs and smoke-tests Chromium before copying the application JAR. The measured cold application image took 306.302 seconds; the application-only rebuild took 85.058 seconds with that stage cached. A dependency-change probe correctly reran browser installation. Final-source Docker/native acceptance is green.
+
+Final reviewed [CI 42377517177](https://github.com/jegr78/ctc-manager/actions/runs/42377517177) passed all 6,389 actual cases: 3,674 unit, 2,458 integration and 257 browser, with no failures/errors/skips and 93.90% line coverage. Coverage, static/security, CodeQL, Docker/native and migration checks all passed. Complete elapsed time was 14:44 versus serial 24:56; summed CI runner use was 36:54 versus 30:53. These individual observations include setup/scheduling and consistently exclude separate CodeQL/migration workflows from the runner sum.
+
+The owner moved the main load to CI on 2026-11-07. The local full run was stopped, not reported as passing or as a full-build timing. Routine full Box builds and the old below-45-minute local-full target are withdrawn for this workflow. A bounded real check passed 26 pure unit cases across two classes in 6.649 seconds, both on fork 1, using 512-MiB test and 256-MiB Maven heap requests. All 24 lightweight workflow fixtures passed. Heap requests are not host-wide limits. Focused integration/browser modes require explicit associated unit selectors; empty/whitespace/separator-only input cannot silently start the full unit suite.
+
+The separate CPU/RAM-limit installation remains outside this change. Run checks in the normal execution context, respect installed limits, and do not use detached services/scopes to bypass them. No deployment or owner-database changes were made. The Build performance initiative #369 and all its children are complete.
+
 ## Git Workflow
 
 ### Branch Strategy
