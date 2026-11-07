@@ -92,8 +92,9 @@ unfinished draft. An older draft cannot overwrite a newer team revision. Drafts 
 
 Use `/picks` after a lost response to retrieve the saved state. Repeated delivery of one
 confirmation returns its original receipt. Saved own picks remain readable after results close
-editing. Returned picks show the management reason; an explicit opening has no new deadline.
-Approval, manual closure and ordinary cutoff independently control whether entry is offered.
+editing. Returned picks show the management reason and still require an open matchday and an
+unexpired effective deadline. Only open matchdays appear in the selector; an existing authorized
+receipt can refresh read-only after closure. Approval locks team editing.
 
 Collection remains off until confidentiality and rollout checks pass. Automated verification
 uses offline transport and synthetic records. Live UAT requires separately authorized test-guild
@@ -107,9 +108,14 @@ season, matchday and submission state. A passed deadline does not make a saved s
 The detail page shows the exact target, current and approved revision, authors/timestamps,
 current return reason and the complete immutable revision/decision history.
 
-Choose a decision and enter its reason. Missing submissions can be opened and unapproved
-submissions returned for correction without a new deadline. Closing blocks team entry; approval
-applies the exact selected revision and locks team editing. These actions never post to Discord.
+Prepare matchdays while closed, then use **Manage picks and deadline** in the matchday workspace.
+The opening switch applies to every match and is independent of Discord announcement configuration.
+Only open matchdays appear in the private `/picks` selector. A configured cutoff still applies.
+
+Choose a review decision and enter its reason. Returning a revision preserves the current matchday
+window and never bypasses an expired deadline. Set a match-level exception when an extension is
+needed; it applies to both legs. Approval applies the exact selected revision and locks team editing.
+These actions never post to Discord.
 
 Compare the current submission with existing internal settings. Differing settings require an
 explicit replacement decision. If the submission or internal settings changed while the page
@@ -213,12 +219,20 @@ show the token. `DISABLED`, `MISCONFIGURED`, `CONNECTING`, `CONNECTED`, `RECONNE
 
 ## Deadlines, failures and restore downtime
 
-A matchday deadline is interpreted in Europe/Berlin. Ordinary edits stop at the exact cutoff.
-A missing deadline, a spring clock gap or an autumn repeated time requires an explicit management
-decision. The read-only data audit reports an unreviewed ambiguous deadline for unfinished managed
-targets. It does not choose an offset or alter a deadline. A recorded opening/return stays open
-without another cutoff until management closes or approves it. Approval immediately locks team edits.
-Completed and legacy targets keep their existing lifecycle.
+A matchday deadline is interpreted in Europe/Berlin. Intake requires the central manual opening
+flag. Without a configured cutoff, an explicitly opened matchday accepts entries until management
+closes it or all matches complete. Otherwise the exact cutoff applies, including returned picks.
+A match-level exception takes precedence for both legs; clearing it restores the matchday default.
+An exception never opens a closed round or changes another match's cutoff.
+
+A spring clock gap or autumn repeated time is rejected for new deadline settings. The read-only audit
+reports an ambiguous effective deadline without changing it or rewriting history. Completed nonempty
+matchdays close automatically after their last match. Empty planned matchdays do not auto-close, and
+removing results later never reopens a round. Approval immediately locks team editing.
+
+V39/schema 17 adds typed window fields. Existing and restored pre-17 matchdays start closed with no
+pairing exceptions. Explicitly open the intended rounds after updating; old OPEN/RETURN decisions do
+not reactivate intake. Their original events, payloads, receipts and publication evidence remain stored.
 
 An unfinished wizard lasts 30 minutes; private callback continuations stop after 15 minutes.
 Neither duration extends a pick deadline. A missing receipt is recovered through `/picks` and the
@@ -236,7 +250,7 @@ sessions and old confirmations. Keep outbound integrations paused during recover
 following the recovery runbook. Restore/reconnect never registers commands, publishes settings or
 rebuilds public evidence from live choices. Restart the private interaction after recovery and
 check the retained receipt/history. Valid private archives preserve exact channel bindings,
-Equal Conditions versus numeric 0x, manual openings/closures and immutable public/private versions.
+Equal Conditions versus numeric 0x, central openings/closures, legacy decision history and immutable public/private versions.
 
 ## Operator rollout checklist
 
@@ -252,7 +266,7 @@ live guild registration, messages, production changes and test-guild UAT need se
 - [ ] Perform the authorized test-guild UAT. A teammate can view the saved team revision; an
   opponent, wrong channel or revoked member cannot. An old open dialog must not bypass a revocation.
 - [ ] Exercise fixed and enabled category choices, Equal Conditions and 0x, replacement/conflict,
-  exact deadline closure, missing reopening, return and manual close. Check receipt recovery and
+  exact deadline closure, central opening, match exceptions, return and global closure. Check receipt recovery and
   approval lock. Generate the existing team cards before testing settings graphics. Approval must remain private until explicit publication; lobby-only output must
   still withhold the omitted car.
 - [ ] Qualify backup/recovery using the existing isolated recovery procedure. Check IDs, immutable
@@ -335,15 +349,19 @@ including archived records and standalone public starters. Restored steps requir
 individually. The existing worker switch and outbound policy still control all sends. See
 [Incident reporting](Incident-Reporting) for setup, recovery controls and search bounds.
 
-## Pick deadlines and review navigation
+## Matchday pick windows and review navigation
 
-The matchday workspace shows **Pick deadline & event window** independently of Discord
-announcement configuration. **Edit pick deadline** opens the existing form; the cutoff applies
-to all home-race picks on that matchday in Europe/Berlin. Saving does not publish anything.
-The same action is available directly from team-pick review status.
+The matchday workspace shows **Matchday picks & event window** independently of Discord settings.
+**Manage picks and deadline** opens its manual switch, ordinary cutoff and event window. A prepared
+round stays closed until management opens it. Saving never publishes an announcement.
+
+The same matchday action is reachable from pick-review status. **Match deadline exception** opens
+the pairing-level cutoff, also available as **Match picks deadline** in regular and playoff match
+workspaces. Leave the exception empty to inherit the ordinary matchday deadline.
 
 The picks overview returns directly to its selected matchday, including after filtering; the
-all-matchdays view does not invent a return target. Central matchday opening is tracked separately.
+all-matchdays view does not invent a return target. Window forms reject stale versions or restored
+sessions and retain the entered values. Reload the current form before another attempt.
 
 ## GT7 category in lobby graphics
 
