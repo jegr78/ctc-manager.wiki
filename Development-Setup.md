@@ -117,7 +117,7 @@ Use `scripts/test-feedback.py` for the edit/test loop. It uses normal Maven life
 
 Check selector names in the current source before copying an example. The full mode runs `clean verify -Pe2e -Ddocker.available=true`, with all test categories, coverage and security gates. It requires committed, unchanged source. Focused runs do not replace that final verification. The helper validates actual fresh XML cases and deferred Failsafe results, archives stale evidence, and records source/scope plus heap requests in `.test-feedback/`. A per-user lock serializes cooperating runs across worktrees. Default requests are 1,024 MiB per test/compiler JVM and 512 MiB for Maven; they do not change repository-wide fork counts.
 
-Complete code/security review and fixes before the final full run. Freeze the tested checkout while it runs. If the host's temporary filesystem has less than 3 GiB available, use an owned SSD `TMPDIR` for deployment fixture files; keep the production staging check unchanged. See [local verification](https://github.com/jegr78/ctc-manager/blob/master/docs/local-verification.md) for selectors, receipts, interruption handling and measured examples.
+Complete code/security review and fixes before the final full run. Freeze the tested checkout while it runs. If the host uses a separate or small RAM-backed temporary filesystem, place both Python and Java temporary files on the same SSD filesystem as the checkout's test uploads. Setting `TMPDIR` alone does not change Java's temporary directory. Keep the 3-GiB staging check and atomic upload-swap guard unchanged. See [local verification](https://github.com/jegr78/ctc-manager/blob/master/docs/local-verification.md) for selectors, receipts, interruption handling and measured examples.
 
 Complete [PR #376 CI](https://github.com/jegr78/ctc-manager/actions/runs/42364740305) passed 3,666 unit, 2,458 integration and 257 browser cases with no failures, errors or skips, 93.90% line coverage and passing security/Docker checks. Maven verification took 23:30 on that runner observation.
 
@@ -130,6 +130,16 @@ The required `build-and-test` job checks successful expected workers, exact sour
 Artifact names include the Actions attempt. Rerun the complete workflow when needed; evidence from different attempts cannot be mixed. CodeQL, Docker/native checks, release eligibility and docs-only path behavior remain required. See [CI test partitions](https://github.com/jegr78/ctc-manager/blob/master/docs/ci-partitions.md) for inventory maintenance, measurement inputs and balancing.
 
 Complete [PR #377 CI](https://github.com/jegr78/ctc-manager/actions/runs/42369985229) passed all 6,387 actual cases: 3,672 unit, 2,458 integration and 257 browser, with 93.91% line coverage and every required check green. Complete CI elapsed was 12:54; an earlier complete run on the identical source tree took 17:29, compared with serial 24:56. Summed CI runner minutes were 36:53 and 42:01, compared with serial 30:53. Separate CodeQL/migration jobs are excluded consistently from those sums. These individual observations meet the CI timing target, with higher runner use; they are not timing guarantees.
+
+For that host setup, use an ignored private directory before full verification:
+
+```bash
+mkdir -p -m 700 .test-feedback/tmp
+CTC_TEST_TMP="$PWD/.test-feedback/tmp"
+TMPDIR="$CTC_TEST_TMP" JAVA_TOOL_OPTIONS="-Djava.io.tmpdir=$CTC_TEST_TMP" ./scripts/test-feedback.py full
+```
+
+The Java property is inherited by Maven test forks. Temporary files and upload-swap targets must share a filesystem for the required atomic rename. The production guard also applies to synthetic test data.
 
 ## Git Workflow
 
