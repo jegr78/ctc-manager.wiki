@@ -85,10 +85,16 @@ Starts on [http://localhost:8080](http://localhost:8080) with MariaDB on port 33
 ### Running Tests
 
 ```bash
-./mvnw verify
+./mvnw clean verify -Pe2e -Ddocker.available=true
 ```
 
-Runs all unit tests, integration tests, and verification checks.
+The full verification requires Docker and Chromium and runs unit, H2/MariaDB integration and browser tests together with coverage and security checks.
+
+The full-site generation suite is `SiteGeneratorFixtureIsolationIT`. It retains all 86 original scenarios and adds a consecutive-scenario isolation regression. Every scenario owns its synthetic records and restores the previous active-season flags, output/upload paths and links. Committed fixtures remain necessary because slug allocation opens its own transaction. Additional seasons, shared scoring definitions, aliases, subteams and newly allocated slugs are included in cleanup. Temporary uploads belong to JUnit temporary directories. Existing `SiteGeneratorServiceIT` remains a separate suite.
+
+For focused diagnosis, select the integration class through the normal Maven lifecycle. A focused run does not replace full verification, and Failsafe failures must be evaluated before reporting success.
+
+The complete CI comparison for PR #374 retained all cases and passed coverage/security gates: Maven 34:23 versus the preceding run's 38:11, with 93.92% line coverage. These are individual CI observations, not a timing guarantee.
 
 ## Git Workflow
 
