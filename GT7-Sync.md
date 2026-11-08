@@ -100,6 +100,8 @@ does not rewrite existing submissions or prevent approval of their original valu
 confirmation must use the layout's current configured options.
 
 The shared weather reference shows S01–S18 and C01–C06 for all layouts, and R01–R08 where rain is
-verified. Weather sequences keep their entered order. Unknown rain is not a verified dry-only
+verified. Discord picks choose one Preset code or 6–8 ordered Custom slots, including repeated codes
+and `?` for Random. Saved defaults and single-slot corrections remain available in the private
+review. Weather sequences keep their entered order. Unknown rain is not a verified dry-only
 classification. This feature adds no automatic source mapping or live scraping; manual maintenance
 works offline and existing catalog imports preserve it.

@@ -378,3 +378,28 @@ pick review and newly generated lobby graphics. Supported values are Gr.1, Gr.2,
 and Gr.B. Other or unknown classes show a dash. A custom pool name or One-Make label does
 not determine the GT7 category. Graphics regenerate and publish explicitly; old publication
 records and withheld full car identity stay unchanged. Custom templates may use `v.categoryFilter`.
+
+## Choose weather for private picks
+
+After time progression and time of day, choose **Preset** or **Custom**.
+
+- Preset selects exactly one existing weather code.
+- Custom first selects 6, 7 or 8 slots, then fills each position independently.
+  Codes may repeat. `? · Random` is an additional Custom choice.
+- Each menu contains at most 25 codes. Use **Next** or **Previous** for the other page.
+  S01–S18 and C01–C06 are available on every layout. R01–R08 require rain to be
+  verified available under **Tracks → Edit → Time & weather**. Unknown rain is labeled.
+
+Replacing picks preselects recognized saved mode, slot count and codes. Use
+**Keep selected weather** or the per-slot keep button to retain them. The final
+review includes **Change weather** and a menu to change one Custom slot while
+keeping the rest of the draft. Reducing the slot count retains the selected
+positions within the new count. Only **Confirm submission** stores a revision.
+
+A new confirmation checks the selected layout's current rain policy again.
+Existing historic strings and receipt replay remain unchanged. Unsupported old
+free text requires an explicit new choice when replacing picks. Weather retains
+its ordered string in backup/restore, review, publication and lobby graphics.
+
+See [verification](https://github.com/jegr78/ctc-manager/blob/master/docs/verification/pick-weather-selection.md)
+and [PR #395](https://github.com/jegr78/ctc-manager/pull/395).
