@@ -191,3 +191,5 @@ Select the forfeiting team in the match editor. The winner receives the phase's 
 A walkover gives neither team's drivers any points, appearances, wins, podiums or other individual credit. Existing driver results remain stored as historical evidence, but rankings and public driver profiles exclude them while the walkover applies. Clear the walkover to restore the ordinary result calculation where history protections permit it. New driver-result entry and imports require clearing the walkover first.
 
 Admin views, public match pages, standings and result graphics use the same team score and retain the w.o. marker. Multiple legs do not multiply it. Data Audit reports retained driver rows and conflicting saved totals without changing them. Previously generated images and published site snapshots require explicit regeneration and publication.
+
+For playoff races, use the playoff matchup's walkover action. A regular pairing used as its historical anchor cannot receive another walkover. Historical conflicts remain visible in Data Audit. Final Discord posting is explicit and sends one team overview; provisional driver graphics are unavailable for walkovers.
