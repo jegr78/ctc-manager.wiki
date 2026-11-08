@@ -413,3 +413,22 @@ Modal submissions replace the private source message and its controls. Discord's
 "Only you can see this" footer remains visible. A public or missing source receives a new
 private reply, and oversized output remains complete in additional private chunks.
 Session ownership, current access, deadlines and restore invalidation still apply.
+
+
+## Application commands in new match channels
+
+New channels created by CTC Manager explicitly allow **Use Application Commands** for the
+participating team roles. This applies to regular, playoff and placement phases, including a
+single shared role. The Manager reads the new channel back and verifies the grant before saving
+the association or announcing its creation. A failed audit uses the existing channel cleanup.
+
+Existing manual channel permissions remain unchanged. Linking an existing channel, repeating
+creation for an already linked match and moving a channel to an archive do not rewrite its grants.
+Everyone visibility denial, management/mention restrictions and bot member rights remain unchanged.
+Command registration and production activation are still separate operator actions.
+
+The bot must hold **Use Application Commands** at guild level to grant it in a new channel.
+Discord permits channel creation to allow or deny only permissions the bot itself has. See
+[Create Guild Channel](https://docs.discord.com/developers/resources/guild#create-guild-channel).
+Application-specific restrictions under Integrations still apply. Verify invocation with a normal
+participant account; owner and administrator accounts bypass Discord command restrictions.
