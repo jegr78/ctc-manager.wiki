@@ -265,3 +265,21 @@ opening/deadline, cutoff, unknown/partial delivery and restore. An automated tes
 guild UAT. Keep historical Forms and responses; retire the manual process only through an
 explicit operator decision after successful acceptance. No code or acceptance test activates
 collection, posts a real report/decision, changes scoring or removes Forms automatically.
+
+
+## Public incident reports and final rulings
+
+Each generated season includes an **Incidents & rulings** page, also linked from its matchdays.
+A case appears with its frozen report after the final ruling has a confirmed Discord publication.
+Unconfirmed drafts and corrections keep the last confirmed ruling visible. Withdrawn reports
+and cases without a confirmed final verdict are excluded.
+
+The website includes the reporting party, involved drivers, replay timestamp, description,
+evidence references and confirmed ruling. It excludes all Discord discussions, private thread
+links, internal reasons, management authors and submitting account IDs. Text is escaped and
+footage is not downloaded.
+
+Use **Generate Site**, review its private snapshot, then explicitly approve the Pages publication.
+Saving a report or ruling does not publish the website. Test-prefixed seasons remain excluded by
+default. An isolated test installation can explicitly set `CTC_SITE_INCLUDE_TEST_SEASONS=true`
+for its preview, while retaining the same publication approval controls.

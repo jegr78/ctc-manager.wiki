@@ -404,3 +404,12 @@ its ordered string in backup/restore, review, publication and lobby graphics.
 
 See [verification](https://github.com/jegr78/ctc-manager/blob/master/docs/verification/pick-weather-selection.md)
 and [PR #395](https://github.com/jegr78/ctc-manager/pull/395).
+
+
+## Private picks messages
+
+The `/picks` wizard updates its current private reply as you move through the steps.
+Modal submissions replace the private source message and its controls. Discord's native
+"Only you can see this" footer remains visible. A public or missing source receives a new
+private reply, and oversized output remains complete in additional private chunks.
+Session ownership, current access, deadlines and restore invalidation still apply.
