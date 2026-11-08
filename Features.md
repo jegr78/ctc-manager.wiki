@@ -182,3 +182,12 @@ See [Incident reporting](Incident-Reporting).
 ## Admin navigation
 
 Ordinary links share the CTC palette across unvisited, visited, hover and keyboard-focus states. Entity names in frozen membership use the standard detail-link treatment; buttons and navigation keep their component styling.
+
+
+## Team-only walkovers
+
+Select the forfeiting team in the match editor. The winner receives the phase's race-position points for places 1 through 6 once per match. CTC Standard yields 81:0. Qualifying and fastest-lap bonuses do not apply.
+
+A walkover gives neither team's drivers any points, appearances, wins, podiums or other individual credit. Existing driver results remain stored as historical evidence, but rankings and public driver profiles exclude them while the walkover applies. Clear the walkover to restore the ordinary result calculation where history protections permit it. New driver-result entry and imports require clearing the walkover first.
+
+Admin views, public match pages, standings and result graphics use the same team score and retain the w.o. marker. Multiple legs do not multiply it. Data Audit reports retained driver rows and conflicting saved totals without changing them. Previously generated images and published site snapshots require explicit regeneration and publication.
