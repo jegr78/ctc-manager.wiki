@@ -127,88 +127,42 @@ Setup verifies unique non-root UID/GID values, subordinate IDs, private ownershi
 
 The private endpoint is https://jegr-linux-box.taile09c97.ts.net:9443, proxying loopback 9092. Application management uses the existing single-admin Basic authentication. CTC has no Funnel route or SQL host port. Existing courtside 443 Funnel and Mailpit 8443 settings remain intact. Repeating setup validates the existing route.
 
-The Tailnet owner manages grants and node-key expiry in the Tailscale admin console. Host setup changes no shared access policy and stores no node auth key. See the [host setup guide](https://github.com/jegr78/ctc-manager/blob/master/deploy/guides/host.md) for prerequisites, verification and CTC-only removal steps. The accepted real Mac cutover is recorded below.
+The Tailnet owner manages grants and node-key expiry in the Tailscale admin console. Host setup changes no shared access policy and stores no node auth key. See the [host setup guide](https://github.com/jegr78/ctc-manager/blob/master/deploy/guides/host.md) for prerequisites, verification and CTC-only removal steps.
 
-### complete recovery units
+### recovery units
 
-The [recovery guide](https://github.com/jegr78/ctc-manager/blob/master/deploy/guides/recovery.md) covers full application recovery alongside the existing ZIP import/export. Units contain the application database, all persistent app files, original configuration and required app secrets. Capture checks the expected backup device and actual destination filesystem, stops only CTC, and restores the previous app state afterward. The update coordinator can hold the app stopped across capture and activation.
+The [recovery guide](https://github.com/jegr78/ctc-manager/blob/master/deploy/guides/recovery.md) covers full application recovery alongside the existing ZIP import/export. A unit contains the application database, all persistent app files, the installation configuration and the app secrets. Capture checks the expected backup device, stops only the CTC app and restores its previous state afterwards.
 
-`restore-check --recovery PATH` uses a supported matching installed release, a separate internal Docker network and fresh run-owned volumes. It has no host port or Tailscale listener. Restored credentials stay configured while the recovery profile disables external integration reads and writes. The check verifies database records, files, authenticated admin pages and local graphics. Historical images without the supported recovery capability fail explicitly.
+`restore --unit PATH` works in place. It removes the database and data volumes, restores dump, files and secrets from the unit, starts the release that wrote the unit and leaves integrations paused. Review pending external work before running `resume-integrations --confirm INSTALLATION_ID`. Units written by 1.51.0 or earlier need `--legacy-release`. `storageGeneration` stays the permanent volume prefix; no new generation is created.
 
-Live `restore` requires this installation's ID and an unused `recovery-` storage generation. It keeps the old volumes and configuration, verifies the independent target before activation, and leaves integrations paused. Review pending external work before explicitly running `resume-integrations --confirm INSTALLATION_ID`. Completed units stay immutable; private restore receipts and diagnostics are separate installation state.
+## deploying a release
 
-The final filesystem flush runs as the application owner, so restored mode-0700 directories stay private without adding filesystem access bypass capabilities. Docker CI verifies private-root ownership, exact file contents, credential access and propagation of a real syncfs I/O error. Release verification explicitly installs the selected Playwright Chromium before testing, including resumed releases.
+A merge to `master` creates a release when the commits since the last tag contain `feat`, `fix`, `perf`, `chore(deps)` or a breaking change. The release stays a draft until its deployment bundle is uploaded. A release never deploys itself. The operator runs on the box:
 
-Native qualification restored synthetic domain data and a generated team card. The subsequent real Mac cutover was accepted in [issue #300](https://github.com/jegr78/ctc-manager/issues/300).
+```sh
+ctc-manager deploy [VERSION|latest]
+```
 
-## Exact release updates
+The command downloads and verifies the bundle, refuses older versions, app UID changes and, without `--allow-database-upgrade`, a MariaDB major change. It stops phpMyAdmin and the app, writes a `recovery-update-*` unit and starts the new release with integrations paused. After a healthy start it installs the release's systemd units, the phpMyAdmin unit and `~/.local/bin/ctc-manager`, then restores the previous integration setting.
 
-The private deployment launcher supports `update-check --release VERSION` and
-`update --release VERSION`. Both select one published GitHub release, verify its deployment
-archive and immutable images, and reject an incompatible database major or app ownership.
-Create the initial complete backup first so the installation has its canonical identity.
+Any failure after the unit rolls back by itself. A changed Flyway history or database image restores the unit in place, otherwise the deploy switches back to the previous release. Integrations stay paused after a rollback. `deploy VERSION --drill-rollback` runs the whole path on the running version and proves rollback and restore. See the [deploy guide](https://github.com/jegr78/ctc-manager/blob/master/deploy/guides/updates.md) and [ADR 0001](https://github.com/jegr78/ctc-manager/blob/master/docs/adr/0001-in-place-deploy.md).
 
-An update holds the shared installation lock and keeps the application continuously stopped
-from its final backup through isolated restore proof and activation. The candidate first starts
-with integrations paused. A pre-activation failure can resume the unchanged source. A failure
-after possible migrations stops the candidate and requires the complete pre-update unit in
-fresh storage; it never starts the old image against a possibly migrated database.
-
-Keep `state/protected-recovery.json`, its protected unit and referenced releases. The matching
-trusted installed management tools restore older units and switch `current` consistently.
-Inspect unresolved update/operation journals before any retry. No automatic update timer is
-installed. See the [update runbook](https://github.com/jegr78/ctc-manager/blob/master/deploy/guides/updates.md).
+The box switched from 1.51.0 to 1.53.0 with this flow on 2026-11-08, followed by a successful rollback drill.
 
 ## scheduled local backups
 
-The [backup runbook](https://github.com/jegr78/ctc-manager/blob/master/deploy/guides/backups.md)
-uses the existing complete capture and isolated restore proof. Install one daily user service/timer
-from the selected verified release. It targets 03:45 Europe/Berlin with up to 15 minutes of jitter.
-There is no remote repository, notification hook or separate monitoring service to configure.
+The [backup runbook](https://github.com/jegr78/ctc-manager/blob/master/deploy/guides/backups.md) describes `backup`: capture, isolated restore proof and pruning in one command. One daily user timer runs it at 03:45 Europe/Berlin with up to 15 minutes of jitter; `deploy` installs the unit. There is no remote repository, notification hook or separate monitoring service.
 
-Retention keeps the newest backup on each of two Berlin calendar days and the first successful
-backup of the newest Berlin calendar month. A monthly stand can also be a daily stand. The last
-proven unit remains protected until the next successful maintenance proof. Pending update recovery
-stays protected until a verified backup of the active image exists. No weekly stands are kept.
-
-`maintenance` records capture, its exact isolated proof and the last attempt in private state.
-Failed or interrupted runs cannot prune backups. `doctor` checks the expected device, freshness
-and the retained proof; `prune --dry-run` previews retention. Errors return nonzero and remain in
-the local systemd journal. Inspect the journal and installation lock before retrying.
-
-Observe a scheduled invocation and its complete recovery proof before accepting the setup. Keep
-the existing courtside services and timers untouched. The real Mac cutover and its verified local backup have passed.
-
-## native Mac migration
-
-The [migration guide](https://github.com/jegr78/ctc-manager/blob/master/deploy/guides/migration.md)
-covers the supported native MariaDB 13.0 and Flyway 6 source. Export preserves original provenance,
-private configuration and exact checksums. An unrecorded old application version remains null.
-The existing local observer must prove global connection visibility without new grants.
-
-Rehearsal uses the existing isolated recovery policy and fresh storage. It checks every original
-column and file before and after the actual target migrations, then creates and proves a supported
-complete recovery unit. Original exports remain separate. Cutover accepts only its exact proof and
-the empty paused qualification installation; it adds no migration service or application accounts.
-
-A durable authority receipt precedes target HTTP activation. Before that boundary the unchanged
-source can remain authoritative after a verified failure. After possible target writes, preserve and
-reverse-migrate the latest complete state into independent storage. Never restart the stale Mac
-database as rollback. Validate private ingress, real data, credentials and a new local backup before
-marking the box authoritative and resuming the intended integrations.
+Retention keeps the newest unit, the newest unit on each of two Berlin calendar days, the first unit of the newest Berlin month and the three newest update units. Failed capture or proof never prunes. `doctor` checks the expected device, freshness and the retained proof. Errors return nonzero and stay in the local systemd journal.
 
 ## real migration acceptance
 
-The native Mac cutover was accepted on 2026-11-01 with the published 1.26.0 release. All 26 original table projections matched after migration to Flyway 21 and 31 tables. The accepted data included 562 cars, 121 tracks, 33 teams, 287 drivers, four seasons and 715 original files. Credentials and integration identities matched without publishing their values.
-
-The Box is authoritative, intended outgoing integrations are resumed, and the native Mac application remains stopped. Private HTTPS, authenticated records and original artwork passed. A fresh complete local backup and independent restore proof passed before acceptance. A separate subsequent synthetic Box write was successfully reverse-restored onto Mac Docker in isolation without changing the native source.
-
-Daily local backup is enabled with two daily stands and one monthly stand. Failures remain in the local journal. No off-host backup or notification service is required. The old Mac database must not be restarted as rollback after Box writes.
+The native Mac cutover was accepted on 2026-11-01 with the published 1.26.0 release, see [issue #300](https://github.com/jegr78/ctc-manager/issues/300). All 26 original table projections matched after migration to Flyway 21 and 31 tables. The accepted data included 562 cars, 121 tracks, 33 teams, 287 drivers, four seasons and 715 original files. The Box is authoritative and the retired Mac application stays stopped. The migration tooling was removed afterwards.
 
 ## operating the shared Box
 
 The Box also provides Pi-hole DNS for the home LAN. Routine CTC installation, updates and tests do not reboot the host. A CTC-only daemon restart passed in 16.31 seconds after correcting the dedicated rootless unit's readiness and shutdown ordering. Application and database containers restarted automatically with their original identities and volumes. LAN DNS, courtside, Mailpit and shared Serve configuration stayed intact. A complete host boot test remains unperformed.
 
-Use the [operator runbook](https://github.com/jegr78/ctc-manager/blob/master/deploy/guides/operations.md) for routine commands, exact release updates, disk-full handling, local recovery, private keys and CTC-only shutdown. The [acceptance record](https://github.com/jegr78/ctc-manager/blob/master/docs/deployment/acceptance.md) documents observed measurements and limits. `bash deploy/tests/acceptance.sh` runs the existing fixture suites together without operating the installed service.
+Use the [operator runbook](https://github.com/jegr78/ctc-manager/blob/master/deploy/guides/operations.md) for routine commands, deploys, disk-full handling, local recovery, private keys and CTC-only shutdown. The [acceptance record](https://github.com/jegr78/ctc-manager/blob/master/docs/deployment/acceptance.md) documents observed measurements and limits. `bash deploy/tests/acceptance.sh` runs the existing fixture suites together without operating the installed service.
 
-A measured complete maintenance run took 60.697 seconds. CTC stop through healthy restart took 17.863 seconds, the SQL dump 0.112 seconds and the isolated restore proof 39.836 seconds. These observations are not a recovery SLA. Retention remains two daily backups and one monthly backup, with unresolved update recovery protected.
+A measured complete backup run took 60.697 seconds. CTC stop through healthy restart took 17.863 seconds, the SQL dump 0.112 seconds and the isolated restore proof 39.836 seconds. These observations are not a recovery SLA.
