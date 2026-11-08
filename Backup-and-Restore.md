@@ -46,8 +46,8 @@ aborts before the auto-backup and before any table or upload changes, and asks y
 
 ## Schema Version
 
-The backup format carries a `schema_version` integer (currently `20`). The import accepts versions
-`1` through `20` and rejects any other version BEFORE any database write.
+The backup format carries a `schema_version` integer (currently `21`). The import accepts versions
+`1` through `21` and rejects any other version BEFORE any database write.
 
 Every data file must hold exactly the rows the manifest announces for its table. A missing data file,
 a manifest-only archive or a changed row count rejects the backup at preview and again before the
@@ -198,3 +198,9 @@ protection. Configured schema 19 layouts restore as manually maintained; pristin
 eligible for source defaults. Archives through 18 remain empty/Unknown. Invalid source JSON,
 source/hash pairs, override types or changed source-managed values are rejected before wipe.
 All 48 entity tables remain. A restore invalidates open source-import previews too.
+
+Schema 21 retains the nullable immutable incident disclosure presentation version across all 48
+tables. Archives through schema 20 may omit this field and restore legacy formatting. Only version
+1 on a disclosure with complete frozen captions is accepted; receipts cannot gain presentation
+metadata. Preview and execute reject unsupported or disguised versions before any wipe. Restored
+work remains paused and requires the existing fresh review; no historical message is rewritten.

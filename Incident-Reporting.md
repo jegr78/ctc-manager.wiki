@@ -192,6 +192,25 @@ New disclosures freeze the visible pairing and concrete race/leg labels before f
 Later team renames or race reordering cannot rewrite that approved public identity. Existing
 schema-10 disclosures retain their original exact format and known delivery evidence.
 
+## Readable disclosure headers
+
+New disclosure threads start with the pairing and concrete leg, followed by the reporting party
+and a compact `INC:` reference. The reference encodes every bit of the canonical UUID and is
+case-sensitive. Its namespace is separate from historical `INC-` references. Full canonical IDs
+and internal race links remain stored; public captions use the frozen season year, number, name, matchday and leg.
+A missing track or date is not invented.
+
+Report labels are bold and complete submitted facts remain in ordered bounded messages. Delivery
+markers appear as a small spoiler footer. They remain exact canonical recovery evidence. A matching
+short title alone never authorizes adoption; conflicting content, another canonical marker or
+ambiguous remote evidence requires management review. The parent-channel starter and the thread's
+linked starter are Discord's normal presentation of the same message.
+
+V43/schema 21 freezes the presentation version before sending. Existing and partly sent disclosures
+retain their original text, titles, chunk boundaries and markers. The migration edits no Discord
+message. Newly captured disclosures use the readable format; existing test threads remain historical
+evidence. Ruling publication snapshots retain their separate existing format.
+
 ## Backup and restore
 
 Schema 11 exports all 46 entity tables, including incident history and permanent delivery operations. These archives

@@ -343,6 +343,11 @@ continue to block external calls regardless of the worker switch.
 
 ### Linked incident discussions
 
+New disclosures use compact lossless `INC:` references, pairing/leg-first titles, bold labels and
+frozen season year/number/name and matchday context. Technical delivery markers use a small spoiler footer. Already
+captured disclosures keep their exact historical representation, and recovery still requires the
+canonical marker and exact frozen content. See [Incident reporting](Incident-Reporting#readable-disclosure-headers).
+
 After the confirmed cutoff, active frozen reports receive linked match and private stewards
 threads, with a private reference back to the match discussion. Configure the exact stewards
 text/forum parent, staff-role allowlist and forum tags in **Discord Config**. Every detailed post
