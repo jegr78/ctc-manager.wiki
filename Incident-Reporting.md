@@ -25,9 +25,10 @@ without repairing it or copying private payload text into a finding.
 
 1. Use `/incidents` in the bound match channel and choose **New report**.
 2. Select the concrete race/leg when there is more than one, then choose **Enter report**.
-3. Enter involved drivers, replay timestamp, description and optional footage/links. `00:00`
-   and free-text replay notation are valid. The modal accepts 2,000 driver characters, 200 replay
-   characters, 4,000 description characters and 4,000 optional-link characters.
+3. Select involved drivers from the concrete race lineup, including guests. Labels show the assigned
+   team. Enter replay timestamp, description and optional footage/links. `00:00` and free-text replay
+   notation remain valid. The modal accepts 200 replay characters, 4,000 description characters and
+   4,000 optional-link characters.
 4. Review the private summary pages, including the automatically resolved reporting party, then
    choose **Confirm report**. The receipt confirms permanent storage and separately shows pending
    neutral-receipt delivery. The later delivery worker sends that notice.
@@ -39,6 +40,13 @@ without repairing it or copying private payload text into a finding.
 6. Explicitly confirm **Withdraw report** to exclude the case from post-deadline disclosure.
    **WITHDRAWN** appears first in the case selector. Its details remain available as history, and
    the original detail-free receipt may remain in the channel.
+
+A missing lineup requires management setup before reporting. Up to 25 drivers use one multi-select;
+larger lineups use separate optional home and away menus, with at least one driver required across
+both. More than 25 drivers on one team requires management review. Confirmation checks the current
+lineup again. If it changed, the draft is retained and another review is required. Exact saved labels
+are preselected during editing. Unmapped older free text or renamed drivers require reselection,
+without changing stored history before confirmation.
 
 Every acknowledgement, preview, error and receipt is private. Other members do not gain your
 case through a shared team/organization role. Current channel access and original-party eligibility
