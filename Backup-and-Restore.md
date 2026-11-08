@@ -46,8 +46,8 @@ aborts before the auto-backup and before any table or upload changes, and asks y
 
 ## Schema Version
 
-The backup format carries a `schema_version` integer (currently `19`). The import accepts versions
-`1` through `19` and rejects any other version BEFORE any database write.
+The backup format carries a `schema_version` integer (currently `20`). The import accepts versions
+`1` through `20` and rejects any other version BEFORE any database write.
 
 Every data file must hold exactly the rows the manifest announces for its table. A missing data file,
 a manifest-only archive or a changed row count rejects the backup at preview and again before the
@@ -191,3 +191,10 @@ deleted. A restore invalidates previously opened metadata forms, which must be r
 
 Saved pick revisions and publication snapshots retain their original values even when current
 layout metadata changes. See [layout setup](GT7-Sync#layout-time-and-weather-options).
+
+
+Schema 20 also preserves layout source provenance, the last imported-value fingerprint and manual
+protection. Configured schema 19 layouts restore as manually maintained; pristine layouts remain
+eligible for source defaults. Archives through 18 remain empty/Unknown. Invalid source JSON,
+source/hash pairs, override types or changed source-managed values are rejected before wipe.
+All 48 entity tables remain. A restore invalidates open source-import previews too.

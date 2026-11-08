@@ -191,7 +191,7 @@ per captured image. No live Discord messages or command registration are needed 
 
 ## Publication backup and recovery
 
-Current schema 11 exports all 46 entity tables, including immutable publication attempts, confirmed
+Current schema 20 exports all 48 entity tables, including immutable publication attempts, confirmed
 snapshots and permanent incident history. Schemas 1 through 6 may omit the new publication files. Restore preserves exact masks,
 versions, unresolved outcomes and season catalog memberships without querying Discord or resending
 messages. Legacy-only publication receipts remain restorable without enabling collection. Archives
@@ -388,7 +388,8 @@ After time progression and time of day, choose **Preset** or **Custom**.
   Codes may repeat. `? · Random` is an additional Custom choice.
 - Each menu contains at most 25 codes. Use **Next** or **Previous** for the other page.
   S01–S18 and C01–C06 are available on every layout. R01–R08 require rain to be
-  verified available under **Tracks → Edit → Time & weather**. Unknown rain is labeled.
+  verified available under **Tracks → Edit → Time & weather**. Reviewed defaults can be imported
+  through [GT7 Sync](GT7-Sync#import-reviewed-layout-defaults); manual settings stay protected. Unknown rain is labeled.
 
 Replacing picks preselects recognized saved mode, slot count and codes. Use
 **Keep selected weather** or the per-slot keep button to retain them. The final

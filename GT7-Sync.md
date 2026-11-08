@@ -103,5 +103,27 @@ The shared weather reference shows S01–S18 and C01–C06 for all layouts, and 
 verified. Discord picks choose one Preset code or 6–8 ordered Custom slots, including repeated codes
 and `?` for Random. Saved defaults and single-slot corrections remain available in the private
 review. Weather sequences keep their entered order. Unknown rain is not a verified dry-only
-classification. This feature adds no automatic source mapping or live scraping; manual maintenance
-works offline and existing catalog imports preserve it.
+classification. Manual maintenance works offline and existing catalog imports preserve it. Saving environment settings protects them from later source imports, including an explicit empty/Unknown selection.
+
+
+## Import reviewed layout defaults
+
+Open **GT7 Sync → Preview layout environments** to compare the reviewed offline GTPlanet
+reference with current layouts. Select eligible updates and use **Apply selected defaults**.
+Nothing is selected initially. Search and status filters retain selections across pages.
+**Refresh from GTPlanet** loads a new preview without changing saved settings.
+
+The preview identifies the source edit/retrieval dates and exact profile. It retains nested
+layout differences: Le Mans and No Chicane both have 11 times and rain, Spa Full Course has 4
+times and Spa 24h has 11. The reviewed mapping covers 119 current catalog names. SUGO and the
+newer Nürburgring Endurance II/Nordschleife Tourist layouts have no reviewed match and remain
+manually editable. No prefix or fuzzy matching is used.
+
+Imports fill pristine layouts or refresh unchanged imported values. Manual settings are protected.
+Applying checks current rows again; if another editor, restore, restart or the 20-minute expiry
+invalidates the preview, reload and review it. Imported source details appear in the track editor.
+Saved pick history, identities and logos are preserved. Startup and Discord picks never fetch
+this community source.
+
+See [verification](https://github.com/jegr78/ctc-manager/blob/master/docs/verification/track-environment.md)
+and [PR #398](https://github.com/jegr78/ctc-manager/pull/398).
