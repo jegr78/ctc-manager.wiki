@@ -113,6 +113,12 @@ indicator and `v.timeSpeed` for the mode-aware time-progression label.
 
 ## Swiss Pairing
 
+Use **Maintain round pairings** from the Swiss season overview, or **Maintain Swiss rounds** in a Swiss phase with League or Groups layout. Select the concrete group for a grouped phase. **Create round manually** records the actual historical opponents, home/away orientation and byes even while earlier rounds are unplayed. **Edit pairings** prefills an existing round.
+
+Save the whole round together. A team place can occur only once; predecessor and replacement teams share that place. Missing participants remain visible. Previously played opponents and repeated byes show warnings but do not block historical entry. New or changed unprotected pairings use the configured alternating legs; a bye has one leg.
+
+Pairings with results, quick scores, walkovers, lineups, picks, incident or penalty history, linked channels or recorded evidence are locked with a reason. Keep those rows unchanged and establish historical pairings before importing results. Concurrent changes require a reload. Saving a round does not open picks, publish announcements or regenerate later rounds. Data Audit reports invalid historical rounds without repairing them.
+
 - Automatic round generation via `SwissPairingService`
 - Pairs teams with similar point totals
 - **Rematch avoidance:** teams that already faced each other are not paired again
