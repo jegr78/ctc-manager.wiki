@@ -46,8 +46,8 @@ aborts before the auto-backup and before any table or upload changes, and asks y
 
 ## Schema Version
 
-The backup format carries a `schema_version` integer (currently `15`). The import accepts versions
-`1` through `15` and rejects any other version BEFORE any database write.
+The backup format carries a `schema_version` integer (currently `19`). The import accepts versions
+`1` through `19` and rejects any other version BEFORE any database write.
 
 Every data file must hold exactly the rows the manifest announces for its table. A missing data file,
 a manifest-only archive or a changed row count rejects the backup at preview and again before the
@@ -180,3 +180,14 @@ archive staging, execution and generation use the same HTTPS validation. Schemas
 absent/null links without adopting another season's documents; undeclared non-null document
 fields are rejected. See [Season rule documents](Season-Rule-Documents) for configuration and
 stable historical document versions.
+
+## Track layout metadata
+
+Schema 19 preserves the ordered time-of-day labels, explicit rain capability and metadata version
+for each concrete track layout. All 48 exported entity tables remain. Archives through schema 18
+default these fields to empty times, unknown rain and version zero. They cannot silently carry
+non-default undeclared layout metadata. Invalid current metadata is rejected before live rows are
+deleted. A restore invalidates previously opened metadata forms, which must be reloaded.
+
+Saved pick revisions and publication snapshots retain their original values even when current
+layout metadata changes. See [layout setup](GT7-Sync#layout-time-and-weather-options).

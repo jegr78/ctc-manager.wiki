@@ -82,3 +82,24 @@ catalog counts. See the repository's
 
 Run `./mvnw spring-boot:run -Dspring-boot.run.profiles=dev,demo` to import the full
 catalog and images at startup for local manual testing.
+
+## Layout time and weather options
+
+Open **Tracks → Edit → Time & weather** to maintain the concrete layout's available times.
+Enter one verified label per line in game order, then choose whether rain is verified available,
+verified unavailable or still unknown. Leave the time list empty until it has been checked.
+New tracks, including layouts missing from community references, expose these fields during creation.
+
+**Save environment** updates these options independently of names, countries and images.
+If another editor, a restore or a restart invalidates the form, use **Reload current values**
+and review the current options before saving.
+
+Discord uses a required selection for configured times and preserves a valid saved default when
+replacing picks. Unverified layouts use clearly labeled manual input. A later metadata change
+does not rewrite existing submissions or prevent approval of their original values. A new
+confirmation must use the layout's current configured options.
+
+The shared weather reference shows S01–S18 and C01–C06 for all layouts, and R01–R08 where rain is
+verified. Weather sequences keep their entered order. Unknown rain is not a verified dry-only
+classification. This feature adds no automatic source mapping or live scraping; manual maintenance
+works offline and existing catalog imports preserve it.

@@ -122,6 +122,8 @@ indicator and `v.timeSpeed` for the mode-aware time-progression label.
 
 ## Cars and Tracks
 
+- **Layout options:** Maintain ordered times of day and verified rain availability per concrete track layout. Discord uses configured times with a manual fallback for unverified layouts. Existing pick history remains unchanged. See [layout setup](GT7-Sync#layout-time-and-weather-options).
+
 - **Master data:** Full GT7 car and track catalog (importable via [GT7 Sync](GT7-Sync))
 - Official car categories and drivetrains, accepted model years and proposed-year evidence are editable per field. Manual overrides include explicitly unknown years
 - [GT7 Sync](GT7-Sync) selects existing-car metadata updates separately from new imports, preserves identities/images/relationships, and requires fresh review when source or local data changes. Backup/restore keeps the metadata and review decisions
