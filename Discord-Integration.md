@@ -100,9 +100,13 @@ Use `/picks` after a lost response to retrieve the saved state. Repeated deliver
 confirmation returns its original receipt. Saved own picks remain readable after results close
 editing. Returned picks show the management reason and still require an open matchday and an
 unexpired effective deadline. Only open matchdays appear in the selector; an existing authorized
-receipt can refresh read-only after closure. Approval locks team editing.
+receipt can refresh read-only after closure. An approved pick stays editable until the cutoff; a
+newer submission waits for another approval while the race keeps the approved setup.
 
-Collection remains off until confidentiality and rollout checks pass. Automated verification
+Bind an organisation's shared team channel to its parent team. It then serves the home legs of all
+its sub-teams, and every target names the fielding team and its opponent.
+
+Collection needs the Gateway opt-in and an open matchday; seasons need no separate activation. Automated verification
 uses offline transport and synthetic records. Live UAT requires separately authorized test-guild
 configuration; never use real team picks as fixtures.
 
@@ -120,7 +124,7 @@ Only open matchdays appear in the private `/picks` selector. A configured cutoff
 
 Choose a review decision and enter its reason. Returning a revision preserves the current matchday
 window and never bypasses an expired deadline. Set a match-level exception when an extension is
-needed; it applies to both legs. Approval applies the exact selected revision and locks team editing.
+needed; it applies to both legs. Approval applies the exact selected revision to the race.
 These actions never post to Discord.
 
 Compare the current submission with existing internal settings. Differing settings require an
@@ -128,42 +132,24 @@ explicit replacement decision. If the submission or internal settings changed wh
 was open, the save is refused and the reason remains available. Reload and review the current
 version before applying another decision.
 
-**Correct approved settings** saves a separate correction with its reason. The original approved
-revision, history and team lock remain. For category pools, choose an entry and use native
-**Refresh choices** before choosing a member car. The forms work without JavaScript and retain
-invalid values beside field errors. A correction stays internal until separately published.
-A restore or application restart invalidates open review and correction forms; reload before deciding.
-
-The delivered workflow keeps Gateway enablement and season enrollment explicit. Existing
-management publication controls remain separate.
-
-
-## Season opt-in and existing settings
-
-Open a season editor and choose **Review collection**. Existing seasons default to paused.
-Review each configured unfinished race, including drafts without a date. Classify its current
-setup as withheld, or as already public when a matching confirmed publication record proves it.
-An unresolved delivery blocks activation. Completed historical races remain on their legacy display
-rules. Classification neither approves a submission nor sends a message.
-
-Enable collection after reviewing all configured targets. A concrete race date is not required. Management opens the planned matchday for picks; teams can agree their dates after publication. New unfinished legs inherit enrollment in an enabled season. If an older target was missed, reload **Review collection** and use **Enroll new races**, reviewing any configured settings. Collection stays enabled and saved picks remain unchanged.
-
-Pause stops new collection without
-removing race enrollment, private history or confirmed public content. The Gateway still requires
-its own explicit opt-in, even when the season is configured for collection.
+Change a race setup directly in the race editor, also after approval. **Edit race settings** on the
+review page opens it. Older correction records stay visible in the decision history. A restore or
+application restart invalidates open review forms; reload before deciding. Publication controls
+remain separate.
 
 ## Explicit publication and public pages
 
-Use the existing pairing settings, lobby-settings or explicit match-preview button. Managed races
-require exact approved content or a recorded internal correction. Each physical Discord output
+Use the existing pairing settings, lobby-settings or explicit match-preview button. Publication sends
+the stored race setup and needs no approved pick. Each physical Discord output
 captures its own content before sending. A successful lobby graphic releases its track and lobby
 fields while keeping the omitted car withheld. A settings graphic or explicit preview can release
 its rendered fields. Unknown custom templates remain usable, but do not establish an additional
 public field mask for website generation.
 
-Generated public pages read the last confirmed content version. An internal correction, approval,
-website regeneration, Gateway disconnect or paused season never releases newer choices. Automatic
-preview edits omit managed settings attachments. Internal PNG caches remain private and are not
+Generated public pages show a finished race (results, a match score or walkover, or a complete playoff
+pairing) with its stored setup. Every other race shows only the last confirmed content version, so a
+later edit, approval, website regeneration or Gateway disconnect never releases newer choices.
+Automatic preview edits attach the settings graphic only when the current setup is fully published. Internal PNG caches remain private and are not
 copied to public assets. The team-pick review shows confirmed fields, unpublished internal changes
 and a link to any unresolved output.
 

@@ -69,8 +69,8 @@ are validated without retention. See [Season car pools](Season-Car-Pools).
 Schema 5 also retains confidential-pick aggregates, immutable revisions and management decisions,
 including original receipts, target identities and deadline overrides. Versions 1 through 4 may omit
 these three history tables and default absent collection/enrollment flags to false. Private-history
-validation checks typed payloads, references, sequential versions, replayed state, approved settings
-and pending reservations before replacing data, with a 100,000-value validation budget. Byes do
+validation checks typed payloads, references, sequential versions, replayed state and pending
+reservations before replacing data, with a 100,000-value validation budget. Byes do
 not consume car or track choices.
 
 Schema 6 also stores exact season/team/guild/channel bindings. Versions 1 through 5 may omit the
@@ -85,7 +85,8 @@ publication receipts do not activate the private-archive gate.
 
 The delivered confidentiality capability supports valid private-history archives under the complete
 preflight and writer-admission rules. Invalid ownership, history pointers and publication evidence
-are rejected before any wipe. Disabling the Gateway does not clear enrollment or immutable history.
+are rejected before any wipe. Disabling the Gateway does not clear immutable history. Schema 22
+drops the season and race activation flags; restore ignores them in schemas 5 through 21.
 Restored sessions are invalidated; reconnecting never registers commands or resends public outputs.
 Follow the [operator rollout checklist](Discord-Integration#operator-rollout-checklist) before accepting real submissions.
 
