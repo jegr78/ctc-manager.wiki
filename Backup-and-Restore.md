@@ -46,8 +46,8 @@ aborts before the auto-backup and before any table or upload changes, and asks y
 
 ## Schema Version
 
-The backup format carries a `schema_version` integer (currently `23`). The import accepts versions
-`1` through `23` and rejects any other version BEFORE any database write.
+The backup format carries a `schema_version` integer (currently `24`). The import accepts versions
+`1` through `24` and rejects any other version BEFORE any database write.
 
 Every data file must hold exactly the rows the manifest announces for its table. A missing data file,
 a manifest-only archive or a changed row count rejects the backup at preview and again before the
@@ -212,3 +212,9 @@ six drivers per team and no lineup history; an older archive that carries lineup
 lineup size is rejected before any wipe. Preview and execute check revision numbering, applied
 revisions, request identities, actor reasons and lineup payloads. A restore invalidates open
 `/lineup` dialogs.
+
+Schema 24 adds the car and track image galleries, 53 tables in total. The archive contains each
+gallery file under `uploads/`. Archives through schema 23 restore without gallery images; an older
+archive that carries image rows is rejected before any wipe. Preview and execute also reject unknown
+kinds, GT7 images without a source key, manual images with one, two GT7 images for one slot, images
+of a missing car or track and images whose file is absent from the archive.

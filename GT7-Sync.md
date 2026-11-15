@@ -63,6 +63,15 @@ Fetch & Compare after resolving a source/download problem to retry missing image
 
 Updating an existing car's metadata does not download or replace its image.
 
+## Car shots per car
+
+Cars with a GT7 ID show a **Load GT7 images** button in their editor's image gallery. It loads every
+official 2K car shot of that car: scene shots (slot 1), studio shots (slot 2) and cockpit views
+(slot 3); other slots become "other". 4K versions are ignored. A repeated load replaces a GT7 shot
+whose image changed, adds new slots and leaves unchanged shots and your own uploads alone. The
+message lists added, replaced and unchanged slots. If a download fails, nothing changes. The
+standard sync and its preview never load car shots.
+
 ## Persistence and verification
 
 Migration V23 adds nullable classification and years, per-field provenance,

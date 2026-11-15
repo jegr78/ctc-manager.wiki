@@ -80,6 +80,12 @@ The lobby audit also checks known tyre family/compound consistency, dry mandator
 
 The read-only audit checks DSQ state against its permanent history, recorded result/driver and race ownership, revision chains and private metadata shape. Ambiguous finishing positions and inconsistent point totals are reported with record IDs. Valid DSQs keep their bonus points and do not produce a false result-points or stale-aggregate finding. Invalid DSQ history skips unsafe aggregate comparison. The audit never repairs or discloses internal reasons or manager identities. See [Driver disqualifications](Driver-Disqualifications).
 
+## Catalog images
+
+The **Car and track gallery images** section lists gallery entries whose stored file is missing,
+with the image ID and path. The audit keeps the row. Upload the picture again and delete the empty
+entry in the car or track editor.
+
 ## Track layout metadata
 
 The **Track environment** section reports invalid persisted layout options or metadata versions
