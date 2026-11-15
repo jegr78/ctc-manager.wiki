@@ -46,8 +46,8 @@ aborts before the auto-backup and before any table or upload changes, and asks y
 
 ## Schema Version
 
-The backup format carries a `schema_version` integer (currently `21`). The import accepts versions
-`1` through `21` and rejects any other version BEFORE any database write.
+The backup format carries a `schema_version` integer (currently `23`). The import accepts versions
+`1` through `23` and rejects any other version BEFORE any database write.
 
 Every data file must hold exactly the rows the manifest announces for its table. A missing data file,
 a manifest-only archive or a changed row count rejects the backup at preview and again before the
@@ -205,3 +205,10 @@ tables. Archives through schema 20 may omit this field and restore legacy format
 1 on a disclosure with complete frozen captions is accepted; receipts cannot gain presentation
 metadata. Preview and execute reject unsupported or disguised versions before any wipe. Restored
 work remains paused and requires the existing fresh review; no historical message is rewritten.
+
+Schema 23 adds the season's drivers per team and three lineup tables: submissions, their immutable
+revisions and the per-leg window decisions, 51 tables in total. Archives through schema 22 restore
+six drivers per team and no lineup history; an older archive that carries lineup rows or another
+lineup size is rejected before any wipe. Preview and execute check revision numbering, applied
+revisions, request identities, actor reasons and lineup payloads. A restore invalidates open
+`/lineup` dialogs.

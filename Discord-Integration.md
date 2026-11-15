@@ -246,6 +246,27 @@ rebuilds public evidence from live choices. Restart the private interaction afte
 check the retained receipt/history. Valid private archives preserve exact channel bindings,
 Equal Conditions versus numeric 0x, central openings/closures, legacy decision history and immutable public/private versions.
 
+## Private lineups
+
+`/lineup` runs on the same Gateway consumer and channel bindings as `/picks`. Register it with
+**Register /lineup for this guild** on the private team picks page. A channel bound to a parent
+team serves every leg of its sub-teams, home and away. Each target names the matchday, the fielding
+team, the opponent, the leg and the start time.
+
+- **Window.** A leg opens when its settings post is confirmed. Management can open or close a leg
+  with a reason. Teams submit until one hour before the leg's start in Europe/Berlin; without a
+  start time there is no deadline.
+- **Drivers.** Teams choose the season's **Drivers per team** from the organisation's registered
+  drivers, add new drivers by PSN ID, and confirm a shorter lineup explicitly. After confirming,
+  the lineup can prefill the next leg of the pairing. Guests are added by management only.
+- **Overlap.** A driver fields for only one team of an organisation on a matchday. Discord, the
+  management apply and the race lineup editor reject a driver who already appears for a sister
+  team on that matchday. Data Audit reports historical overlaps.
+- **Management.** `/admin/matchday-lineups` shows every leg and team with its status. **Apply**
+  replaces only that team's drivers in the race lineup and keeps the opponent and all guests. After
+  the deadline management corrects a lineup with a reason. Applying never publishes; applied
+  lineups appear on the website with the next site generation.
+
 ## Operator rollout checklist
 
 These are operator actions. Automated acceptance uses synthetic fixtures and offline transports;
@@ -257,6 +278,7 @@ live guild registration, messages, production changes and test-guild UAT need se
   management screens. Verify exact season/team/guild/channel bindings and bot visibility.
 - [ ] After separate live authorization, use **Register /picks for this guild**. It upserts only
   that guild's picks command and preserves unrelated commands. Startup/restore do not register it.
+- [ ] To collect lineups, use **Register /lineup for this guild** the same way.
 - [ ] Perform the authorized test-guild UAT. A teammate can view the saved team revision; an
   opponent, wrong channel or revoked member cannot. An old open dialog must not bypass a revocation.
 - [ ] Exercise fixed and enabled category choices, Equal Conditions and 0x, replacement/conflict,
