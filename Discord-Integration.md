@@ -267,6 +267,20 @@ team, the opponent, the leg and the start time.
   the deadline management corrects a lineup with a reason. Applying never publishes; applied
   lineups appear on the website with the next site generation.
 
+## Public stats
+
+`/stats` answers driver and team statistics in every channel of the configured guild. Nobody needs
+a role or a channel binding, because the figures are public on the website. Answers are visible
+only to the member who asked.
+
+- **Setup.** Set `DISCORD_STATS_ENABLED=true` and restart. The Gateway also connects when only
+  stats is enabled; `/picks`, `/lineup` and `/incidents` then answer that they are unavailable.
+  Register the command with **Register /stats for this guild** on the private team picks page.
+  Startup and restore never register it.
+- **Use.** `/stats driver name:<driver> [scope] [season]`. The name list offers PSN IDs,
+  nicknames and aliases; typing an exact name works too. `scope` is `current` (the default),
+  `alltime` or `season` with a chosen season.
+
 ## Operator rollout checklist
 
 These are operator actions. Automated acceptance uses synthetic fixtures and offline transports;
@@ -279,6 +293,7 @@ live guild registration, messages, production changes and test-guild UAT need se
 - [ ] After separate live authorization, use **Register /picks for this guild**. It upserts only
   that guild's picks command and preserves unrelated commands. Startup/restore do not register it.
 - [ ] To collect lineups, use **Register /lineup for this guild** the same way.
+- [ ] To offer public stats, set `DISCORD_STATS_ENABLED=true` and use **Register /stats for this guild**.
 - [ ] Perform the authorized test-guild UAT. A teammate can view the saved team revision; an
   opponent, wrong channel or revoked member cannot. An old open dialog must not bypass a revocation.
 - [ ] Exercise fixed and enabled category choices, Equal Conditions and 0x, replacement/conflict,
