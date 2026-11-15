@@ -277,9 +277,16 @@ only to the member who asked.
   stats is enabled; `/picks`, `/lineup` and `/incidents` then answer that they are unavailable.
   Register the command with **Register /stats for this guild** on the private team picks page.
   Startup and restore never register it.
-- **Use.** `/stats driver name:<driver> [scope] [season]`. The name list offers PSN IDs,
-  nicknames and aliases; typing an exact name works too. `scope` is `current` (the default),
-  `alltime` or `season` with a chosen season.
+- **Use.** `/stats driver name:<driver> [scope] [season]` or `/stats team name:<team> [scope] [season]`.
+  The name list offers PSN IDs, nicknames and aliases, or team names and short names; typing an
+  exact name works too. `scope` is `current` (the default), `alltime` or `season` with a chosen season.
+- **Team figures** match the website standings: a season shows the regular-season rank and group,
+  matches, points, races, playoff result and top drivers; alltime adds seasons, best result,
+  playoff appearances and titles, with subteams counted for their parent team.
+- **Share.** **Share in channel** posts the answer visibly with "Shared by <name>", without
+  pinging anyone.
+- **Website links.** Answers link to the website profile when `CTC_SITE_PUBLIC_BASE_URL` is set;
+  the production setup defaults it to the GitHub Pages site.
 
 ## Operator rollout checklist
 
