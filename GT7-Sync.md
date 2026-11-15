@@ -72,6 +72,21 @@ whose image changed, adds new slots and leaves unchanged shots and your own uplo
 message lists added, replaced and unchanged slots. If a download fails, nothing changes. The
 standard sync and its preview never load car shots.
 
+## Track layout maps from GT-Engine
+
+Layout maps come from [GT-Engine](https://gt-engine.com/gt7/tracks/track-maps.html), credited in
+each gallery entry. CTC ships a reviewed list of the GT-Engine layouts (game version 1.65) and maps
+each catalog track to one of them; SUGO and Test Circuit have no GT-Engine map yet.
+
+- **Load GT-Engine map** in a track's image gallery loads its map as a layout image. A repeated load
+  replaces the map only when GT-Engine changed it; your own uploads stay.
+- **Load all GT-Engine maps** on the track list does the same for every mapped track and reports
+  added, replaced, unchanged and failed maps.
+- **Compare with GT-Engine** on the track list reads the live page and reports a new game version or
+  new and removed layouts. It changes nothing; a developer updates the reviewed list.
+
+The maps are stored in the upload directory and in backups, never in the repository.
+
 ## Persistence and verification
 
 Migration V23 adds nullable classification and years, per-field provenance,

@@ -135,7 +135,7 @@ Pairings with results, quick scores, walkovers, lineups, picks, incident or pena
 - [GT7 Sync](GT7-Sync) selects existing-car metadata updates separately from new imports, preserves identities/images/relationships, and requires fresh review when source or local data changes. Backup/restore keeps the metadata and review decisions
 - **Season pools:** Configure fixed cars or combined category entries, preview local eligibility and freeze disjoint membership. Catalog changes preserve frozen choices. Native race setup and deterministic results overwrites retain the selected entry and concrete car; see [Season car pools](Season-Car-Pools)
 - **Image upload:** Car and track thumbnails stored locally
-- **Image galleries:** Each car and track editor keeps an ordered gallery of larger pictures. Upload several PNG, JPEG or WebP files (10 MB each) with a kind and optional label, move them up or down, or delete them. Cars with a GT7 ID can load all official GT7 car shots with one button. Graphics can later take the first picture of a kind. Deleting a car or track removes its gallery
+- **Image galleries:** Each car and track editor keeps an ordered gallery of larger pictures. Upload several PNG, JPEG or WebP files (10 MB each) with a kind and optional label, move them up or down, or delete them. Cars with a GT7 ID can load all official GT7 car shots with one button. Tracks load their layout map from GT-Engine, singly or all at once from the track list, with the source credited. Graphics can later take the first picture of a kind. Deleting a car or track removes its gallery
 - Cars linked to race results, tracks linked to races
 
 ## Data Audit

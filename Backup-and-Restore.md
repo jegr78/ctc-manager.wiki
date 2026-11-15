@@ -218,3 +218,7 @@ gallery file under `uploads/`. Archives through schema 23 restore without galler
 archive that carries image rows is rejected before any wipe. Preview and execute also reject unknown
 kinds, GT7 images without a source key, manual images with one, two GT7 images for one slot, images
 of a missing car or track and images whose file is absent from the archive.
+
+Schema 25 adds GT-Engine layout maps as a third image source for tracks. An archive through schema 24
+that carries a GT-Engine map is rejected before any wipe, as are GT-Engine images on cars, without a
+source key or twice for one track.
