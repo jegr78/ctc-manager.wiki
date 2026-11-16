@@ -72,6 +72,16 @@ whose image changed, adds new slots and leaves unchanged shots and your own uplo
 message lists added, replaced and unchanged slots. If a download fails, nothing changes. The
 standard sync and its preview never load car shots.
 
+### All cars at once
+
+**Load GT7 images for all cars** on the car list loads the shots of every car with a GT7 ID that has
+no GT7 image yet. It runs in the background: the card shows the progress and updates itself, and
+**Stop loading** ends the run after the current car. Starting again later continues with the cars
+still missing. The run also stops by itself when a backup restore begins, outbound access is off, GT7
+changed its car list format or five cars in a row fail; load such a car on its own to see the reason.
+A full catalog of about 580 cars stores roughly 2,600 images (about 550 MB), and every backup includes
+them.
+
 ## Track layout maps from GT-Engine
 
 Layout maps come from [GT-Engine](https://gt-engine.com/gt7/tracks/track-maps.html), credited in
