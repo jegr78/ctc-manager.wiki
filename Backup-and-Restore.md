@@ -222,3 +222,12 @@ of a missing car or track and images whose file is absent from the archive.
 Schema 25 adds GT-Engine layout maps as a third image source for tracks. An archive through schema 24
 that carries a GT-Engine map is rejected before any wipe, as are GT-Engine images on cars, without a
 source key or twice for one track.
+
+Schema 26 adds the music library (54 tables) with its MP3 files under `uploads/` and the optional track
+short name. Archives through schema 25 restore without music and without short names; an older
+archive that carries either is rejected before any wipe, as are music rows whose file is missing.
+
+Schema 27 adds the car image kind *Cutout* and the automatic source, which allows one automatic cutout
+per car. Archives through schema 26 that carry either are rejected before any wipe.
+
+Rendered matchday trailers are not part of backups; render them again after a restore.

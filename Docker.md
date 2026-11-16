@@ -106,7 +106,9 @@ stay private on the host; a networkless helper creates the app's read-only crede
 /srv/ctc-manager/current/ctc-manager --directory /srv/ctc-manager stop
 ```
 
-The app uses a 2 GiB limit, MariaDB 1 GiB, and the JVM heap at most half the app allowance.
+The app uses a 3 GB limit with the JVM heap at most a third of it, MariaDB 1 GiB. The rest is
+left for Chromium, ffmpeg and the cutout model during trailer rendering; the host needs at least
+5 GiB of memory. The image contains ffmpeg and the pinned cutout model (`/opt/ctc/models/cutout.onnx`).
 The JVM timezone is Europe/Berlin. Both console and application file logs rotate. Image builds
 install matching Playwright dependencies and prove a non-root Chromium screenshot.
 
