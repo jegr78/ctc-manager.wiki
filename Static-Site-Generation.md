@@ -20,12 +20,13 @@ CTC Manager generates a complete static HTML website from the current database s
 | **Matchday Pages** | Per-matchday results with race details |
 | **Team Profiles** | Team page with roster, results, and history |
 | **Driver Profiles** | Individual driver page with race history |
+| **Career Profiles** | Alltime page per driver and team with the career figures and one row per season |
 | **Playoff Brackets** | Visual bracket display for playoff tournaments |
 | **Archive** | Historical season data |
 
 ## Profile URLs
 
-Team and driver profiles live at `season/<season>/team/<slug>.html` and `season/<season>/driver/<slug>.html`. The slug is derived from the team short name or PSN ID the first time a profile is generated and then stored, so it stays the same after a rename.
+Team and driver profiles live at `season/<season>/team/<slug>.html` and `season/<season>/driver/<slug>.html`. Career profiles use the same slug at the top level: `team/<slug>.html` and `driver/<slug>.html`. Every driver with a counted result and every team in the alltime standings gets one. Their figures are the same as in alltime `/stats` answers, and each season row links to that season's profile. The team and driver directories, the alltime standings, the alltime driver ranking and alltime `/stats` answers link to them. The slug is derived from the team short name or PSN ID the first time a profile is generated and then stored, so it stays the same after a rename.
 
 - Names that slugify alike, such as `A_B` and `A-B`, get separate URLs. The profile that already had the URL keeps it, and the newer one gets a `-2`, `-3` suffix.
 - If several profiles shared one URL before slugs were stored, each of them gets a suffixed URL. The shared URL then shows a page linking to all of them, and the generation page lists every such URL as a warning.
