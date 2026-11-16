@@ -279,10 +279,12 @@ only to the member who asked.
   Startup and restore never register it.
 - **Use.** `/stats driver name:<driver> [scope] [season]` or `/stats team name:<team> [scope] [season]`.
   The name list offers PSN IDs, nicknames and aliases, or team names and short names; typing an
-  exact name works too. `scope` is `current` (the default), `alltime` or `season` with a chosen season.
+  exact name works too. `scope` is `alltime` (the default), `current` or `season` with a chosen season.
+  Answers name seasons by their name, with the year added when the name lacks it.
 - **Team figures** match the website standings: a season shows the regular-season rank and group,
-  matches, points, races, playoff result and top drivers; alltime adds seasons, best result,
-  playoff appearances and titles, with subteams counted for their parent team.
+  matches, points, races, playoff result and top drivers; alltime adds seasons, the best result
+  (with a count when several seasons share it) and, when there are any, playoff appearances and
+  titles, with subteams counted for their parent team. Top drivers need saved lineups.
 - **Share.** **Share in channel** posts the answer for the season it showed visibly with
   "Shared by <name>", without pinging anyone. Errors stay visible only to the member. To limit
   where `/stats` can be used and shared, restrict the command in the server's integration settings.
