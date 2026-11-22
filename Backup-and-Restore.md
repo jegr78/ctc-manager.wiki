@@ -46,8 +46,8 @@ aborts before the auto-backup and before any table or upload changes, and asks y
 
 ## Schema Version
 
-The backup format carries a `schema_version` integer (currently `24`). The import accepts versions
-`1` through `24` and rejects any other version BEFORE any database write.
+The backup format carries a `schema_version` integer (currently `28`). The import accepts versions
+`1` through `28` and rejects any other version BEFORE any database write.
 
 Every data file must hold exactly the rows the manifest announces for its table. A missing data file,
 a manifest-only archive or a changed row count rejects the backup at preview and again before the
@@ -229,5 +229,10 @@ archive that carries either is rejected before any wipe, as are music rows whose
 
 Schema 27 adds the car image kind *Cutout* and the automatic source, which allows one automatic cutout
 per car. Archives through schema 26 that carry either are rejected before any wipe.
+
+Schema 28 adds the phase tie-break setting, the tie-break winner of a match and the tie-break marker of a
+playoff matchup. Archives through schema 27 restore without tie-breaks; an older archive that carries
+tie-break data is rejected before any wipe, as is a stored decision outside a tied, played pairing of a
+phase with the tie-break. See [Phase tie-break](Phase-Tie-Break).
 
 Rendered matchday trailers are not part of backups; render them again after a restore.

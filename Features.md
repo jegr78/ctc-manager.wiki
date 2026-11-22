@@ -84,6 +84,7 @@ indicator and `v.timeSpeed` for the mode-aware time-progression label.
 ### All-Time Team Standings
 - Sum every phase of every season: regular, placement and playoff
 - A playoff matchup counts once it has a winner, as one game however many legs it had. The winner gets the playoff phase's win points and the loser its loss points. Points for and against are the summed race points of all legs
+- A tie-break win counts as a win with the phase's full win points; see [Phase tie-break](Phase-Tie-Break)
 - A bye is a win with 0:0 race points. A walkover credits the regular walkover score once and gives the forfeiting team no match points
 - A running or reopened matchup does not count
 
@@ -110,6 +111,7 @@ indicator and `v.timeSpeed` for the mode-aware time-progression label.
 - **Seeding freezes** once any matchup has results or a winner, and the seeding page then becomes read-only. Before that, an empty slot is cleared on save, and an all-empty save removes the seed numbers
 - **Bye:** a matchup with a single team and no legs can advance that team on a bye. It is rejected while an earlier matchup still feeds the open slot
 - **Walkover:** a matchup with both teams and no results can be decided for the opponent of the team that forfeits. Reopening clears the bye or walkover
+- **Tie-break:** a phase can award a tied pairing to the team whose driver wins the first leg with results. Determine winner then decides tied playoff matchups itself; see [Phase tie-break](Phase-Tie-Break)
 
 ## Swiss Pairing
 

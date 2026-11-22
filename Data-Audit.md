@@ -70,6 +70,10 @@ The audit checks captured race and pairing identity, participants, revision sequ
 
 The pairing audit also checks regular-season walkovers. A forfeiting team must be a direct participant, and a bye cannot carry a walkover marker. Findings require an explicit review of the original decision; the audit neither guesses a team nor changes the saved marker.
 
+## Phase tie-break
+
+The pairing audit reports tied matches without a tie-break winner in a phase with the tie-break, stored tie-break winners that break the rule (no tie, a walkover, a bye, a team outside the match or a phase without the tie-break) and winners that differ from the race winner of the deciding leg. The playoff audit checks tie-break decisions the same way. A decision by tie-break needs no reason. The audit never sets or changes a winner. See [Phase tie-break](Phase-Tie-Break).
+
 ## Season lobby rules
 
 The separate lobby rules section reports race start/slipstream choices that conflict with the saved owning season profile, missing references or ambiguous settings. Findings use record IDs without private selection text. Audit remains read-only; compare authoritative records before making any correction.
