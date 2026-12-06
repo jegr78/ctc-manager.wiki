@@ -1,6 +1,6 @@
 # racecast
 
-racecast (GT Racing Broadcast) is the broadcast tool for CTC streams. It can use CTC Manager as its league service: racecast loads a match from CTC Manager, lists the match's legs as its races, shows the live leg score in the stream and sends each leg's classification back as a result draft.
+racecast (GT Racing Broadcast) is the broadcast tool for CTC streams. It can use CTC Manager as its league service: racecast loads a match from CTC Manager, lists the match's legs as its races, shows the live score of both teams in the stream and sends each leg's classification back as a result draft.
 
 ## Connect a racecast profile
 
@@ -25,9 +25,12 @@ racecast then lists the legs in the order they are played: by start time, legs w
 
 A bye, a walkover or a match without legs has no reference, because there is no race to broadcast.
 
-## Live leg score
+## Live score
 
-When the match is loaded, racecast offers the widget **Leg score**. During a leg it shows both teams with their provisional points for the current leg, computed by CTC's own scoring for the phase.
+When the match is loaded, racecast offers the widget **Live score**. During a leg it shows both teams with their live points, computed by CTC's own scoring for the phase. The teams keep the match order in every leg, even when the second leg swaps home.
+
+- A match with one leg shows the leg's points.
+- A match with several legs switches every eight seconds between the current leg ("T-ALF · Leg 2") and the match total ("T-ALF · Total"). The total adds the stored results of the other legs to the current leg.
 
 - A driver counts only when the name in racecast's roster equals the driver's PSN ID or one of their aliases, ignoring case. Similar names do not count. Add the roster name as an alias on the driver page.
 - Drivers count for the team of the leg's lineup, or of their season team when the leg has no lineup. Drivers of neither team count for nobody.
@@ -39,7 +42,7 @@ When the match is loaded, racecast offers the widget **Leg score**. During a leg
 After a leg racecast sends the final classification. CTC Manager keeps it as a draft and stores nothing yet. racecast shows "Waiting for review", or the names it could not match, with a link to the review.
 
 1. Open the link, or **Review** under Integrations → racecast → Result drafts.
-2. The leg's results editor opens prefilled: positions and fastest lap of the matched lineup drivers, qualifying from racecast's qualifying session. Above the table CTC Manager lists drivers it could not match, drivers outside the lineup and lineup drivers without a position.
+2. The leg's results editor opens prefilled: positions and fastest lap of the matched lineup drivers, qualifying from racecast's qualifying session. Without a qualifying session the qualifying column keeps its values and a note asks you to fill it in. Above the table CTC Manager lists drivers it could not match, drivers outside the lineup and lineup drivers without a position.
 3. Correct the rows and select **Save Results**. Only then is the result stored and the match score updated. racecast then shows the result as stored.
 
 A new send for the same leg replaces the draft. If that happens while you review, saving is rejected and you reload the review. **Discard racecast draft** drops a draft without storing anything.
