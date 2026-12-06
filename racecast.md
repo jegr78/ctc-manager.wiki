@@ -49,7 +49,7 @@ A new send for the same leg replaces the draft. If that happens while you review
 
 ## Provisional scores graphic
 
-When racecast sends a leg's result, CTC Manager draws the provisional scores graphic from it, with the same points the live score showed. racecast picks it up a few seconds after the finish and lists it for the Director, who takes it on air. A classification with a driver CTC Manager cannot match, or a driver outside the leg's lineup, gets no graphic, so nothing incomplete reaches the stream. The graphic needs the team cards of both teams.
+When racecast sends a leg's result, CTC Manager draws the provisional scores graphic from it, with the same points the live score showed. racecast picks it up a few seconds after the finish and lists it for the Director, who takes it on air. A classification with a driver CTC Manager cannot match, or a driver outside the leg's lineup, gets no graphic, so nothing incomplete reaches the stream. The graphic needs the team cards of both teams. A new version of the result replaces the older graphic, a discarded draft loses its graphic, and after a restart or a restore CTC Manager draws the graphic of every open draft again. A draft an admin saved before its graphic was drawn gets none, because the saved result may differ from the draft.
 
 ## Access
 

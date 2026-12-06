@@ -28,5 +28,9 @@ works offline.
   anything but the local stand-in.
 - The bot lab, the production box and their data. The simulation uses its own Compose project `ctc-sim` and refuses
   to start when its ports belong to something else.
+- Other machines. CTC accepts the stand-in's interaction calls only from the stand-in itself and from the local
+  machine.
+
+An action CTC does not answer within three seconds shows "This interaction failed", as it would on Discord.
 
 The scenario itself, with racecast's broadcast, lives in GT Racing Broadcast and drives these pages with Playwright.
