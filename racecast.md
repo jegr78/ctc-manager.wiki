@@ -47,6 +47,10 @@ After a leg racecast sends the final classification. CTC Manager keeps it as a d
 
 A new send for the same leg replaces the draft. If that happens while you review, saving is rejected and you reload the review. **Discard racecast draft** drops a draft without storing anything.
 
+## Provisional scores graphic
+
+When racecast sends a leg's result, CTC Manager draws the provisional scores graphic from it, with the same points the live score showed. racecast picks it up a few seconds after the finish and lists it for the Director, who takes it on air. A classification with a driver CTC Manager cannot match, or a driver outside the leg's lineup, gets no graphic, so nothing incomplete reaches the stream. The graphic needs the team cards of both teams.
+
 ## Access
 
 - racecast authenticates with its key only. The admin login does not work for racecast, and a racecast key does not open the admin.
