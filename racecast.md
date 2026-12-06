@@ -1,0 +1,51 @@
+# racecast
+
+racecast (GT Racing Broadcast) is the broadcast tool for CTC streams. It can use CTC Manager as its league service: racecast loads a match from CTC Manager, lists the match's legs as its races, shows the live leg score in the stream and sends each leg's classification back as a result draft.
+
+## Connect a racecast profile
+
+1. Open **Integrations → racecast** in the admin.
+2. Enter a label for the racecast profile or broadcaster, for example "Streaming PC", and select **Issue key**.
+3. Copy the key at once. It is shown only this one time; CTC Manager stores only a hash of it.
+4. In the racecast Control Center, set the profile's league service:
+   - `LEAGUE_SERVICE_URL`: the address of this site followed by `/racecast`, for example `https://ctc.example/racecast`.
+   - `LEAGUE_SERVICE_KEY`: the key you copied.
+
+Each racecast profile gets its own key. Lost a key? Issue a new one and revoke the old one.
+
+## Revoke a key
+
+Select **Revoke** next to the key. racecast profiles that still use it are rejected from the next call on. Revoked keys stay listed with the time of revocation.
+
+## Load a match in racecast
+
+Every match page shows its **racecast reference** under Schedule & roles, for example `match-3f2c…`. A playoff matchup shows its reference above its legs (`playoff-…`). Enter the reference in the racecast Control Center and load the event.
+
+racecast then lists the legs in the order they are played: by start time, legs without a start time last. Each leg is titled with its own home team, for example "Leg 2: VRX vs ADR".
+
+A bye, a walkover or a match without legs has no reference, because there is no race to broadcast.
+
+## Live leg score
+
+When the match is loaded, racecast offers the widget **Leg score**. During a leg it shows both teams with their provisional points for the current leg, computed by CTC's own scoring for the phase.
+
+- A driver counts only when the name in racecast's roster equals the driver's PSN ID or one of their aliases, ignoring case. Similar names do not count. Add the roster name as an alias on the driver page.
+- Drivers count for the team of the leg's lineup, or of their season team when the leg has no lineup. Drivers of neither team count for nobody.
+- Qualifying points come from racecast's qualifying session of the same leg. Without one the score has no qualifying points.
+- The live score never stores anything.
+
+## Result drafts
+
+After a leg racecast sends the final classification. CTC Manager keeps it as a draft and stores nothing yet. racecast shows "Waiting for review", or the names it could not match, with a link to the review.
+
+1. Open the link, or **Review** under Integrations → racecast → Result drafts.
+2. The leg's results editor opens prefilled: positions and fastest lap of the matched lineup drivers, qualifying from racecast's qualifying session. Above the table CTC Manager lists drivers it could not match, drivers outside the lineup and lineup drivers without a position.
+3. Correct the rows and select **Save Results**. Only then is the result stored and the match score updated. racecast then shows the result as stored.
+
+A new send for the same leg replaces the draft. If that happens while you review, saving is rejected and you reload the review. **Discard racecast draft** drops a draft without storing anything.
+
+## Access
+
+- racecast authenticates with its key only. The admin login does not work for racecast, and a racecast key does not open the admin.
+- On a local development instance (`dev`, `local`) the racecast endpoints are open like the rest of the application.
+- Keys and result drafts are not part of backup archives. Restoring a backup keeps them.
