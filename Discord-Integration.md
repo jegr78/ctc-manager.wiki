@@ -254,8 +254,8 @@ team serves every leg of its sub-teams, home and away. Each target names the mat
 team, the opponent, the leg and the start time.
 
 - **Window.** A leg opens when its settings post is confirmed. Management can open or close a leg
-  with a reason. Teams submit until one hour before the leg's start in Europe/Berlin; without a
-  start time there is no deadline.
+  with a reason. Teams submit until one hour before the leg's start; without a start time
+  there is no deadline. Target labels show the start in Europe/Berlin time.
 - **Drivers.** Teams choose the season's **Drivers per team** from the organisation's registered
   drivers, add new drivers by PSN ID, and confirm a shorter lineup explicitly. After confirming,
   the lineup can prefill the next leg of the pairing. Guests are added by management only.

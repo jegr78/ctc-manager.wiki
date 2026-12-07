@@ -81,9 +81,9 @@ accepted and activated. See [Discord integration](Discord-Integration) for opera
 
 ## Reporting deadlines
 
-The suggested cutoff is 24 elapsed hours after the first planned race start in Europe/Berlin.
-Management must confirm a future cutoff before reporting opens. Missing or ambiguous planned
-starts have no automatic replacement. An already-past suggestion cannot open reporting.
+The suggested cutoff is 24 elapsed hours after the first planned race start; the page shows both
+in Europe/Berlin time. Management must confirm a future cutoff before reporting opens. A missing
+planned start has no automatic replacement. An already-past suggestion cannot open reporting.
 
 A confirmed cutoff remains fixed when a schedule changes. Before expiry, management may change
 it with a recorded reason. At or after the cutoff, the server rejects new submissions, edits and

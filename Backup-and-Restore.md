@@ -235,4 +235,8 @@ playoff matchup. Archives through schema 27 restore without tie-breaks; an older
 tie-break data is rejected before any wipe, as is a stored decision outside a tied, played pairing of a
 phase with the tie-break. See [Phase tie-break](Phase-Tie-Break).
 
+Schema 29 stores race start times as UTC instants (for example `2026-07-01T19:30:00Z`). Archives
+through schema 28 hold London wall-clock times; the restore converts them to UTC, and a schema 29
+archive with a start time without zone is rejected before any wipe.
+
 Rendered matchday trailers are not part of backups; render them again after a restore.
