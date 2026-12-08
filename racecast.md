@@ -47,6 +47,23 @@ After a leg racecast sends the final classification. CTC Manager keeps it as a d
 
 A new send for the same leg replaces the draft. If that happens while you review, saving is rejected and you reload the review. **Discard racecast draft** drops a draft without storing anything.
 
+## Broadcast graphics
+
+When racecast loads a match, CTC Manager lists every graphic it has already generated for each leg. racecast installs them in its graphic slots of the same name, so a league connected to CTC Manager no longer needs Drive links in the racecast Sheet. The Sheet's aliases still decide which slot a name fills.
+
+| Name | Where CTC Manager generates it |
+|---|---|
+| Overlay | Race page, HUD overlay graphic |
+| Lineups | Race page, lineup graphic |
+| Race Info | Race page, settings graphic |
+| Lobby Settings | Race page, lobby settings graphic |
+| Matchups | Matchday page, pairings graphic (download or Discord post); for a playoff leg the round's overview graphic |
+| Schedule | Matchday page or playoff round, schedule graphic |
+| Power Rankings | Power Rankings page; the latest graphic of the season's year and number, also during the playoffs |
+| Standings | Discord post of the regular season standings; a group phase gets one table of all teams |
+
+A graphic appears only after it was generated once. Generating it again replaces it for the next event load. The matchday overview download is not kept; the pairings graphic shows the same matches. Restoring a backup removes these graphics like the other generated graphics, so generate them again afterwards.
+
 ## Provisional scores graphic
 
 When racecast sends a leg's result, CTC Manager draws the provisional scores graphic from it, with the same points the live score showed. racecast picks it up a few seconds after the finish and lists it for the Director, who takes it on air. A classification with a driver CTC Manager cannot match, or a driver outside the leg's lineup, gets no graphic, so nothing incomplete reaches the stream. The graphic needs the team cards of both teams. A new version of the result replaces the older graphic, a discarded draft loses its graphic, and after a restart or a restore CTC Manager draws the graphic of every open draft again. A draft an admin saved before its graphic was drawn gets none, because the saved result may differ from the draft.
