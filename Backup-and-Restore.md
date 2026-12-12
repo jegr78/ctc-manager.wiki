@@ -239,4 +239,7 @@ Schema 29 stores race start times as UTC instants (for example `2026-07-01T19:30
 through schema 28 hold London wall-clock times; the restore converts them to UTC, and a schema 29
 archive with a start time without zone is rejected before any wipe.
 
+Schema 30 adds the season [info graphics](Info-Graphics) and the info graphics webhook. Archives
+through schema 29 restore without them.
+
 Rendered matchday trailers are not part of backups; render them again after a restore.

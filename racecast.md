@@ -62,6 +62,8 @@ When racecast loads a match, CTC Manager lists every graphic it has already gene
 | Power Rankings | Power Rankings page; the latest graphic of the season's year and number, also during the playoffs |
 | Standings | Discord post of the regular season standings; a group phase gets one table of all teams |
 
+After these, each leg lists the season's [info graphics](Info-Graphics) marked **Show in stream**, named by their title. CTC Manager renders them on request, so they need no extra step.
+
 A graphic appears only after it was generated once. Generating it again replaces it for the next event load. The matchday overview download is not kept; the pairings graphic shows the same matches. Restoring a backup removes these graphics like the other generated graphics, so generate them again afterwards.
 
 ## Provisional scores graphic
