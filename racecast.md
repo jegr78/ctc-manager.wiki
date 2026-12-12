@@ -8,7 +8,7 @@ racecast (GT Racing Broadcast) is the broadcast tool for CTC streams. It can use
 2. Enter a label for the racecast profile or broadcaster, for example "Streaming PC", and select **Issue key**.
 3. Copy the key at once. It is shown only this one time; CTC Manager stores only a hash of it.
 4. In the racecast Control Center, set the profile's league service:
-   - `LEAGUE_SERVICE_URL`: the address of this site followed by `/racecast`, for example `https://ctc.example/racecast`.
+   - `LEAGUE_SERVICE_URL`: the **Service URL** shown on the racecast page, for example `https://ctc.example/racecast`.
    - `LEAGUE_SERVICE_KEY`: the key you copied.
 
 Each racecast profile gets its own key. Lost a key? Issue a new one and revoke the old one.
