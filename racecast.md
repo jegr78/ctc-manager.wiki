@@ -21,6 +21,8 @@ Select **Revoke** next to the key. racecast profiles that still use it are rejec
 
 Every match page shows its **racecast reference** under Schedule & roles, for example `match-3f2c…`. A playoff matchup shows its reference above its legs (`playoff-…`). Enter the reference in the racecast Control Center and load the event.
 
+racecast can also offer the matches to choose from: CTC Manager lists every match and playoff matchup whose first leg starts between 24 hours ago and 14 days ahead, sorted by start, at most 50. A match without a start time is not in the list; load it by its reference.
+
 racecast then lists the legs in the order they are played: by start time, legs without a start time last. Each leg is titled with its own home team, for example "Leg 2: VRX vs ADR".
 
 A bye, a walkover or a match without legs has no reference, because there is no race to broadcast.
