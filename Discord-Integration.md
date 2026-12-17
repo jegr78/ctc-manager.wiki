@@ -177,7 +177,7 @@ per captured image. No live Discord messages or command registration are needed 
 
 ## Publication backup and recovery
 
-Current schema 20 exports all 48 entity tables, including immutable publication attempts, confirmed
+Backups export every entity table, including immutable publication attempts, confirmed
 snapshots and permanent incident history. Schemas 1 through 6 may omit the new publication files. Restore preserves exact masks,
 versions, unresolved outcomes and season catalog memberships without querying Discord or resending
 messages. Legacy-only publication receipts remain restorable without enabling collection. Archives
@@ -210,6 +210,14 @@ picks or backup ZIPs in public logs, tickets or a repository. The application re
 and application IDs. Inspect Gateway health in management; the view does not fetch Discord data or
 show the token. `DISABLED`, `MISCONFIGURED`, `CONNECTING`, `CONNECTED`, `RECONNECTING`, `STOPPED` and
 `FAILED` identify runtime state. Capability readiness does not start a consumer.
+
+Saving the global Discord configuration restarts the consumer when it is down, `FAILED` or bound to
+another guild, so a corrected guild ID takes effect without an app restart.
+
+Each member keeps at most three open dialogs of each kind (picks, lineup, incidents). A new one in the same
+channel replaces the older one; a fourth in another channel is refused until one is finished.
+Public `/stats` answers and autocomplete share all workers but one, so private commands always find
+a free worker. A member can share one visible `/stats` answer per minute.
 
 ## Deadlines, failures and restore downtime
 
@@ -300,6 +308,9 @@ live guild registration, messages, production changes and test-guild UAT need se
   configuring it and stop any other consumer using the same identity.
 - [ ] Configure an isolated test guild and synthetic team channels through the existing private
   management screens. Verify exact season/team/guild/channel bindings and bot visibility.
+- [ ] Set the Discord role of every team, or of its parent organisation, before activation.
+  `/picks` and `/lineup` answer only members holding their team's role; others get "Picks and
+  lineups need your team's Discord role."
 - [ ] After separate live authorization, use **Register /picks for this guild**. It upserts only
   that guild's picks command and preserves unrelated commands. Startup/restore do not register it.
 - [ ] To collect lineups, use **Register /lineup for this guild** the same way.

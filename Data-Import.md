@@ -86,6 +86,18 @@ The Google Sheets scorecard uses a two-team-block layout with a variable number 
 | Driver4     | 3        | 4     | 0  |    |
 ```
 
+The import accepts only scorecards the result editor would accept, and rejects the whole import otherwise:
+
+- exactly two team blocks, each resolving to a team of the target season
+- positions 1 to 12, each finishing position and each driver at most once
+- at most one fastest lap
+
+### Rosters and guests
+
+A driver without a roster place in the season gets one with the team they drove for. The import never moves a driver who is already rostered. When a rostered driver starts for a team of another organisation, the lineup row is marked as a guest start; the roster stays as it was.
+
+Overwriting an existing result reuses the legs of that match by home team, so their schedule and race setup stay. A playoff matchup whose legs lie outside the import target rejects the import.
+
 ### Service Account Setup
 
 1. **Create a Google Cloud project** in the [Google Cloud Console](https://console.cloud.google.com/)
@@ -106,10 +118,10 @@ When importing results, the system matches PSN IDs to existing drivers using a m
 |------|--------|----------------|
 | 1 | Exact match | PSN ID matches exactly |
 | 2 | Case-insensitive | PSN ID matches ignoring case |
-| 3 | Levenshtein distance | Similarity >= 80% |
+| 3 | Levenshtein distance | Similarity >= 80%; proposed only |
 | 4 | New driver | No match found, creates a new driver record |
 
-This is handled by `DriverMatchingService` and ensures robust imports even with minor typos in PSN IDs.
+A suggested match from step 3 starts without a selection. Confirm the suggested driver or choose **Create new driver**; the import does not run until every suggestion has a decision. A PSN ID that appears in several races needs the same decision in each of them, otherwise the import is rejected.
 
 ## Playoff Import
 

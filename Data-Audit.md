@@ -43,18 +43,22 @@ Resolutions:
 | Section | Checks |
 | ------- | ------ |
 | Stale match and matchup aggregates | Stored totals that differ from the scored legs; stored totals without any scored leg (quick score or legacy); decided matchups whose totals are stale |
-| Duplicate and reversed pairings | Several matches of two teams on one matchday, in either orientation; legs whose orientation does not swap the match teams |
+| Race points inconsistent with their scoring scheme | Stored result points that differ from the phase's current race scoring; walkovers that keep driver results |
+| Pairing and walkover inconsistencies | Several matches of two teams on one matchday, in either orientation; legs whose orientation does not swap the match teams; a match that pairs a team with itself |
 | Phase and group inconsistencies | Matchdays and roster places in a group of another phase; roster places of teams outside the season; matches of teams off the phase roster or outside their group; phases with matches but no roster; legs on another matchday than their match, in two containers, or outside the playoff's phase |
+| Ambiguous active season | More than one season marked active |
 | Succession collisions and cycles | Succession cycles; successors from another season; several teams replaced by one; replaced teams that still hold a roster place |
 | Playoff winners and advancement | Winners that are not participants; legacy decisions; winners that trail without a reason; winners that did not advance or were replaced in the next slot; slots filled from undecided matchups; decided matchups after undecided ones; wrong round links; shared bracket positions; inconsistent byes and walkovers |
 | Ambiguous public URLs | Base slugs shared by several profiles; slugs of deleted profiles; profiles without a stored slug that collide |
 | Inconsistent race settings | Equal Conditions with a numeric multiplier, negative multipliers or missing modes; missing numeric values remain incomplete drafts |
-| Lobby rules | Missing or conflicting owning season/profile, disallowed race start/slipstream or tyre choices and ambiguous settings; no private pick text or repairs |
+| Inconsistent season lobby rules | Missing or conflicting owning season/profile, disallowed race start/slipstream or tyre choices and ambiguous settings; no private pick text or repairs |
 | Car metadata without valid review evidence | Invalid accepted/proposed years or accepted years without source and review evidence; unknown years remain valid |
 | Car eligibility information | Unknown category, drivetrain or accepted year; explains which explicit filters cannot match. Unknown years are valid, including deliberately cleared years. No values or frozen snapshots are filled or recomputed |
-| Season car pool inconsistencies | Invalid definitions, empty or overlapping frozen membership, draft members, foreign race references, selections outside membership, bye selections and repeated entry use by the effective home team; snapshots remain unchanged |
-| Private picks and channel bindings | The first inconsistent channel binding, original target, immutable revision/decision sequence, state pointer, approved setup or pending reservation. Binding checks cover references, numeric IDs, scope uniqueness and shared match-channel conflicts. Expired deadlines remain valid history; no payload text is displayed and no Discord lookup or repair occurs |
-| Permanent incident history | Canonical pairing/race ownership, original attribution, window decisions, sequential revisions and frozen pointers. Reports the first inconsistent row using a safe identity, without private payload text, repairs or Discord calls |
+| Inconsistent seasonal car pools | Invalid definitions, empty or overlapping frozen membership, draft members, foreign race references, selections outside membership, bye selections and repeated entry use by the effective home team; snapshots remain unchanged |
+| Inconsistent confidential pick history | The first inconsistent channel binding, original target, immutable revision/decision sequence, state pointer, approved setup or pending reservation. Binding checks cover references, numeric IDs, scope uniqueness and shared match-channel conflicts. Expired deadlines remain valid history; no payload text is displayed and no Discord lookup or repair occurs |
+| Incident history and delivery review | Canonical pairing/race ownership, original attribution, window decisions, sequential revisions and frozen pointers. Reports the first inconsistent row using a safe identity, without private payload text, repairs or Discord calls |
+| Organisation lineup overlaps and lineup submissions | A driver fielded for several teams of one organisation on one matchday; unreadable or gapped lineup revision history |
+| Trailer music without its file | Music library entries whose audio file is missing |
 
 ## Repairs
 

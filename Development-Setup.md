@@ -165,7 +165,7 @@ The separate CPU/RAM-limit installation remains outside this change. Run checks 
 
 1. Create a feature branch:
    ```bash
-   git switch -c feature/my-feature master
+   git fetch origin && git switch -c feature/my-feature origin/master
    ```
 
 2. Implement changes, then run a focused local check:

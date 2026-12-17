@@ -61,8 +61,8 @@ When racecast loads a match, CTC Manager lists every graphic it has already gene
 | Lobby Settings | Race page, lobby settings graphic |
 | Matchups | Matchday page, pairings graphic (download or Discord post); for a playoff leg the round's overview graphic |
 | Schedule | Matchday page or playoff round, schedule graphic |
-| Power Rankings | Power Rankings page; the latest graphic of the season's year and number, also during the playoffs |
-| Standings | Discord post of the regular season standings; a group phase gets one table of all teams |
+| Power Rankings | Power Rankings page; the latest graphic of the season's year and number from a download, a Discord post or a 16:9 social share download, also during the playoffs |
+| Standings | Discord post or 16:9 social share download of the regular season standings; a group phase gets one table of all teams |
 
 After these, each leg lists the season's [info graphics](Info-Graphics) marked **Show in stream**, named by their title. CTC Manager renders them on request, so they need no extra step.
 

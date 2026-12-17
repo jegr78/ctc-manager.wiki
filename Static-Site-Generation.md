@@ -22,6 +22,8 @@ CTC Manager generates a complete static HTML website from the current database s
 | **Driver Profiles** | Individual driver page with race history |
 | **Career Profiles** | Alltime page per driver and team with the career figures and one row per season |
 | **Playoff Brackets** | Visual bracket display for playoff tournaments |
+| **Info** | `season/<season>/info.html` with the season's Quick Facts and race-day graphics |
+| **Incidents & rulings** | `season/<season>/incidents.html` with confirmed public reports and final rulings |
 | **Archive** | Historical season data |
 
 ## Profile URLs
@@ -32,6 +34,10 @@ Team logos: a season team profile shows the logo set for the team in that season
 
 - Names that slugify alike, such as `A_B` and `A-B`, get separate URLs. The profile that already had the URL keeps it, and the newer one gets a `-2`, `-3` suffix.
 - If several profiles shared one URL before slugs were stored, each of them gets a suffixed URL. The shared URL then shows a page linking to all of them, and the generation page lists every such URL as a warning.
+
+## Matchday URLs
+
+Matchday pages live at `season/<season>/matchday/<file>.html`. The file name is the slugified matchday label, followed by the slugified group name and, outside the regular phase, `playoff` or `placement`. A part is left out when the label already contains it. So `Matchday 1` of `Group A` becomes `matchday-1-group-a.html`, and two groups or phases never share a file. Generation reports an error when two matchdays of a season would still produce the same file.
 
 ## Sharing
 
@@ -53,7 +59,7 @@ The output directory is configurable. Default location:
 docs/site
 ```
 
-The permanent Docker recipe writes to `/app/data/site` on the selected persistent data volume. Private review snapshots live separately under `/app/data/site-publication`.
+The `dev` profile writes to `target/site`. The permanent Docker recipe writes to `/app/data/site` on the selected persistent data volume. Private review snapshots live separately under `/app/data/site-publication`.
 
 ## Triggering generation
 

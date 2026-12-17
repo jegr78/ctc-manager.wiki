@@ -18,25 +18,19 @@
 
 ```
 org.ctc
-├── admin
-│   ├── controller      # Admin CRUD controllers (Season, Matchday, Race, Team, Driver, ...)
-│   └── dto             # Form and display DTOs (CarForm, RaceForm, RaceResultForm, ...)
-├── dataimport          # CSV/Google Sheets import, fuzzy driver matching
-│   ├── CsvImportController / CsvImportService
-│   ├── GoogleSheetsService
-│   ├── ScorecardParser
-│   └── DriverMatchingService
-├── domain
-│   ├── model           # JPA Entities
-│   ├── repository      # Spring Data JPA Repositories
-│   └── service         # Business logic (Scoring, Standings, Rankings, Playoffs, Swiss Pairing)
-├── gt7sync             # GT7 car/track scraping and sync
-│   ├── Gt7ScraperService / Gt7SyncService
-│   └── Gt7SyncController
-└── sitegen             # Static site generation for GitHub Pages
-    ├── SiteGeneratorService
-    ├── SiteGeneratorController
-    └── model           # View models for generated pages
+├── admin          # Admin controllers, form DTOs, admin services and validation
+├── backup         # ZIP backup export, preview and replace-all restore
+├── dataimport     # CSV/Google Sheets scorecard import, fuzzy driver matching
+├── discord        # Bot gateway, /picks, /lineup, /incidents, /stats, posts and webhooks
+├── domain         # JPA entities, repositories and services (scoring, standings, picks, lineups, incidents, stats)
+├── gt7sync        # GT7 car/track sync and track environment metadata
+├── integration    # Outbound policy shared by external clients
+├── media          # Image downloads, galleries and car cutouts
+├── racecast       # racecast league service API and kept broadcast graphics
+├── sim            # Matchday simulation for the sim profile
+├── sitegen        # Static site generation and Pages publication
+├── trailer        # Matchday trailer rendering
+└── util
 ```
 
 ## Data Model
@@ -45,30 +39,31 @@ org.ctc
 
 ```
 Season
- └── Matchday
-      └── Race
-           └── RaceResult (per driver: position, quali, fastest lap)
+ └── SeasonPhase (REGULAR, PLAYOFF, PLACEMENT; race and match scoring)
+      ├── SeasonPhaseGroup
+      ├── Matchday (optionally in a group)
+      │    └── Match (home team vs away team, walkover, tie-break winner)
+      │         └── Race (leg: track, car, settings)
+      │              ├── RaceResult (per driver: position, quali, fastest lap)
+      │              └── RaceLineup (driver, team, guest flag)
+      └── Playoff
+           └── PlayoffRound
+                └── PlayoffMatchup (team vs team, legs are Races)
 ```
 
 ### Teams and Drivers
 
 ```
 Team
- └── Team (sub-teams, self-referencing parent)
+ └── Team (sub-teams, self-referencing parent organisation)
 
 Driver (PSN ID, nickname)
- └── SeasonDriver (driver ↔ season assignment with team)
+ └── SeasonDriver (driver ↔ season roster place with team)
 
-MatchdayLineup (which drivers race on a given matchday)
+SeasonTeam (team ↔ season, with successor)
 ```
 
-### Playoffs
-
-```
-Playoff (linked to Season)
- └── PlayoffRound (round of 8, quarterfinal, semifinal, final, ...)
-      └── PlayoffMatchup (team vs team, best-of-legs)
-```
+`RaceLineup` is the source of truth for who drove for which team in a race. `SeasonDriver` is the roster and the fallback for seasons without races. A start for a team of another organisation is a guest row.
 
 ### Supporting Entities
 
@@ -83,15 +78,16 @@ Playoff (linked to Season)
 ### Entity Relationships
 
 ```
-Season ──1:N──> Matchday ──1:N──> Race ──1:N──> RaceResult
+Season ──1:N──> SeasonPhase ──1:N──> Matchday ──1:N──> Match ──1:N──> Race
+SeasonPhase ──1:N──> Playoff ──1:N──> PlayoffRound ──1:N──> PlayoffMatchup ──1:N──> Race
 Season ──1:N──> SeasonDriver ──N:1──> Driver
-Season ──1:N──> Playoff ──1:N──> PlayoffRound ──1:N──> PlayoffMatchup
+Season ──1:N──> SeasonTeam ──N:1──> Team
 Race ──N:1──> Track
+Race ──N:1──> Car
+Race ──1:N──> RaceResult ──N:1──> Driver
+Race ──1:N──> RaceLineup ──N:1──> Driver, Team
 Race ──1:N──> RaceAttachment
-RaceResult ──N:1──> Driver
-RaceResult ──N:1──> Car
 Team ──1:N──> Team (sub-teams)
-Matchday ──1:N──> MatchdayLineup ──N:1──> SeasonDriver
 ```
 
 ## Spring Profiles

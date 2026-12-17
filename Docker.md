@@ -18,8 +18,10 @@ docker compose build             # Build image only
 
 | Service | Image | Port (host:container) | Description |
 |---------|-------|----------------------|-------------|
-| `app` | Built from Dockerfile | 8080:8080 | CTC Manager application |
-| `db` | `mariadb:13` | 3307:3306 | MariaDB database |
+| `app` | Built from Dockerfile | 127.0.0.1:8080:8080 | CTC Manager application |
+| `db` | `mariadb:13` | 127.0.0.1:3307:3306 | MariaDB database |
+
+Both ports bind to the loopback interface only, so other machines on the network cannot reach them.
 
 ### Configuration
 
@@ -155,7 +157,7 @@ The box switched from 1.51.0 to 1.53.0 with this flow on 2026-11-08, followed by
 
 The [backup runbook](https://github.com/jegr78/ctc-manager/blob/master/deploy/guides/backups.md) describes `backup`: capture, isolated restore proof and pruning in one command. One daily user timer runs it at 03:45 Europe/Berlin with up to 15 minutes of jitter; `deploy` installs the unit. There is no remote repository, notification hook or separate monitoring service.
 
-Retention keeps the newest unit, the newest unit on each of two Berlin calendar days, the first unit of the newest Berlin month and the three newest update units. Failed capture or proof never prunes. `doctor` checks the expected device, freshness and the retained proof. Errors return nonzero and stay in the local systemd journal.
+Retention keeps the newest unit, the newest unit on each of two Berlin calendar days, the first unit of the newest Berlin month, the three newest update units and every pinned unit. Pin the unit taken before a historical import with `ctc-manager backup-pin recovery-<id>` and release it with `backup-unpin`; `backup-pins` lists them. A missing or changed pinned unit stops pruning and fails `doctor`. Failed capture or proof never prunes. `doctor` checks the expected device, freshness and the retained proof. Errors return nonzero and stay in the local systemd journal.
 
 ## real migration acceptance
 

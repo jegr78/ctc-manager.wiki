@@ -46,8 +46,8 @@ aborts before the auto-backup and before any table or upload changes, and asks y
 
 ## Schema Version
 
-The backup format carries a `schema_version` integer (currently `28`). The import accepts versions
-`1` through `28` and rejects any other version BEFORE any database write.
+The backup format carries a `schema_version` integer (currently `30`). The import accepts versions
+`1` through `30` and rejects any other version BEFORE any database write.
 
 Every data file must hold exactly the rows the manifest announces for its table. A missing data file,
 a manifest-only archive or a changed row count rejects the backup at preview and again before the
@@ -56,7 +56,7 @@ neither the Discord tables nor `site_slugs`, a version `2` backup has no `site_s
 with two entries of the same name is rejected as unsafe.
 
 Versions 1 through 3 may omit the three season car pool files and default missing season fields
-to fixed cars and draft state. Schemas 4 through 9 require those files even when empty. It preserves entry,
+to fixed cars and draft state. Schemas 4 and later require those files even when empty. It preserves entry,
 clause and member IDs, frozen mode/state and saved race references. Restore never reevaluates
 membership against the current car catalog.
 
@@ -119,7 +119,7 @@ remotely published facts remains unresolved. See [Incident reporting](Incident-R
 known-ID adoption, bounded active/archived searches and resumption controls.
 
 Schema 11 adds ruling aggregates, immutable ruling revisions and exact publication attempts.
-All 48 entity tables round-trip, including prior confirmed text, known bot-message IDs, uncertain
+All entity tables round-trip, including prior confirmed text, known bot-message IDs, uncertain
 corrections and internal management attribution. New disclosures retain their captured pairing
 and concrete race/leg captions. Schemas 1 through 10 invent neither ruling history nor captions.
 Preflight validates current and historical confirmation pointers, exact payloads/nonces and

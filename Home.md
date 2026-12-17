@@ -13,6 +13,7 @@ CTC Manager is a Spring Boot 4.x administration application for managing a Gran 
 | [Features](Features) | Seasons, races, teams, drivers, standings, playoffs, Swiss pairing |
 | [Data Import](Data-Import) | CSV and Google Sheets import, fuzzy driver matching |
 | [Tyre selections](Tyre-Selections) | Racing/Sports families, explicit One-Make permissions and dry mandatory compounds |
+| [Season car pools](Season-Car-Pools) | Seasonal car pools, One-Make definitions and frozen membership |
 | [Season lobby rules](Season-Lobby-Rules) | Season presets, home-selected start type and race slipstream |
 | [Season rule documents](Season-Rule-Documents) | Configure and publish each season's Rulebook and Racing Etiquette links |
 | [Info graphics](Info-Graphics) | Quick Facts and race-day cheat sheets per season, for Discord, racecast and the website |
