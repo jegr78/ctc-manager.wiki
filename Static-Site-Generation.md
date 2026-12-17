@@ -33,6 +33,18 @@ Team logos: a season team profile shows the logo set for the team in that season
 - Names that slugify alike, such as `A_B` and `A-B`, get separate URLs. The profile that already had the URL keeps it, and the newer one gets a `-2`, `-3` suffix.
 - If several profiles shared one URL before slugs were stored, each of them gets a suffixed URL. The shared URL then shows a page linking to all of them, and the generation page lists every such URL as a warning.
 
+## Sharing
+
+When `ctc.site.public-base-url` is set (production sets it to the GitHub Pages URL), every page ends with a "Share this page" bar:
+
+- links to share the page on X, Facebook, WhatsApp, Reddit and Bluesky, each opening in a new tab
+- **Share**, which opens the phone's share menu and so reaches Instagram, YouTube, Discord and every other installed app
+- **Copy link**, which copies the page address
+
+Share and Copy link appear only where the browser supports them. The bar loads no third-party scripts and sets no cookies.
+
+Every page also carries Open Graph and X card tags, so a shared link shows a preview card with the page title and the CTC image `assets/img/ctc-share.png` (1200×630). Without a public base URL, as in development, pages have neither the bar nor the tags. The buttons reach the public website with the next publication.
+
 ## Output directory
 
 The output directory is configurable. Default location:
