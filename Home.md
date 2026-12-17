@@ -27,6 +27,7 @@ CTC Manager is a Spring Boot 4.x administration application for managing a Gran 
 | [Matchday simulation](Matchday-Simulation) | Local acceptance run of a whole matchday against a Discord stand-in |
 | [GT7 Sync](GT7-Sync) | Car and track scraping from gran-turismo.com |
 | [Matchday trailer](Matchday-Trailer) | Render the YouTube trailer of a matchday or playoff round, with music library and car cutouts |
+| [Social media share kit](Social-Media-Share-Kit) | Graphics in 16:9 and 4:5 with proposed post texts for manual social media posts |
 | [Static Site Generation](Static-Site-Generation) | GitHub Pages output, generated pages |
 | [Docker](Docker) | Local and production Docker Compose setups |
 

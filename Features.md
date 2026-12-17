@@ -141,6 +141,7 @@ Pairings with results, quick scores, walkovers, lineups, picks, incident or pena
 - **Image galleries:** Each car and track editor keeps an ordered gallery of larger pictures. Upload several PNG, JPEG or WebP files (10 MB each) with a kind and optional label, move them up or down, or delete them. Cars with a GT7 ID can load all official GT7 car shots with one button. Tracks load their layout map from GT-Engine, singly or all at once from the track list, with the source credited. Graphics take the first picture of a kind. Cars can also hold a cutout, created automatically from the first studio image or uploaded as a PNG, see [Matchday trailer](Matchday-Trailer#car-cutouts). Deleting a car or track removes its gallery
 - **Track short names:** An optional short name such as "SPA" (at most 30 characters) that the trailer shows large above the full track name
 - **Music library:** MP3 files with title, artist and credit line for matchday trailers, under Tools > Music
+- **Social media share kit:** Download matchday pairings as 16:9 and 4:5 graphics with proposed post texts for X, Bluesky, Facebook, YouTube Community and Instagram; see [Social media share kit](Social-Media-Share-Kit)
 - **Matchday trailer:** Render a 1080p YouTube trailer of a matchday or playoff round with downloads for the video, the PNG layers and a suggested YouTube text; see [Matchday trailer](Matchday-Trailer)
 - Cars linked to race results, tracks linked to races
 
