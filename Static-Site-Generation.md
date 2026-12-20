@@ -24,6 +24,7 @@ CTC Manager generates a complete static HTML website from the current database s
 | **Playoff Brackets** | Visual bracket display for playoff tournaments |
 | **Info** | `season/<season>/info.html` with the season's Quick Facts and race-day graphics |
 | **Incidents & rulings** | `season/<season>/incidents.html` with confirmed public reports and final rulings |
+| **Calendar** | `calendar.html` with the events of the public CTC Google Calendar |
 | **Archive** | Historical season data |
 
 ## Profile URLs
@@ -50,6 +51,19 @@ When `ctc.site.public-base-url` is set (production sets it to the GitHub Pages U
 Share and Copy link appear only where the browser supports them. The bar loads no third-party scripts and sets no cookies.
 
 Every page also carries Open Graph and X card tags, so a shared link shows a preview card with the page title and the CTC image `assets/img/ctc-share.png` (1200×630). Without a public base URL, as in development, pages have neither the bar nor the tags. The buttons reach the public website with the next publication.
+
+## Public calendar
+
+The Calendar page (`calendar.html`, linked as "Calendar" in the main menu) shows the events of the public CTC Google Calendar in each visitor's own timezone: the next event with a countdown, the next ten events, a month view where a day can be selected, and links to subscribe in a calendar app or add the calendar to Google Calendar. Match events that the CTC Manager created in Google Calendar link to their matchday page, or to the playoff round for playoff races. Events entered by hand appear without a link. Without JavaScript the page lists all events in UTC.
+
+The page covers the time from the start of the previous month to twelve months ahead and is refreshed whenever the site is generated. If the feed cannot be loaded, the page says "Calendar currently unavailable" and generation shows a warning. Generation also warns when a race with a calendar event is missing from the feed, and when the feed had more occurrences than the page can show.
+
+| Setting | Default | Meaning |
+|---------|---------|---------|
+| `ctc.site.calendar.enabled` | `true` | `false` removes the page and its menu link |
+| `ctc.site.calendar.ics-url` | public CTC feed | ICS feed address (env `CTC_SITE_CALENDAR_ICS_URL`); empty disables the page |
+| `ctc.site.calendar.subscribe-url` | CTC calendar | Target of "Add to Google Calendar" |
+| `ctc.site.calendar.default-duration` | `90m` | Length of events without an end |
 
 ## Output directory
 
