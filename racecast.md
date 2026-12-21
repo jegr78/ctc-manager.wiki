@@ -37,6 +37,7 @@ When the match is loaded, racecast offers the widget **Live score**. During a le
 - A driver counts only when the name in racecast's roster equals the driver's PSN ID or one of their aliases, ignoring case. Similar names do not count. Add the roster name as an alias on the driver page.
 - Drivers count for the team of the leg's lineup, or of their season team when the leg has no lineup. Drivers of neither team count for nobody.
 - Qualifying points come from racecast's qualifying session of the same leg. Without one the score has no qualifying points.
+- Positions an admin enters on the leg's live positions page count as well, for drivers without a racecast sender or in manual mode. See [Live scoring](Live-Scoring).
 - The live score never stores anything.
 
 ## Result drafts
