@@ -37,6 +37,9 @@ indicator and `v.timeSpeed` for the mode-aware time-progression label.
 
 - Each race is linked to a track and optionally to cars
 - Race results record per driver: finishing position, qualifying position, fastest lap flag
+- The results editor rejects shared finishing or qualifying positions, a second fastest lap and a driver entered twice. The form keeps what was typed
+- **Clear score** on the match edit page makes a match with a quick score unplayed again
+- A match may be saved before its opponent is known. Pages show "TBD", and results or a quick score need both teams. A team can have one bye and one match without an opponent per matchday
 - Scoring is automatic based on the [scoring table](Architecture#scoring-system):
   - **Race points:** 20, 17, 14, 12, 10, 8, 7, 6, 5, 4, 3, 2 (positions 1-12)
   - **Qualifying bonus:** 3, 2, 1 (top 3)
@@ -106,7 +109,7 @@ indicator and `v.timeSpeed` for the mode-aware time-progression label.
   - 4 teams: Semifinals -> Final
 - Bracket visualization in the admin UI
 - Playoff results can be imported via the data import flow
-- **Winner rules:** auto-determine needs results for every scheduled leg. A manual winner who does not lead on points after every leg (early completion, tie, adjudication) needs a reason, which the matchup shows. Race points stay unchanged
+- **Winner rules:** auto-determine needs results for every existing leg. A leg the round allows but nobody added is not needed. A manual winner who does not lead on points after every leg (early completion, tie, adjudication) needs a reason, which the matchup shows. Race points stay unchanged
 - **Decided matchups are locked:** results, lineups, legs and imports of a matchup with a winner are rejected until it is reopened
 - **Reopening** needs a reason and is blocked while a later matchup has results or a winner. It removes the advancement into the next round and the revoked team's lineups there, and keeps schedules and results. Every decision and reopening is kept in the matchup's decision history
 - **Seeding freezes** once any matchup has results or a winner, and the seeding page then becomes read-only. Before that, an empty slot is cleared on save, and an all-empty save removes the seed numbers

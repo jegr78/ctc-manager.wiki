@@ -43,8 +43,8 @@ Resolutions:
 | Section | Checks |
 | ------- | ------ |
 | Stale match and matchup aggregates | Stored totals that differ from the scored legs; stored totals without any scored leg (quick score or legacy); decided matchups whose totals are stale |
-| Race points inconsistent with their scoring scheme | Stored result points that differ from the phase's current race scoring; walkovers that keep driver results |
-| Pairing and walkover inconsistencies | Several matches of two teams on one matchday, in either orientation; legs whose orientation does not swap the match teams; a match that pairs a team with itself |
+| Race points inconsistent with their scoring scheme | Stored result points that differ from the phase's current race scoring; shared qualifying positions; walkovers that keep driver results |
+| Pairing and walkover inconsistencies | Several matches of two teams on one matchday, in either orientation; legs whose orientation does not swap the match teams; a match that pairs a team with itself; several byes or several matches without an opponent for one team on a matchday |
 | Phase and group inconsistencies | Matchdays and roster places in a group of another phase; roster places of teams outside the season; matches of teams off the phase roster or outside their group; phases with matches but no roster; legs on another matchday than their match, in two containers, or outside the playoff's phase |
 | Ambiguous active season | More than one season marked active |
 | Succession collisions and cycles | Succession cycles; successors from another season; several teams replaced by one; replaced teams that still hold a roster place |

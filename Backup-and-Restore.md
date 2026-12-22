@@ -28,7 +28,8 @@ ZIP stored at `<import-backups-dir>/<timestamp>/` for 24-hour manual recovery. T
 
 ![Preview screen](https://raw.githubusercontent.com/jegr78/ctc-manager/master/.screenshots/77/02-preview-screen.png)
 
-1. On `/admin/backup`, choose your backup ZIP via **Import Backup** and submit.
+1. On `/admin/backup`, choose your backup ZIP via **Import Backup** and submit. Archives may be up to
+   4 GB (`app.backup.max-archive-size`). The import needs free space for several copies of the archive.
 2. Review the preview screen: per-table row counts (current vs. backup), the schema-version match
    indicator, and the upload-file count. The database is NOT touched until you confirm.
 3. Check the **I understand** confirmation and click **Execute Import**. The entire database is

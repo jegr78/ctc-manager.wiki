@@ -52,6 +52,9 @@ See [Season car pools](Season-Car-Pools) for selection and consumption rules.
 | Quali | Qualifying position (1-based) | 1 |
 | FL | Fastest lap flag (1 = yes, 0 = no) | 0 |
 
+Every qualifying position belongs to one driver. The import rejects a scorecard with a shared qualifying
+position, a blank PSN ID or one driver listed twice, also under an alias, before it writes anything.
+
 ### Supported Separators
 
 - Comma (`,`)

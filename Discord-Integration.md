@@ -150,7 +150,8 @@ Generated public pages show a finished race (results, a match score or walkover,
 pairing) with its stored setup. Every other race shows only the last confirmed content version, so a
 later edit, approval, website regeneration or Gateway disconnect never releases newer choices.
 Automatic preview edits attach the settings graphic only when the current setup is fully published. Internal PNG caches remain private and are not
-copied to public assets. The team-pick review shows confirmed fields, unpublished internal changes
+copied to public assets. The team-pick review opens with the active season; choose all seasons to see
+older races. It shows confirmed fields, unpublished internal changes
 and a link to any unresolved output.
 
 ## Unconfirmed deliveries
@@ -271,7 +272,9 @@ team, the opponent, the leg and the start time.
   management apply and the race lineup editor reject a driver who already appears for a sister
   team on that matchday. Data Audit reports historical overlaps.
 - **Management.** `/admin/matchday-lineups` shows every leg and team with its status. **Apply**
-  replaces only that team's drivers in the race lineup and keeps the opponent and all guests. After
+  replaces only that team's drivers in the race lineup and keeps the opponent and all guests. On a leg
+  with results it never moves a driver's points to the opponent: it keeps or rejects such a driver and
+  says so. After
   the deadline management corrects a lineup with a reason. Applying never publishes; applied
   lineups appear on the website with the next site generation.
 
