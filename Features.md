@@ -154,7 +154,7 @@ Detailed guide: [Data Audit](Data-Audit).
 
 - Read-only check at `/admin/data-audit` for stale aggregates, duplicate or reversed pairings, phase and group inconsistencies, succession problems, playoff decisions and advancement, and ambiguous public URLs
 - Every finding carries its evidence and review guidance, marked as reconstructible, needing a decision, or not inferable
-- Seasonal pool checks report foreign references, invalid membership, overlaps and duplicate whole-entry use. Separate car eligibility information explains unknown metadata; unknown years remain valid
+- Seasonal pool checks report foreign references, invalid membership, overlaps and duplicate whole-entry use. Unknown car years are valid and not reported
 
 ## Race Attachments
 

@@ -1,7 +1,7 @@
 # Data Audit
 
 The Data Audit page at `/admin/data-audit` (sidebar group **Data**) checks the stored league data
-for inconsistencies that older versions could write and for informational eligibility limits. It only reads. Opening the page runs the
+for inconsistencies that older versions could write. It only reads. Opening the page runs the
 audit in a read-only transaction and changes no record, no slug and no Discord state.
 
 A green build does not show that historical data is correct. Open the page after each update that
@@ -24,7 +24,7 @@ Each finding has four columns:
 | ------ | ------- |
 | Record | The affected car, match, leg, matchday, roster place, team, playoff matchup or URL, with its id |
 | Resolution | How the correction can be found (see below) |
-| Evidence | The stored values and their effect on integrity or eligibility |
+| Evidence | The stored values and their effect on integrity |
 | Proposed correction | Review guidance, including when no repair is needed |
 
 Resolutions:
@@ -35,8 +35,10 @@ Resolutions:
 - **Needs an individual decision**: the data allows more than one correct answer, for example
   which of two matches for the same pairing keeps the results.
 - **Cannot be inferred; do not invent a value**: a legacy playoff decision made before outcomes
-  were recorded, or car metadata that remains unknown. Keep the recorded winner and accepted source
-  decisions. Unknown car metadata is information about eligibility, not proof of corruption.
+  were recorded, or a stored file that is missing. Keep the recorded winner.
+
+The page lists only records that need a correction or a decision. Unknown car categories, drivetrains
+and years are valid and do not appear.
 
 ## Sections
 
@@ -49,11 +51,10 @@ Resolutions:
 | Ambiguous active season | More than one season marked active |
 | Succession collisions and cycles | Succession cycles; successors from another season; several teams replaced by one; replaced teams that still hold a roster place |
 | Playoff winners and advancement | Winners that are not participants; legacy decisions; winners that trail without a reason; winners that did not advance or were replaced in the next slot; slots filled from undecided matchups; decided matchups after undecided ones; wrong round links; shared bracket positions; inconsistent byes and walkovers |
-| Ambiguous public URLs | Base slugs shared by several profiles; slugs of deleted profiles; profiles without a stored slug that collide |
+| Ambiguous public URLs | Base slugs shared by profiles of different organisations or by drivers; a parent and its sub-teams may share one, and their URL lists them; slugs of deleted profiles; profiles without a stored slug that collide |
 | Inconsistent race settings | Equal Conditions with a numeric multiplier, negative multipliers or missing modes; missing numeric values remain incomplete drafts |
 | Inconsistent season lobby rules | Missing or conflicting owning season/profile, disallowed race start/slipstream or tyre choices and ambiguous settings; no private pick text or repairs |
 | Car metadata without valid review evidence | Invalid accepted/proposed years or accepted years without source and review evidence; unknown years remain valid |
-| Car eligibility information | Unknown category, drivetrain or accepted year; explains which explicit filters cannot match. Unknown years are valid, including deliberately cleared years. No values or frozen snapshots are filled or recomputed |
 | Inconsistent seasonal car pools | Invalid definitions, empty or overlapping frozen membership, draft members, foreign race references, selections outside membership, bye selections and repeated entry use by the effective home team; snapshots remain unchanged |
 | Inconsistent confidential pick history | The first inconsistent channel binding, original target, immutable revision/decision sequence, state pointer, approved setup or pending reservation. Binding checks cover references, numeric IDs, scope uniqueness and shared match-channel conflicts. Expired deadlines remain valid history; no payload text is displayed and no Discord lookup or repair occurs |
 | Incident history and delivery review | Canonical pairing/race ownership, original attribution, window decisions, sequential revisions and frozen pointers. Reports the first inconsistent row using a safe identity, without private payload text, repairs or Discord calls |
