@@ -47,7 +47,7 @@ and years are valid and do not appear.
 | Stale match and matchup aggregates | Stored totals that differ from the scored legs; stored totals without any scored leg (quick score or legacy); decided matchups whose totals are stale |
 | Race points inconsistent with their scoring scheme | Stored result points that differ from the phase's current race scoring; shared qualifying positions; walkovers that keep driver results |
 | Pairing and walkover inconsistencies | Several matches of two teams on one matchday, in either orientation; legs whose orientation does not swap the match teams; a match that pairs a team with itself; several byes or several matches without an opponent for one team on a matchday |
-| Phase and group inconsistencies | Matchdays and roster places in a group of another phase; roster places of teams outside the season; matches of teams off the phase roster or outside their group; phases with matches but no roster; legs on another matchday than their match, in two containers, or outside the playoff's phase |
+| Phase and group inconsistencies | Matchdays and roster places in a group of another phase; roster places of teams outside the season; matches of teams off the phase roster or outside their group; phases with matches but no roster; matchdays without a group in a phase with groups; legs on another matchday than their match, in two containers, or outside the playoff's phase |
 | Ambiguous active season | More than one season marked active |
 | Succession collisions and cycles | Succession cycles; successors from another season; several teams replaced by one; replaced teams that still hold a roster place |
 | Playoff winners and advancement | Winners that are not participants; legacy decisions; winners that trail without a reason; winners that did not advance or were replaced in the next slot; slots filled from undecided matchups; decided matchups after undecided ones; wrong round links; shared bracket positions; inconsistent byes and walkovers |
@@ -59,6 +59,7 @@ and years are valid and do not appear.
 | Inconsistent confidential pick history | The first inconsistent channel binding, original target, immutable revision/decision sequence, state pointer, approved setup or pending reservation. Binding checks cover references, numeric IDs, scope uniqueness and shared match-channel conflicts. Expired deadlines remain valid history; no payload text is displayed and no Discord lookup or repair occurs |
 | Incident history and delivery review | Canonical pairing/race ownership, original attribution, window decisions, sequential revisions and frozen pointers. Reports the first inconsistent row using a safe identity, without private payload text, repairs or Discord calls |
 | Organisation lineup overlaps and lineup submissions | A driver fielded for several teams of one organisation on one matchday; unreadable or gapped lineup revision history |
+| PSN IDs shared by two drivers or unknown to their driver | An alternative PSN ID that is the PSN ID of another driver; a lineup that shows a PSN ID its driver does not have |
 | Trailer music without its file | Music library entries whose audio file is missing |
 
 ## Repairs

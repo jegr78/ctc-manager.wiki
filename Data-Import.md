@@ -126,6 +126,19 @@ When importing results, the system matches PSN IDs to existing drivers using a m
 
 A suggested match from step 3 starts without a selection. Confirm the suggested driver or choose **Create new driver**; the import does not run until every suggestion has a decision. A PSN ID that appears in several races needs the same decision in each of them, otherwise the import is rejected.
 
+The lineup stores the PSN ID of the file when it is an alternative ID of the driver, so the match shows it. An overwriting import keeps the ID chosen for the match when the file only names a similar one. See [PSN ID in a match](Features#psn-id-in-a-match).
+
+## Driver Sheet Import
+
+The driver import reads a Google Sheet with one tab per season. Use the link of the original spreadsheet; a published link is rejected.
+
+- The header decides which columns hold the nickname and the alternative PSN IDs, because older tabs keep a rating in the fourth column
+- A nickname is filled only while it equals the PSN ID. The newest imported tab wins
+- An alternative ID that belongs to another driver, or that has its own row in the tab, is reported and never moved
+- An accepted suggestion for a similar name keeps the driver's PSN ID and adds the one from the sheet as alternative ID. Without a decision the import creates a new driver
+
+After the import, **Find duplicates** on the driver page shows profiles that may belong to the same person.
+
 ## Playoff Import
 
 - Select "Playoff" as the import type
@@ -135,4 +148,4 @@ A suggested match from step 3 starts without a selection. Confirm the suggested 
 
 ## Matchday Inline Creation
 
-The matchday dropdown in the import form supports creating a new matchday directly without leaving the import flow. This allows quick imports when the matchday does not yet exist.
+The matchday dropdown in the import form supports creating a new matchday directly without leaving the import flow. This allows quick imports when the matchday does not yet exist. In a phase with groups the page links to the matchday form instead, because the matchday needs a group.

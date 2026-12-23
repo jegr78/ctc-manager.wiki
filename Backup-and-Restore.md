@@ -243,4 +243,7 @@ archive with a start time without zone is rejected before any wipe.
 Schema 30 adds the season [info graphics](Info-Graphics) and the info graphics webhook. Archives
 through schema 29 restore without them.
 
+Schema 31 adds the PSN ID chosen for a driver in a match. Archives through schema 30 restore without a
+choice, so their matches show the current ID. An invalid ID is rejected before any wipe.
+
 Rendered matchday trailers are not part of backups; render them again after a restore.

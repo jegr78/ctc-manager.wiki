@@ -45,7 +45,7 @@ Season
       │    └── Match (home team vs away team, walkover, tie-break winner)
       │         └── Race (leg: track, car, settings)
       │              ├── RaceResult (per driver: position, quali, fastest lap)
-      │              └── RaceLineup (driver, team, guest flag)
+      │              └── RaceLineup (driver, team, guest flag, PSN ID in this match)
       └── Playoff
            └── PlayoffRound
                 └── PlayoffMatchup (team vs team, legs are Races)
@@ -57,7 +57,7 @@ Season
 Team
  └── Team (sub-teams, self-referencing parent organisation)
 
-Driver (PSN ID, nickname)
+Driver (PSN ID, nickname, alternative PSN IDs)
  └── SeasonDriver (driver ↔ season roster place with team)
 
 SeasonTeam (team ↔ season, with successor)

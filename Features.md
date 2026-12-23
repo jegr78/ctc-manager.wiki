@@ -18,6 +18,19 @@
 - A season is divided into matchdays (race days)
 - Each matchday contains one or more races
 - Matchday lineups define which drivers from each team compete
+- In a phase with groups, a new matchday needs a group, because the standings of a group count only its own matchdays. An edit can set or change the group while every team of its matches has a place in the new one
+
+## Teams replaced during a season
+
+When a team takes over another team's place, the season keeps both. The phase roster lists the replaced team below its successor with "Replaced by X from date" and locks it. Races and lineups keep the original team; the standings count its results for the successor.
+
+## Entering a season by hand
+
+1. Create the season with its phases, groups, teams and drivers. Register the replacement of a team on the season page.
+2. Create the matchdays. Select the group in a phase with groups.
+3. Create the matches and their races.
+4. Save the lineup of each race. The lineup of a sub-team also offers drivers registered for the parent team.
+5. Enter the results. The results page asks for the lineup first when none is saved.
 
 ## Time progression
 
@@ -71,11 +84,26 @@ indicator and `v.timeSpeed` for the mode-aware time-progression label.
 - Define which season drivers represent their team on a specific matchday
 - Supports roster rotation across matchdays
 
+### PSN ID in a match
+
+Drivers change their PSN ID, also within a year. The race lineup offers every alternative PSN ID of a driver in the column **PSN ID in this match**, guests included.
+
+- Without a choice, the match shows the current ID and follows later renames
+- A changed ID applies to every race of the match that has the driver in its lineup. The next lineup of the match takes it over
+- To choose an ID, the driver has to be in the lineup. Otherwise the save is rejected
+- Race and matchday pages, the results editor, lineup and result graphics, the public matchday page and the live page show the chosen ID. Rankings, profiles and `/stats` show the current one
+- Graphics that already exist keep the earlier ID until you generate them again. Delete the lineup graphic first
+- For a decided playoff matchup or a walkover you can still change the PSN ID of drivers in the saved lineup
+
 ## Drivers
 
 - Identified by **PSN ID** (PlayStation Network) and an optional nickname
 - Assigned to teams per season via `SeasonDriver`
 - Driver profiles track participation across seasons
+- **Alternative PSN IDs** hold earlier or other IDs of the same person. Imports and the search find the driver by them
+- The driver list shows teams and alternative PSN IDs and filters by team. A parent team also finds the drivers of its sub-teams
+- **Find duplicates** lists profiles with similar PSN IDs, nicknames or alternative IDs. It changes nothing; each pair opens the merge preview in either direction. Two drivers registered in the same season carry a warning
+- Merging drivers keeps the PSN IDs chosen for matches and never sets one. Choose the former ID in the lineup where an old match should show it
 
 ## Standings and Rankings
 
