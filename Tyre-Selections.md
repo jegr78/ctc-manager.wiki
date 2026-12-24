@@ -8,9 +8,12 @@ with one member remains a category. Racing stays available for One-Makes.
 
 Native race forms, the private pick wizard and management corrections enforce the same policy.
 Select dry compounds from one family. The private wizard asks for mandatory tyres in the next step,
-showing only the available dry compounds and None. Native forms update mandatory choices when
-availability changes, or through **Update mandatory choices** without JavaScript. Refresh choices
-after changing a pool entry. Saving does not
+showing only the available dry compounds and None. The race form uses checkboxes: tick every tyre the
+drivers may use, and leave **Mandatory Tyres** unticked when none is mandatory. **All racing tyres, none
+mandatory** sets the usual case with one click. A line below states what is chosen. Mandatory choices
+follow the available tyres at once, or through **Update mandatory choices** without JavaScript. Refresh
+choices after changing a pool entry. An older text that is no known compound stays saved until you choose
+tyres. Saving does not
 publish settings. Lobby graphics show the actual family; custom lobby templates can use
 `v.tyreFamily`, and settings templates can use `tyreFamily`. Existing compound-text variables retain
 their saved strings. Withheld public fields remain withheld.

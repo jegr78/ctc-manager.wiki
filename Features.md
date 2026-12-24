@@ -62,6 +62,7 @@ indicator and `v.timeSpeed` for the mode-aware time-progression label.
   - **Race points:** 20, 17, 14, 12, 10, 8, 7, 6, 5, 4, 3, 2 (positions 1-12)
   - **Qualifying bonus:** 3, 2, 1 (top 3)
   - **Fastest lap bonus:** 2 points
+- The race form starts with 0 required pit stops, and an empty field is stored as 0. After a save, the message names everything a setup graphic or the trailer still needs
 - Race attachments: upload files or add links (replays, screenshots, etc.)
 
 ## Teams and Sub-Teams
