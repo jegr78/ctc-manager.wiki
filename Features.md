@@ -10,6 +10,8 @@
 - **League format:** Traditional league with all teams competing across matchdays
 - **Swiss format:** Swiss-system tournament with automatic pairing (see [Swiss Pairing](#swiss-pairing))
 - Each season has eligible cars and tracks. [Season car pools](Season-Car-Pools) support fixed cars or named category entries with combined clauses and exact frozen membership. Race setup selects one member car and consumes the whole entry for its effective home team. Admin summaries, public matchdays and settings graphics show both the concrete car and saved entry label
+- **Race distance:** a season states its races in laps (the default) or minutes. The race form, setup graphics, trailers and picks use that unit. A change keeps the stored numbers. Custom settings templates show the distance with its unit through `raceDistance`, custom lobby templates show minutes through `v.timeLimit`
+- **Title:** graphics, trailers, `/stats` and career pages use the season description when it names the year, such as "Season 1 - 2023". Otherwise they use the name with its year
 - Season drivers are assigned to teams per season via `SeasonDriver`
 - A team can leave a season once it holds no place in any of the season's phases and nothing in the season references it: no match, lineup, season driver, playoff place or team replacement. Other teams do not block it. When the last sub-team leaves, its parent leaves too, unless the parent is still referenced
 
@@ -18,7 +20,10 @@
 - A season is divided into matchdays (race days)
 - Each matchday contains one or more races
 - Matchday lineups define which drivers from each team compete
-- In a phase with groups, a new matchday needs a group, because the standings of a group count only its own matchdays. An edit can set or change the group while every team of its matches has a place in the new one
+- In a phase with groups, all groups share one matchday. The group of a match comes from its teams, and the standings of a group count the matches of its teams. A match needs two teams of one group, and the forms offer only the teams of the phase
+- The pages of a match, race and matchday show phase, matchday and group. Matchday graphics show every pairing with its group; each graphic is also available for a single group
+- A match can move to another matchday of its phase together with its legs, lineups and results. Picks, incidents, penalties, disqualifications, published settings and a Discord channel keep it in place
+- Swiss phases with groups keep separate rounds per group, because each group advances on its own
 
 ## Teams replaced during a season
 
@@ -27,7 +32,7 @@ When a team takes over another team's place, the season keeps both. The phase ro
 ## Entering a season by hand
 
 1. Create the season with its phases, groups, teams and drivers. Register the replacement of a team on the season page.
-2. Create the matchdays. Select the group in a phase with groups.
+2. Create one matchday per race day. All groups of a phase share it; only a Swiss phase with groups asks for the group.
 3. Create the matches and their races.
 4. Save the lineup of each race. The lineup of a sub-team also offers drivers registered for the parent team.
 5. Enter the results. The results page asks for the lineup first when none is saved.
@@ -126,11 +131,13 @@ Drivers change their PSN ID, also within a year. The race lineup offers every al
 
 ### Buchholz Tiebreaker (Swiss Format)
 - When teams are tied on points in Swiss format seasons, the Buchholz score (sum of opponents' points) is used as a tiebreaker
-- Only opponents from the same phase count, and in a group view only opponents from that group's matchdays. A placement or playoff match never changes a regular phase's Buchholz
+- Only opponents from the same phase count, and in a group view only opponents from that group. A placement or playoff match never changes a regular phase's Buchholz
 
 ## Playoffs
 
-- Support for **4-team** or **8-team** brackets
+- Support for **2-team**, **4-team** or **8-team** brackets with one or two legs per round
+- **Placement matches:** beaten teams can play on for 3rd place or for every place, also in an existing bracket. In a bracket of eight, the winners of the second losers' round play for 5th and its losers for 7th place
+- **Placement phase:** its own bracket starts at a lower place, such as 5th, for teams that missed the playoffs. Only the winner of a bracket for place 1 is champion
 - **Best-of-legs** format: each matchup consists of multiple legs (races)
 - Bracket structure:
   - 8 teams: Round of 8 -> Quarterfinals -> Semifinals -> Final

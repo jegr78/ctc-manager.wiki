@@ -41,7 +41,7 @@ org.ctc
 Season
  └── SeasonPhase (REGULAR, PLAYOFF, PLACEMENT; race and match scoring)
       ├── SeasonPhaseGroup
-      ├── Matchday (optionally in a group)
+      ├── Matchday (shared by the groups; per group only in Swiss phases)
       │    └── Match (home team vs away team, walkover, tie-break winner)
       │         └── Race (leg: track, car, settings)
       │              ├── RaceResult (per driver: position, quali, fastest lap)

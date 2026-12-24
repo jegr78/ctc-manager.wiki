@@ -1,6 +1,6 @@
 # Matchday trailer
 
-CTC Manager renders the YouTube trailer of a matchday or playoff round as a 1080p MP4, 30 frames per second. It replaces the hand-made Canva trailer. The trailer shows what is published, nothing more: stream channels, race dates and race times are deliberately left out.
+CTC Manager renders the YouTube trailer of a matchday or playoff round as a 1080p MP4, 30 frames per second. It replaces the hand-made Canva trailer. It announces the matches, so it renders before they are driven and needs no published settings and no results. Stream channels, race dates and race times are deliberately left out.
 
 ## What the trailer shows
 
@@ -10,7 +10,7 @@ CTC Manager renders the YouTube trailer of a matchday or playoff round as a 1080
 | Pairings | 8 s | All pairings with team logos, seed and record |
 | Track and car | 6 s per race | Track background, track logo, layout map, track short name, the car cut out of its studio image, both teams with seed and record |
 | Car in action | 4 s per race | The car's first GT7 scene image as a full picture |
-| Settings | 8 s per race | Laps, pit stops, tyre and fuel wear, refuel speed, initial fuel, time of day, progression, slipstream, mandatory tyres, start type, available tyres and weather |
+| Settings | 8 s per race | Laps or race time, pit stops, tyre and fuel wear, refuel speed, initial fuel, time of day, progression, slipstream, mandatory tyres, start type, available tyres and weather |
 | Outro | 5 s | CTC logo, matchday name and "GAME ON!" |
 
 Scenes join with half-second cross-fades. Consecutive legs with identical settings share one race block ("LEGS 1 & 2"). The length follows the number of races: six matches with identical legs give about two minutes. Walkover pairings and byes are left out. Every other pairing must be complete before the trailer can be rendered.
@@ -34,7 +34,7 @@ The trailer shows the car cut out of its first studio image. A segmentation mode
 
 Every matchday page has a **Trailer** section below **Graphics**. In the playoff bracket every round has its own **Trailer** disclosure.
 
-1. The section lists everything still missing, usually with a link to the place that fixes it: pairings without an opponent or without races, unpublished setups, missing track or car pictures (an image counts only when its file exists), a missing cutout model or an empty music library. A trailer is usually rendered once all picks of a matchday are published.
+1. The section lists everything still missing, usually with a link to the place that fixes it: pairings without an opponent or without races, a missing track, car or race setting by name, missing track or car pictures (an image counts only when its file exists), a missing cutout model or an empty music library. The trailer shows the settings stored on each race at that moment, so render it again after a change.
 2. When nothing is missing, choose a music track or keep **Random track** and select **Render trailer**.
 3. The render runs in the background, so you can leave the page. The section shows the progress and updates itself; without JavaScript, reload the page to see it.
 4. When it is done, the section offers three downloads:

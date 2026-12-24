@@ -246,4 +246,10 @@ through schema 29 restore without them.
 Schema 31 adds the PSN ID chosen for a driver in a match. Archives through schema 30 restore without a
 choice, so their matches show the current ID. An invalid ID is rejected before any wipe.
 
+Schema 32 adds placement rounds and the way of beaten teams in a bracket. Archives through schema 31
+restore without them. Matchdays that an older archive keeps per group are merged after the restore.
+
+Schema 33 adds the race distance unit of a season. Archives through schema 32 restore every season in
+laps, and an unknown unit is rejected before any wipe.
+
 Rendered matchday trailers are not part of backups; render them again after a restore.
