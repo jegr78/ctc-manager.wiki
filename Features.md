@@ -31,7 +31,11 @@
 - The matchday results graphic includes its own matchday.
 - Before the first result, position and record stay empty. A bye alone does not count as a result.
 - "Before" follows the **Sort order** of the matchdays. A new matchday gets the next free number, and two matchdays of a phase cannot share one. The Data Audit lists older ones that do.
-- Playoff graphics show the seed. Team cards and standings graphics show the current table.
+- Settings and lineup graphics show both team cards with points and record before the matchday, race and match results with those after it. Every team needs a generated card once; the graphics fill in the figures themselves. A card starts the season with 0 points and 0 - 0 - 0.
+- A match without driver results shows its quick score in the match result graphic.
+- Playoff graphics show the seed. Standings graphics show the current table.
+- **Tools → Team Cards** offers the current table or "Before Matchday N" under **Points and record**. Cards of a matchday are rendered when you download them, so a corrected result needs no new card. The Discord team cards post shows both teams before their matchday.
+- **Standings** lead from matchday to matchday with the previous and next links, or directly through "After Matchday N". Team standings and driver ranking stop at that matchday. When byes of later matchdays already count, the current table follows as "Current table". The public website has the same pages for the team standings after the next publication.
 
 ## Teams replaced during a season
 
