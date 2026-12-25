@@ -23,6 +23,7 @@
 - In a phase with groups, all groups share one matchday. The group of a match comes from its teams, and the standings of a group count the matches of its teams. A match needs two teams of one group, and the forms offer only the teams of the phase
 - The pages of a match, race and matchday show phase, matchday and group. Matchday graphics show every pairing with its group; each graphic is also available for a single group
 - Settings, lobby settings, lineup, provisional and race result graphics name matchday, group and race number below the title, such as "MD 1 · Group 1 · Race 2". The group appears only in a phase with groups, the number only when a match has several races. Match result graphics name matchday and group
+- The stream overlay names matchday, group and race number in its bottom bar. The yellow panel stays empty: racecast writes the session there, such as Qualifying or Race. The bar covers the GT7 HUD, so a custom template should keep its position, size and slant
 - A match can move to another matchday of its phase together with its races, lineups and results. Picks, incidents, penalties, disqualifications, published settings and a Discord channel keep it in place
 - Swiss phases with groups keep separate rounds per group, because each group advances on its own
 
