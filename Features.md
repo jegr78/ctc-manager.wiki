@@ -25,6 +25,14 @@
 - A match can move to another matchday of its phase together with its legs, lineups and results. Picks, incidents, penalties, disqualifications, published settings and a Discord channel keep it in place
 - Swiss phases with groups keep separate rounds per group, because each group advances on its own
 
+### Position and record in graphics
+
+- Overview, pairings, schedule, settings, lineup and overlay graphics show position and record from the table before their matchday. You can generate them again after later results.
+- The matchday results graphic includes its own matchday.
+- Before the first result, position and record stay empty. A bye alone does not count as a result.
+- "Before" follows the **Sort order** of the matchdays. A new matchday gets the next free number, and two matchdays of a phase cannot share one. The Data Audit lists older ones that do.
+- Playoff graphics show the seed. Team cards and standings graphics show the current table.
+
 ## Teams replaced during a season
 
 When a team takes over another team's place, the season keeps both. The phase roster lists the replaced team below its successor with "Replaced by X from date" and locks it. Races and lineups keep the original team; the standings count its results for the successor.
