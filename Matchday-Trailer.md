@@ -13,11 +13,11 @@ CTC Manager renders the YouTube trailer of a matchday or playoff round as a 1080
 | Settings | 8 s per race | Laps or race time, pit stops, tyre and fuel wear, refuel speed, initial fuel, time of day, progression, slipstream, mandatory tyres, start type, available tyres and weather |
 | Outro | 5 s | CTC logo, matchday name and "GAME ON!" |
 
-Scenes join with half-second cross-fades. Consecutive legs with identical settings share one race block ("LEGS 1 & 2"). The length follows the number of races: six matches with identical legs give about two minutes. Walkover pairings and byes are left out. Every other pairing must be complete before the trailer can be rendered.
+Scenes join with half-second cross-fades. In a phase with groups the pairings, track, car and settings scenes name the group of each pairing. Consecutive legs with identical settings share one race block ("LEGS 1 & 2"). The length follows the number of races: six matches with identical legs give about two minutes. Walkover pairings and byes are left out. Every other pairing must be complete before the trailer can be rendered.
 
 ## Before the first trailer
 
-1. **Music.** Open **Music** under Tools and upload MP3 files (up to 20 MB each) with title, artist and an optional credit line, for example "Heat Warning by Jeremy Korpas, YouTube Audio Library". The trailer picks a random track unless you choose one. The YouTube description ends with the credit line, or with "title by artist" when there is none.
+1. **Music.** Open **Music** under Tools and upload MP3 files (up to 20 MB each) with title, artist and an optional credit such as "YouTube Audio Library". Every track can be played in the list, and **Edit** corrects its texts; for another file, add new music and delete the old track. The trailer picks a random track unless you choose one. The YouTube description ends with title and artist followed by the credit, for example "Heat Warning by Jeremy Korpas, YouTube Audio Library". A credit that already names the title stands alone.
 2. **Track short names.** Optionally give tracks a short name such as "SPA" in the track editor (at most 30 characters). The trailer shows it large above the full name; without it the full name is the headline.
 3. **Track pictures.** Every track used needs a logo, a background image and a layout map in its gallery. Layout maps load from GT-Engine, see [GT7 Sync](GT7-Sync#track-layout-maps-from-gt-engine).
 4. **Car pictures.** Every car used needs a scene image and a studio image. **Load GT7 images** in the car editor loads both, see [GT7 Sync](GT7-Sync).
@@ -40,7 +40,7 @@ Every matchday page has a **Trailer** section below **Graphics**. In the playoff
 4. When it is done, the section offers three downloads:
    - **Video:** the MP4.
    - **Layers (ZIP):** every scene as PNG layers (background, car, foreground) for manual editing.
-   - **YouTube text:** a suggested title and description with the music credit.
+   - **YouTube text:** a suggested title and description with the group of each pairing and the music credit. It keeps the texts from the time of the render.
 
 A full trailer with six races takes a few minutes, most of it video encoding. Only one media job runs at a time, either a trailer or a cutout; a second start shows "Another media job is running."
 

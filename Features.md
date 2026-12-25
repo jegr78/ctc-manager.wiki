@@ -10,7 +10,7 @@
 - **League format:** Traditional league with all teams competing across matchdays
 - **Swiss format:** Swiss-system tournament with automatic pairing (see [Swiss Pairing](#swiss-pairing))
 - Each season has eligible cars and tracks. [Season car pools](Season-Car-Pools) support fixed cars or named category entries with combined clauses and exact frozen membership. Race setup selects one member car and consumes the whole entry for its effective home team. Admin summaries, public matchdays and settings graphics show both the concrete car and saved entry label
-- **Race distance:** a season states its races in laps (the default) or minutes. The race form, setup graphics, trailers and picks use that unit. A change keeps the stored numbers. Custom settings templates show the distance with its unit through `raceDistance`, custom lobby templates show minutes through `v.timeLimit`
+- **Race distance:** a season states its races in laps (the default) or minutes. The race form, setup graphics, trailers and picks use that unit. A change keeps the stored numbers. The lobby settings graphic names the GT7 room mode to match: "Practice / Qualifier / Endurance Race" for minutes, "Practice / Qualifier / Race" for laps. Custom settings templates show the distance with its unit through `raceDistance`, custom lobby templates show minutes through `v.timeLimit`
 - **Title:** graphics, trailers, `/stats` and career pages use the season description when it names the year, such as "Season 1 - 2023". Otherwise they use the name with its year
 - Season drivers are assigned to teams per season via `SeasonDriver`
 - A team can leave a season once it holds no place in any of the season's phases and nothing in the season references it: no match, lineup, season driver, playoff place or team replacement. Other teams do not block it. When the last sub-team leaves, its parent leaves too, unless the parent is still referenced
@@ -19,7 +19,7 @@
 
 - A season is divided into matchdays (race days)
 - Each matchday contains one or more races
-- Matchday lineups define which drivers from each team compete
+- Race lineups define which drivers from each team compete. The matchday page shows per match how many races have both lineups, such as "Lineups 1/2", and links to the first race without one. A match with only a quick score needs no lineup
 - In a phase with groups, all groups share one matchday. The group of a match comes from its teams, and the standings of a group count the matches of its teams. A match needs two teams of one group, and the forms offer only the teams of the phase
 - The pages of a match, race and matchday show phase, matchday and group. Matchday graphics show every pairing with its group; each graphic is also available for a single group
 - A match can move to another matchday of its phase together with its legs, lineups and results. Picks, incidents, penalties, disqualifications, published settings and a Discord channel keep it in place
@@ -109,8 +109,9 @@ Drivers change their PSN ID, also within a year. The race lineup offers every al
 - Without a choice, the match shows the current ID and follows later renames
 - A changed ID applies to every race of the match that has the driver in its lineup. The next lineup of the match takes it over
 - To choose an ID, the driver has to be in the lineup. Otherwise the save is rejected
-- Race and matchday pages, the results editor, lineup and result graphics, the public matchday page and the live page show the chosen ID. Rankings, profiles and `/stats` show the current one
-- Graphics that already exist keep the earlier ID until you generate them again. Delete the lineup graphic first
+- The race page, the results editor, lineup and result graphics, the public matchday page and the live page show the chosen ID. Rankings, profiles and `/stats` show the current one
+- Graphics that already exist keep the earlier ID until you generate them again
+- Lineup and result graphics show the driver's nickname below the ID. A driver without a nickname gets the shown ID there
 - For a decided playoff matchup or a walkover you can still change the PSN ID of drivers in the saved lineup
 
 ## Drivers
@@ -191,7 +192,7 @@ Pairings with results, quick scores, walkovers, lineups, picks, incident or pena
 - **Image upload:** Car and track thumbnails stored locally
 - **Image galleries:** Each car and track editor keeps an ordered gallery of larger pictures. Upload several PNG, JPEG or WebP files (10 MB each) with a kind and optional label, move them up or down, or delete them. Cars with a GT7 ID can load all official GT7 car shots with one button. Tracks load their layout map from GT-Engine, singly or all at once from the track list, with the source credited. Graphics take the first picture of a kind. Cars can also hold a cutout, created automatically from the first studio image or uploaded as a PNG, see [Matchday trailer](Matchday-Trailer#car-cutouts). Deleting a car or track removes its gallery
 - **Track short names:** An optional short name such as "SPA" (at most 30 characters) that the trailer shows large above the full track name
-- **Music library:** MP3 files with title, artist and credit line for matchday trailers, under Tools > Music
+- **Music library:** MP3 files with title, artist and credit line for matchday trailers, under Tools > Music. Play a track in the list or edit its texts
 - **Social media share kit:** Download matchday pairings as 16:9 and 4:5 graphics with proposed post texts for X, Bluesky, Facebook, YouTube Community and Instagram; see [Social media share kit](Social-Media-Share-Kit)
 - **Matchday trailer:** Render a 1080p YouTube trailer of a matchday or playoff round with downloads for the video, the PNG layers and a suggested YouTube text; see [Matchday trailer](Matchday-Trailer)
 - Cars linked to race results, tracks linked to races
@@ -208,6 +209,8 @@ Detailed guide: [Data Audit](Data-Audit).
 
 - Attach files (screenshots, replays) or links (YouTube, Twitch) to any race
 - Two attachment types: `FILE` (uploaded) and `LINK` (URL reference)
+- Generated race graphics appear here with the time they were last generated on the race page. **Regenerate** on the race page replaces a graphic in place; a disabled button names what is missing
+- Downloads carry the file extension
 - Managed via `FileStorageService`
 
 ## Backup & Restore
@@ -217,7 +220,7 @@ Detailed guide: [Data Audit](Data-Audit).
 - Full database backup/restore at `/admin/backup` — captures all 55 entity tables and referenced uploaded files into a single ZIP
 - **Export:** streaming ZIP download (`ctc-backup-<ISO-instant>.zip`) with `manifest.json` (schema version + per-table row counts) + `data/<entity>.json` + `uploads/`
 - **Import:** preview screen with row-count diff and schema-version check; replace-all transaction — database is only touched after explicit confirmation
-- **Schema-version gate:** accepts schema versions 1 through 30 and rejects any other version with HTTP 400 before any DB write
+- **Schema-version gate:** accepts schema versions 1 through 33 and rejects any other version with HTTP 400 before any DB write
 - **Auto-backup-before-import:** every import is preceded by an automatic ZIP at `<import-backups-dir>/<timestamp>/auto-backup-before-import.zip`, retained for 24 hours along with the previous `uploads-old/` tree
 - **Import lock:** while an import runs, every admin page shows a yellow read-only banner; concurrent writes are rejected with HTTP 503
 - **Audit log:** every import is recorded in the `data_import_audit` table
