@@ -14,7 +14,7 @@ The setting locks as soon as the phase has a scored pairing: a match with a scor
 ## Who wins
 
 - Only a pairing whose official totals are equal is affected, after team penalty points. A penalty can therefore create the tie.
-- The deciding race is the first leg with driver results, ordered by start time; legs without a start time come last.
+- The deciding race is the first race with driver results, ordered by start time; races without a start time come last.
 - The race winner is the driver classified first. A disqualified winner is moved behind everyone else, so the next driver decides.
 - The driver counts for the team they scored for in that race, including guests and sub-teams of the parent team.
 - Walkovers and byes are never ties.
@@ -23,20 +23,20 @@ The tie-break win counts like any other win: the phase's full win points for the
 
 ## Quick scores
 
-A whole-match quick score with equal totals is rejected in a phase with the tie-break: *Enter driver results for at least one leg to break the tie.* Enter the driver results instead.
+A whole-match quick score with equal totals is rejected in a phase with the tie-break: *Enter driver results for at least one race to break the tie.* Enter the driver results instead.
 
 ## Playoffs
 
-**Determine winner** decides a tied matchup itself and records the reason *Tie-break: race winner of leg N*. The matchup is marked as decided by tie-break and the winner advances as usual. Setting the tie-break winner manually needs no reason; choosing the other team still does. Reopening a matchup clears the marker.
+**Determine winner** decides a tied matchup itself and records the reason *Tie-break: winner of race N*. The matchup is marked as decided by tie-break and the winner advances as usual. Setting the tie-break winner manually needs no reason; choosing the other team still does. Reopening a matchup clears the marker.
 
 ## Where it shows
 
 - Standings, team statistics and `/stats` count the tie-break win.
 - The admin matchday page highlights the winner and shows *tie-break* next to the score; the Swiss round workspace highlights the winner.
 - Results graphics show the badge **TIE-BREAK** on the winner's side:
-  - **One leg:** the race results graphic (scorecard) marks the winner and shows the badge.
-  - **Several legs:** only the match results graphic shows the tie-break. The scorecards of the individual legs keep their own leg result.
-- The admin race page and the public matchday page follow the same rule: a single-leg pairing shows the winner with *Won on tie-break* / **TIE-BREAK** instead of a draw.
+  - **One race:** the race results graphic (scorecard) marks the winner and shows the badge.
+  - **Several races:** only the match results graphic shows the tie-break. The scorecards of the individual races keep their own race result.
+- The admin race page and the public matchday page follow the same rule: a single-race pairing shows the winner with *Won on tie-break* / **TIE-BREAK** instead of a draw.
 
 Graphics and the public site are not regenerated automatically. Regenerate and publish them as usual.
 
@@ -46,7 +46,7 @@ Custom results and match results templates receive two additional variables:
 
 | Variable | Meaning |
 |----------|---------|
-| `homeIsTieBreakWinner` / `awayIsTieBreakWinner` | True if that team won the tie on tie-break (race results: single-leg pairings only) |
+| `homeIsTieBreakWinner` / `awayIsTieBreakWinner` | True if that team won the tie on tie-break (race results: single-race pairings only) |
 
 `homeIsWinner` and `awayIsWinner` already include a tie-break win, so existing custom templates mark the right winner without changes. Add the badge yourself if you want it.
 

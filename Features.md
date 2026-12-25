@@ -22,7 +22,8 @@
 - Race lineups define which drivers from each team compete. The matchday page shows per match how many races have both lineups, such as "Lineups 1/2", and links to the first race without one. A match with only a quick score needs no lineup
 - In a phase with groups, all groups share one matchday. The group of a match comes from its teams, and the standings of a group count the matches of its teams. A match needs two teams of one group, and the forms offer only the teams of the phase
 - The pages of a match, race and matchday show phase, matchday and group. Matchday graphics show every pairing with its group; each graphic is also available for a single group
-- A match can move to another matchday of its phase together with its legs, lineups and results. Picks, incidents, penalties, disqualifications, published settings and a Discord channel keep it in place
+- Settings, lobby settings, lineup, provisional and race result graphics name matchday, group and race number below the title, such as "MD 1 · Group 1 · Race 2". The group appears only in a phase with groups, the number only when a match has several races. Match result graphics name matchday and group
+- A match can move to another matchday of its phase together with its races, lineups and results. Picks, incidents, penalties, disqualifications, published settings and a Discord channel keep it in place
 - Swiss phases with groups keep separate rounds per group, because each group advances on its own
 
 ### Position and record in graphics
@@ -63,7 +64,7 @@ indicator and `v.timeSpeed` for the mode-aware time-progression label.
 
 ## Races and Results
 
-[Team penalty points](Team-Penalty-Points) provide per-leg net deductions with an official-score zero floor, immutable internal correction history and unchanged driver points.
+[Team penalty points](Team-Penalty-Points) provide per-race net deductions with an official-score zero floor, immutable internal correction history and unchanged driver points.
 
 - Each race is linked to a track and optionally to cars
 - Race results record per driver: finishing position, qualifying position, fastest lap flag
@@ -129,12 +130,12 @@ Drivers change their PSN ID, also within a year. The race lineup offers every al
 ### Season Standings
 - Calculated from aggregated race results per team
 - Updated automatically after each race result import
-- Deleting a race, clearing its results, removing a scored guest from a lineup or merging drivers re-sums the match from its remaining legs. A match without any scored leg counts as unplayed again, not as a 0:0 draw
+- Deleting a race, clearing its results, removing a scored guest from a lineup or merging drivers re-sums the match from its remaining races. A match without any scored race counts as unplayed again, not as a 0:0 draw
 - A phase without match scoring still counts its games, wins, draws and losses but awards no match points. Without race scoring the phase accepts no race results; the results form says so
 
 ### All-Time Team Standings
 - Sum every phase of every season: regular, placement and playoff
-- A playoff matchup counts once it has a winner, as one game however many legs it had. The winner gets the playoff phase's win points and the loser its loss points. Points for and against are the summed race points of all legs
+- A playoff matchup counts once it has a winner, as one game however many races it had. The winner gets the playoff phase's win points and the loser its loss points. Points for and against are the summed race points of all races
 - A tie-break win counts as a win with the phase's full win points; see [Phase tie-break](Phase-Tie-Break)
 - A bye is a win with 0:0 race points. A walkover credits the regular walkover score once and gives the forfeiting team no match points
 - A running or reopened matchup does not count
@@ -149,35 +150,35 @@ Drivers change their PSN ID, also within a year. The race lineup offers every al
 
 ## Playoffs
 
-- Support for **2-team**, **4-team** or **8-team** brackets with one or two legs per round
+- Support for **2-team**, **4-team** or **8-team** brackets with one or two races per round
 - **Placement matches:** beaten teams can play on for 3rd place or for every place, also in an existing bracket. In a bracket of eight, the winners of the second losers' round play for 5th and its losers for 7th place
 - **Placement phase:** its own bracket starts at a lower place, such as 5th, for teams that missed the playoffs. Only the winner of a bracket for place 1 is champion
-- **Best-of-legs** format: each matchup consists of multiple legs (races)
+- **Best-of** format: each matchup consists of several races
 - Bracket structure:
   - 8 teams: Round of 8 -> Quarterfinals -> Semifinals -> Final
   - 4 teams: Semifinals -> Final
 - Bracket visualization in the admin UI
 - Playoff results can be imported via the data import flow
-- **Winner rules:** auto-determine needs results for every existing leg. A leg the round allows but nobody added is not needed. A manual winner who does not lead on points after every leg (early completion, tie, adjudication) needs a reason, which the matchup shows. Race points stay unchanged
-- **Decided matchups are locked:** results, lineups, legs and imports of a matchup with a winner are rejected until it is reopened
+- **Winner rules:** auto-determine needs results for every existing race. A race the round allows but nobody added is not needed. A manual winner who does not lead on points after every race (early completion, tie, adjudication) needs a reason, which the matchup shows. Race points stay unchanged
+- **Decided matchups are locked:** results, lineups, races and imports of a matchup with a winner are rejected until it is reopened
 - **Reopening** needs a reason and is blocked while a later matchup has results or a winner. It removes the advancement into the next round and the revoked team's lineups there, and keeps schedules and results. Every decision and reopening is kept in the matchup's decision history
 - **Seeding freezes** once any matchup has results or a winner, and the seeding page then becomes read-only. Before that, an empty slot is cleared on save, and an all-empty save removes the seed numbers
-- **Bye:** a matchup with a single team and no legs can advance that team on a bye. It is rejected while an earlier matchup still feeds the open slot
+- **Bye:** a matchup with a single team and no races can advance that team on a bye. It is rejected while an earlier matchup still feeds the open slot
 - **Walkover:** a matchup with both teams and no results can be decided for the opponent of the team that forfeits. Reopening clears the bye or walkover
-- **Tie-break:** a phase can award a tied pairing to the team whose driver wins the first leg with results. Determine winner then decides tied playoff matchups itself; see [Phase tie-break](Phase-Tie-Break)
+- **Tie-break:** a phase can award a tied pairing to the team whose driver wins the first race with results. Determine winner then decides tied playoff matchups itself; see [Phase tie-break](Phase-Tie-Break)
 
 ## Swiss Pairing
 
 Use **Maintain round pairings** from the Swiss season overview, or **Maintain Swiss rounds** in a Swiss phase with League or Groups layout. Select the concrete group for a grouped phase. **Create round manually** records the actual historical opponents, home/away orientation and byes even while earlier rounds are unplayed. **Edit pairings** prefills an existing round.
 
-Save the whole round together. A team place can occur only once; predecessor and replacement teams share that place. Missing participants remain visible. Previously played opponents and repeated byes show warnings but do not block historical entry. New or changed unprotected pairings use the configured alternating legs; a bye has one leg.
+Save the whole round together. A team place can occur only once; predecessor and replacement teams share that place. Missing participants remain visible. Previously played opponents and repeated byes show warnings but do not block historical entry. New or changed unprotected pairings use the configured alternating races; a bye has one race.
 
 Pairings with results, quick scores, walkovers, lineups, picks, incident or penalty history, linked channels or recorded evidence are locked with a reason. Keep those rows unchanged and establish historical pairings before importing results. Concurrent changes require a reload. Saving a round does not open picks, publish announcements or regenerate later rounds. Data Audit reports invalid historical rounds without repairing them.
 
 - Automatic round generation via `SwissPairingService`
 - Pairs teams with similar point totals
 - **Rematch avoidance:** teams that already faced each other are not paired again
-- Each pairing gets the phase's configured number of legs, every second leg with home and away reversed. A bye stays a single race
+- Each pairing gets the phase's configured number of races, every second race with home and away reversed. A bye stays a single race
 - The next round needs an outcome for every pairing of the current one: a bye, a walkover, results or a score. A walkover pairing shows `w/o` and takes no quick score
 - Generates balanced matchups for fair competition
 
@@ -258,6 +259,6 @@ Select the forfeiting team in the match editor. The winner receives the phase's 
 
 A walkover gives neither team's drivers any points, appearances, wins, podiums or other individual credit. Existing driver results remain stored as historical evidence, but rankings and public driver profiles exclude them while the walkover applies. Clear the walkover to restore the ordinary result calculation where history protections permit it. New driver-result entry and imports require clearing the walkover first.
 
-Admin views, public match pages, standings and result graphics use the same team score and retain the w.o. marker. Multiple legs do not multiply it. Data Audit reports retained driver rows and conflicting saved totals without changing them. Previously generated images and published site snapshots require explicit regeneration and publication.
+Admin views, public match pages, standings and result graphics use the same team score and retain the w.o. marker. Multiple races do not multiply it. Data Audit reports retained driver rows and conflicting saved totals without changing them. Previously generated images and published site snapshots require explicit regeneration and publication.
 
 For playoff races, use the playoff matchup's walkover action. A regular pairing used as its historical anchor cannot receive another walkover. Historical conflicts remain visible in Data Audit. Final Discord posting is explicit and sends one team overview; provisional driver graphics are unavailable for walkovers.

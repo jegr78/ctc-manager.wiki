@@ -73,7 +73,7 @@ Valid pick deadlines and receipt save times use Discord timestamps, displayed in
 Track search includes only the available season track pool, excluding tracks already used or reserved by the home team elsewhere. Clear the query to list all available choices. Empty results explain the pool restriction. Search does not import the GT7 catalog. Discord owns the password-warning banner displayed in its modal forms; the bot cannot hide it.
 
 Run `/picks` in the configured team channel and choose the home race by season, matchday,
-opponent and leg. View the current saved revision or start a replacement. The private workflow
+opponent and race. View the current saved revision or start a replacement. The private workflow
 provides searchable track choices from that season, followed by the category or One-Make and
 then its eligible cars. Explicit One-Makes resolve their fixed car automatically. Categories with
 one member remain categories. Every track, entry and car page has at most 25 choices; search
@@ -103,7 +103,7 @@ unexpired effective deadline. Only open matchdays appear in the selector; an exi
 receipt can refresh read-only after closure. An approved pick stays editable until the cutoff; a
 newer submission waits for another approval while the race keeps the approved setup.
 
-Bind an organisation's shared team channel to its parent team. It then serves the home legs of all
+Bind an organisation's shared team channel to its parent team. It then serves the home races of all
 its sub-teams, and every target names the fielding team and its opponent.
 
 Collection needs the Gateway opt-in and an open matchday; seasons need no separate activation. Automated verification
@@ -124,7 +124,7 @@ Only open matchdays appear in the private `/picks` selector. A configured cutoff
 
 Choose a review decision and enter its reason. Returning a revision preserves the current matchday
 window and never bypasses an expired deadline. Set a match-level exception when an extension is
-needed; it applies to both legs. Approval applies the exact selected revision to the race.
+needed; it applies to both races. Approval applies the exact selected revision to the race.
 These actions never post to Discord.
 
 Compare the current submission with existing internal settings. Differing settings require an
@@ -225,7 +225,7 @@ a free worker. A member can share one visible `/stats` answer per minute.
 A matchday deadline is interpreted in Europe/Berlin. Intake requires the central manual opening
 flag. Without a configured cutoff, an explicitly opened matchday accepts entries until management
 closes it or all matches complete. Otherwise the exact cutoff applies, including returned picks.
-A match-level exception takes precedence for both legs; clearing it restores the matchday default.
+A match-level exception takes precedence for both races; clearing it restores the matchday default.
 An exception never opens a closed round or changes another match's cutoff.
 
 A spring clock gap or autumn repeated time is rejected for new deadline settings. The read-only audit
@@ -259,20 +259,20 @@ Equal Conditions versus numeric 0x, central openings/closures, legacy decision h
 
 `/lineup` runs on the same Gateway consumer and channel bindings as `/picks`. Register it with
 **Register /lineup for this guild** on the private team picks page. A channel bound to a parent
-team serves every leg of its sub-teams, home and away. Each target names the matchday, the fielding
-team, the opponent, the leg and the start time.
+team serves every race of its sub-teams, home and away. Each target names the matchday, the fielding
+team, the opponent, the race and the start time.
 
-- **Window.** A leg opens when its settings post is confirmed. Management can open or close a leg
-  with a reason. Teams submit until one hour before the leg's start; without a start time
+- **Window.** A race opens when its settings post is confirmed. Management can open or close a race
+  with a reason. Teams submit until one hour before the race's start; without a start time
   there is no deadline. Target labels show the start in Europe/Berlin time.
 - **Drivers.** Teams choose the season's **Drivers per team** from the organisation's registered
   drivers, add new drivers by PSN ID, and confirm a shorter lineup explicitly. After confirming,
-  the lineup can prefill the next leg of the pairing. Guests are added by management only.
+  the lineup can prefill the next race of the pairing. Guests are added by management only.
 - **Overlap.** A driver fields for only one team of an organisation on a matchday. Discord, the
   management apply and the race lineup editor reject a driver who already appears for a sister
   team on that matchday. Data Audit reports historical overlaps.
-- **Management.** `/admin/matchday-lineups` shows every leg and team with its status. **Apply**
-  replaces only that team's drivers in the race lineup and keeps the opponent and all guests. On a leg
+- **Management.** `/admin/matchday-lineups` shows every race and team with its status. **Apply**
+  replaces only that team's drivers in the race lineup and keeps the opponent and all guests. On a race
   with results it never moves a driver's points to the opponent: it keeps or rejects such a driver and
   says so. After
   the deadline management corrects a lineup with a reason. Applying never publishes; applied
@@ -390,7 +390,7 @@ continue to block external calls regardless of the worker switch.
 
 ### Linked incident discussions
 
-New disclosures use compact lossless `INC:` references, pairing/leg-first titles, bold labels and
+New disclosures use compact lossless `INC:` references, titles that start with pairing and race, bold labels and
 frozen season year/number/name and matchday context. Technical delivery markers use a small spoiler footer. Already
 captured disclosures keep their exact historical representation, and recovery still requires the
 canonical marker and exact frozen content. See [Incident reporting](Incident-Reporting#readable-disclosure-headers).

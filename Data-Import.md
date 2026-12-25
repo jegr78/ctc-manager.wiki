@@ -19,24 +19,24 @@ Execute is all or nothing. A parse error in any row, an unknown team, an existin
 detected error and the database stays unchanged, including races an overwrite would have replaced.
 
 Imported results are scored with the points table of their matchday's phase. A playoff import that
-names its matchday by label finds or creates that matchday in the playoff phase, so its legs are
+names its matchday by label finds or creates that matchday in the playoff phase, so its races are
 scored and ranked as playoff races. A phase without a race scoring rejects the import.
 
 The import also checks its target before it writes anything. A playoff matchup must belong to the
 selected season, and its two teams must be the teams on every scorecard. A selected matchday must lie in
 the matchup's playoff phase. A playoff matchday is only accepted together with its playoff matchup.
 Every scorecard of a playoff import lists exactly the matchup's two teams, and a sub-team counts for its
-parent team. **Overwrite** never replaces the legs of another playoff matchup on the same matchday.
+parent team. **Overwrite** never replaces the races of another playoff matchup on the same matchday.
 
 Scorecards of the same two teams on one matchday form one pairing, whichever team block comes first.
-The first leg decides the pairing's home team; a later leg that lists the teams the other way round is
-stored as a reversed leg. A re-import in either block order counts as the existing pairing, both for the
+The first race decides the pairing's home team; a later race that lists the teams the other way round is
+stored as a reversed race. A re-import in either block order counts as the existing pairing, both for the
 duplicate warning and for **Overwrite**.
 
 Configured category races keep their stable race ID, frozen pool entry, concrete car, settings
-and effective home team during an overwrite. A single saved leg retains its ownership even
-when incoming team blocks are reversed. Multiple configured legs require an unambiguous
-one-to-one mapping through distinct effective home teams and equal leg counts. Incomplete or
+and effective home team during an overwrite. A single saved race retains its ownership even
+when incoming team blocks are reversed. Multiple configured races require an unambiguous
+one-to-one mapping through distinct effective home teams and equal race counts. Incomplete or
 ambiguous category history rejects the entire import before any deletion or driver creation.
 See [Season car pools](Season-Car-Pools) for selection and consumption rules.
 
@@ -99,7 +99,7 @@ The import accepts only scorecards the result editor would accept, and rejects t
 
 A driver without a roster place in the season gets one with the team they drove for. The import never moves a driver who is already rostered. When a rostered driver starts for a team of another organisation, the lineup row is marked as a guest start; the roster stays as it was.
 
-Overwriting an existing result reuses the legs of that match by home team, so their schedule and race setup stay. A playoff matchup whose legs lie outside the import target rejects the import.
+Overwriting an existing result reuses the races of that match by home team, so their schedule and race setup stay. A playoff matchup whose races lie outside the import target rejects the import.
 
 ### Service Account Setup
 

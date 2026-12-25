@@ -24,7 +24,7 @@ without repairing it or copying private payload text into a finding.
 ## Private reporting in Discord
 
 1. Use `/incidents` in the bound match channel and choose **New report**.
-2. Select the concrete race/leg when there is more than one, then choose **Enter report**.
+2. Select the race when there is more than one, then choose **Enter report**.
 3. Select involved drivers from the concrete race lineup, including guests. Labels show the assigned
    team. Enter replay timestamp, description and optional footage/links. `00:00` and free-text replay
    notation remain valid. The modal accepts 200 replay characters, 4,000 description characters and
@@ -96,7 +96,7 @@ snapshot. Corrections append revisions. Withdrawal retains the case and earlier 
 A team successor does not become the original reporting party. Saved video links are references;
 the manager does not download footage or archive Discord conversations.
 
-Unambiguous results-only imports preserve the existing race and report IDs. Ambiguous leg
+Unambiguous results-only imports preserve the existing race and report IDs. Ambiguous race
 mappings reject the full import before race or driver changes. Protected case relationships
 cannot be silently reassigned or deleted. Open reporting blocks channel archival; archiving a
 closed reporting context preserves its frozen history.
@@ -188,16 +188,16 @@ A restored context remains paused. Fresh review of unresolved ruling work joins 
 receipt and disclosure steps before **Resume delivery** is available. A prior review grant
 is not imported. The bounded worker remains explicitly opt-in; creating a draft never enables it.
 
-New disclosures freeze the visible pairing and concrete race/leg labels before first persistence.
+New disclosures freeze the visible pairing and concrete race labels before first persistence.
 Later team renames or race reordering cannot rewrite that approved public identity. Existing
 schema-10 disclosures retain their original exact format and known delivery evidence.
 
 ## Readable disclosure headers
 
-New disclosure threads start with the pairing and concrete leg, followed by the reporting party
+New disclosure threads start with the pairing and concrete race, followed by the reporting party
 and a compact `INC:` reference. The reference encodes every bit of the canonical UUID and is
 case-sensitive. Its namespace is separate from historical `INC-` references. Full canonical IDs
-and internal race links remain stored; public captions use the frozen season year, number, name, matchday and leg.
+and internal race links remain stored; public captions use the frozen season year, number, name, matchday and race.
 A missing track or date is not invented.
 
 Report labels are bold and complete submitted facts remain in ordered bounded messages. Delivery

@@ -122,7 +122,7 @@ known-ID adoption, bounded active/archived searches and resumption controls.
 Schema 11 adds ruling aggregates, immutable ruling revisions and exact publication attempts.
 All entity tables round-trip, including prior confirmed text, known bot-message IDs, uncertain
 corrections and internal management attribution. New disclosures retain their captured pairing
-and concrete race/leg captions. Schemas 1 through 10 invent neither ruling history nor captions.
+and concrete race captions. Schemas 1 through 10 invent neither ruling history nor captions.
 Preflight validates current and historical confirmation pointers, exact payloads/nonces and
 reserved incident-message identities before wipe. Restored contexts stay paused; unresolved
 ruling work needs fresh remote review before resumption. Previous operational grants reset.
@@ -208,7 +208,7 @@ metadata. Preview and execute reject unsupported or disguised versions before an
 work remains paused and requires the existing fresh review; no historical message is rewritten.
 
 Schema 23 adds the season's drivers per team and three lineup tables: submissions, their immutable
-revisions and the per-leg window decisions, 51 tables in total. Archives through schema 22 restore
+revisions and the per-race window decisions, 51 tables in total. Archives through schema 22 restore
 six drivers per team and no lineup history; an older archive that carries lineup rows or another
 lineup size is rejected before any wipe. Preview and execute check revision numbering, applied
 revisions, request identities, actor reasons and lineup payloads. A restore invalidates open

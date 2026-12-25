@@ -43,12 +43,12 @@ Season
       ├── SeasonPhaseGroup
       ├── Matchday (shared by the groups; per group only in Swiss phases)
       │    └── Match (home team vs away team, walkover, tie-break winner)
-      │         └── Race (leg: track, car, settings)
+      │         └── Race (track, car, settings)
       │              ├── RaceResult (per driver: position, quali, fastest lap)
       │              └── RaceLineup (driver, team, guest flag, PSN ID in this match)
       └── Playoff
            └── PlayoffRound
-                └── PlayoffMatchup (team vs team, legs are Races)
+                └── PlayoffMatchup (team vs team, with its Races)
 ```
 
 ### Teams and Drivers

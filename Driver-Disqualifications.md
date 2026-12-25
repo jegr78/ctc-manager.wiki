@@ -1,6 +1,6 @@
 # Driver disqualifications
 
-A driver disqualification removes race-position points for that race leg. Following drivers advance for race scoring. Qualifying and fastest lap bonuses remain, including those earned by the disqualified driver. The recorded finishing position stays unchanged as evidence.
+A driver disqualification removes race-position points for that race. Following drivers advance for race scoring. Qualifying and fastest lap bonuses remain, including those earned by the disqualified driver. The recorded finishing position stays unchanged as evidence.
 
 For the standard 20/17/14/12 scale, disqualifying P3 gives that driver zero race points and P4 the 14 points for effective P3. Several DSQs advance following drivers by the number of disqualified drivers ahead. Existing unrelated position gaps remain unchanged. Clear a DSQ to restore the race points without changing the saved positions.
 
@@ -12,7 +12,7 @@ For the standard 20/17/14/12 scale, disqualifying P3 gives that driver zero race
 4. Review the separate **Team penalty points** totals. The 2027 rule assigns 20 team penalty points per DSQ, entered manually as part of the team's complete total. A DSQ action never adds, removes or offsets those totals automatically.
 5. Regenerate affected graphics and the public site, then explicitly publish the corrected result.
 
-The Manager immediately recalculates driver points and reaggregates every leg into the match or playoff totals used by standings and subsequent decisions. A decided playoff must be reopened before a DSQ can change its results. The action sends no Discord message and does not rewrite an already generated graphic.
+The Manager immediately recalculates driver points and reaggregates every race into the match or playoff totals used by standings and subsequent decisions. A decided playoff must be reopened before a DSQ can change its results. The action sends no Discord message and does not rewrite an already generated graphic.
 
 The form checks the current revision, complete result fingerprint and management generation. Reload after another manager changes the result, after a restore, or after restarting the application. Correct duplicate or invalid finishing positions before recording a DSQ. Native result edits retain the same driver result and its history.
 

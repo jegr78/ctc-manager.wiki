@@ -54,7 +54,7 @@ use that concrete car. Saving consumes the entire entry for the effective home t
 season. Choosing MR from a combined MR + RR entry also makes its RR members unavailable to
 that home team. Other teams keep their own use of the entry.
 
-The effective home team comes from the return-leg override when present, otherwise the regular
+The effective home team comes from the override of the second race when present, otherwise the regular
 pairing or playoff matchup. Byes consume nothing. Editing the current race excludes its own
 selection, so its member car can change within the same entry. Replacing the entry, explicitly
 clearing both fields, or deleting the race releases the old use.
@@ -72,7 +72,7 @@ their existing concrete-car and track restrictions.
 
 ## Read saved setup
 
-Race details, race lists, result entry and the match/matchday leg summaries show the concrete
+Race details, race lists, result entry and the match/matchday race summaries show the concrete
 one-make car together with the saved pool-entry label. Public matchdays and settings graphics
 show the same context. Long labels wrap, and label text is escaped. An unconfigured draft has
 no empty category placeholder. A pool label never replaces the required concrete car.
@@ -86,9 +86,9 @@ adds no publication action. Calendar events retain their pairing/time/duration f
 ## Preserve selections during results import
 
 CSV and Sheets overwrites preserve configured category race IDs, concrete cars, entries,
-settings and effective home ownership. A single existing leg can be matched even if the
-scorecard lists the teams in reverse order. Return legs require a distinct effective home for
-each saved and incoming leg. Counts and ownership must agree. An ambiguous overwrite rejects
+settings and effective home ownership. A single existing race can be matched even if the
+scorecard lists the teams in reverse order. Races with swapped home teams require a distinct effective home for
+each saved and incoming race. Counts and ownership must agree. An ambiguous overwrite rejects
 the entire import before deleting races or creating drivers; edit those results individually.
 
 ## Backup and audit

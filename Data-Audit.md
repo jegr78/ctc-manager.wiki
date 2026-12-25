@@ -22,7 +22,7 @@ Each finding has four columns:
 
 | Column | Content |
 | ------ | ------- |
-| Record | The affected car, match, leg, matchday, roster place, team, playoff matchup or URL, with its id |
+| Record | The affected car, match, race, matchday, roster place, team, playoff matchup or URL, with its id |
 | Resolution | How the correction can be found (see below) |
 | Evidence | The stored values and their effect on integrity |
 | Proposed correction | Review guidance, including when no repair is needed |
@@ -30,7 +30,7 @@ Each finding has four columns:
 Resolutions:
 
 - **Reconstructible from authoritative data**: the correct value follows from other stored data,
-  for example match totals from the scored legs. Recomputing it is a later action that still
+  for example match totals from the scored races. Recomputing it is a later action that still
   needs a review.
 - **Needs an individual decision**: the data allows more than one correct answer, for example
   which of two matches for the same pairing keeps the results.
@@ -44,10 +44,10 @@ and years are valid and do not appear.
 
 | Section | Checks |
 | ------- | ------ |
-| Stale match and matchup aggregates | Stored totals that differ from the scored legs; stored totals without any scored leg (quick score or legacy); decided matchups whose totals are stale |
+| Stale match and matchup aggregates | Stored totals that differ from the scored races; stored totals without any scored race (quick score or legacy); decided matchups whose totals are stale |
 | Race points inconsistent with their scoring scheme | Stored result points that differ from the phase's current race scoring; shared qualifying positions; walkovers that keep driver results |
-| Pairing and walkover inconsistencies | Several matches of two teams on one matchday, in either orientation; legs whose orientation does not swap the match teams; a match that pairs a team with itself; several byes or several matches without an opponent for one team on a matchday |
-| Phase and group inconsistencies | Matchdays and roster places in a group of another phase; roster places of teams outside the season; matches of teams off the phase roster or outside their group; phases with matches but no roster; matchdays of one phase that share a sort order; matches between two groups; matchdays that still belong to one group although the phase shares them; Swiss rounds without a group; legs on another matchday than their match, in two containers, or outside the playoff's phase |
+| Pairing and walkover inconsistencies | Several matches of two teams on one matchday, in either orientation; races whose orientation does not swap the match teams; a match that pairs a team with itself; several byes or several matches without an opponent for one team on a matchday |
+| Phase and group inconsistencies | Matchdays and roster places in a group of another phase; roster places of teams outside the season; matches of teams off the phase roster or outside their group; phases with matches but no roster; matchdays of one phase that share a sort order; matches between two groups; matchdays that still belong to one group although the phase shares them; Swiss rounds without a group; races on another matchday than their match, in two containers, or outside the playoff's phase |
 | Ambiguous active season | More than one season marked active |
 | Succession collisions and cycles | Succession cycles; successors from another season; several teams replaced by one; replaced teams that still hold a roster place |
 | Playoff winners and advancement | Winners that are not participants; legacy decisions; winners that trail without a reason; winners that did not advance or were replaced in the next slot; slots filled from undecided matchups; decided matchups after undecided ones; wrong round links; shared bracket positions; inconsistent byes and walkovers; the same checks for the way of beaten teams through placement rounds |
@@ -78,7 +78,7 @@ The pairing audit also checks regular-season walkovers. A forfeiting team must b
 
 ## Phase tie-break
 
-The pairing audit reports tied matches without a tie-break winner in a phase with the tie-break, stored tie-break winners that break the rule (no tie, a walkover, a bye, a team outside the match or a phase without the tie-break) and winners that differ from the race winner of the deciding leg. The playoff audit checks tie-break decisions the same way. A decision by tie-break needs no reason. The audit never sets or changes a winner. See [Phase tie-break](Phase-Tie-Break).
+The pairing audit reports tied matches without a tie-break winner in a phase with the tie-break, stored tie-break winners that break the rule (no tie, a walkover, a bye, a team outside the match or a phase without the tie-break) and winners that differ from the winner of the deciding race. The playoff audit checks tie-break decisions the same way. A decision by tie-break needs no reason. The audit never sets or changes a winner. See [Phase tie-break](Phase-Tie-Break).
 
 ## Season lobby rules
 

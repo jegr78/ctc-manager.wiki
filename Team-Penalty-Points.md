@@ -1,6 +1,6 @@
 # Team penalty points
 
-Team penalty points are an additional adjustment to the team score of one race leg. Enter the final driver classification first. It already includes the drivers' retrospective time penalties. The Manager does not change race times or derive numbers from a stewards' ruling.
+Team penalty points are an additional adjustment to the team score of one race. Enter the final driver classification first. It already includes the drivers' retrospective time penalties. The Manager does not change race times or derive numbers from a stewards' ruling.
 
 Under the 2027 rule, one retrospective penalty second equals one team penalty point. Enter each team's complete total. The Manager offsets the two totals, then subtracts the difference from the team with the larger penalty total. Each official team score has a minimum of zero. Driver points stay unchanged.
 
@@ -25,7 +25,7 @@ Corrections require driver results and two participating teams. A bye or walkove
 
 ## Results, imports and publication
 
-The official score immediately updates the parent match and playoff totals used by standings, winners and alltime team statistics. Each leg offsets its own penalties before the legs are added, including legs with reversed home/away teams. Repeated aggregation does not apply a deduction twice.
+The official score immediately updates the parent match and playoff totals used by standings, winners and alltime team statistics. Each race offsets its own penalties before the races are added, including races with reversed home/away teams. Repeated aggregation does not apply a deduction twice.
 
 Later result corrections use the current driver points and retain the saved penalty totals. Results-only CSV/Sheets replacement retains the original race ID when the mapping is unambiguous. An ambiguous replacement is rejected before drivers or results are changed. Permanent history also prevents ordinary deletion, participant reassignment and manual quick-score replacement or conversion to a walkover. Resetting penalties to zero does not remove these protections.
 

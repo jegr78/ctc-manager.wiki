@@ -13,7 +13,7 @@ CTC Manager renders the YouTube trailer of a matchday or playoff round as a 1080
 | Settings | 8 s per race | Laps or race time, pit stops, tyre and fuel wear, refuel speed, initial fuel, time of day, progression, slipstream, mandatory tyres, start type, available tyres and weather |
 | Outro | 5 s | CTC logo, matchday name and "GAME ON!" |
 
-Scenes join with half-second cross-fades. In a phase with groups the pairings, track, car and settings scenes name the group of each pairing. Consecutive legs with identical settings share one race block ("LEGS 1 & 2"). The length follows the number of races: six matches with identical legs give about two minutes. Walkover pairings and byes are left out. Every other pairing must be complete before the trailer can be rendered.
+Scenes join with half-second cross-fades. In a phase with groups the pairings, track, car and settings scenes name the group of each pairing. Consecutive races with identical settings share one race block ("RACES 1 & 2"). The length follows the number of races: six matches with identical races give about two minutes. Walkover pairings and byes are left out. Every other pairing must be complete before the trailer can be rendered.
 
 ## Before the first trailer
 
