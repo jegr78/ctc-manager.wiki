@@ -28,6 +28,16 @@
 - A match can move to another matchday of its phase together with its races, lineups and results. Picks, incidents, penalties, disqualifications, published settings and a Discord channel keep it in place
 - Swiss phases with groups keep separate rounds per group, because each group advances on its own
 
+### Power Rankings
+
+- A season has a stand for Pre Season, every matchday and every round of its playoffs and placement brackets. Open a stand from the list or move with the arrows
+- Sort the teams with the buttons or by dragging, change ratings if needed, then use **Save Rankings**. Downloading the PNG or preparing social media saves too. Every stand can be opened and changed again later
+- Each stand has its own team ratings. A matchday means the state after it. Pre Season holds the ratings the teams start with, and a team that joins later gets its own at the stand before. The season page only shows ratings
+- A stand that is not saved yet starts with the order and ratings of the stand before it, Pre Season with the order of the ratings
+- Team cards show points, record and rating of the same moment. Settings and lineups of MD 2 use the ratings after MD 1, results of MD 2 those after MD 2
+- Each stand shows the teams of its time. A replaced team stays up to the last matchday it played, then its successor takes its place
+- The subtitle is the name of the stand unless you enter another one. Discord posts of a matchday and racecast use the rankings of that matchday
+
 ### Position and record in graphics
 
 - Overview, pairings, schedule, settings, lineup and overlay graphics show position and record from the table before their matchday. You can generate them again after later results.

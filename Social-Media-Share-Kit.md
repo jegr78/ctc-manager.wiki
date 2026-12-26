@@ -10,7 +10,7 @@ The share kit helps you post CTC news on Instagram, Facebook, X, YouTube Communi
 | Results | matchday, section **Graphics** | at least one pairing has a result |
 | Match result | match, section **Social media** | the match has a result |
 | Standings | **Standings** of a regular season phase, without a group selected | the table has teams |
-| Power rankings | **Power Rankings**, button **Social media** below the team order | always; the page uses the order you submitted |
+| Power rankings | **Power Rankings**, button **Social media** below the team order | always; it saves the order of the open stand |
 
 The match result graphics need the team cards of both teams, like the existing match results download.
 
