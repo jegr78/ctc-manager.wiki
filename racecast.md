@@ -23,7 +23,7 @@ Every match page shows its **racecast reference** under Schedule & roles, for ex
 
 racecast can also offer the matches to choose from: CTC Manager lists every match and playoff matchup whose first race starts between 24 hours ago and 14 days ahead, sorted by start, at most 50. A match without a start time is not in the list; load it by its reference.
 
-racecast then lists the races in the order they are played: by start time, races without a start time last. Each race is titled with its own home team, for example "Race 2: VRX vs ADR".
+racecast then lists the races in the order they are played: by start time, races without a start time last. Each race is titled with its own home team, for example "Race 2: VRX vs ADR". The only race of a match has no number.
 
 A bye, a walkover or a match without races has no reference, because there is no race to broadcast.
 

@@ -27,7 +27,7 @@ A whole-match quick score with equal totals is rejected in a phase with the tie-
 
 ## Playoffs
 
-**Determine winner** decides a tied matchup itself and records the reason *Tie-break: winner of race N*. The matchup is marked as decided by tie-break and the winner advances as usual. Setting the tie-break winner manually needs no reason; choosing the other team still does. Reopening a matchup clears the marker.
+**Determine winner** decides a tied matchup itself and records the reason *Tie-break: winner of race N*, or *Tie-break: winner of the race* when the matchup has one race. The matchup is marked as decided by tie-break and the winner advances as usual. Setting the tie-break winner manually needs no reason; choosing the other team still does. Reopening a matchup clears the marker.
 
 ## Where it shows
 

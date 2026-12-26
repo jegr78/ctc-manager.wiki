@@ -10,7 +10,7 @@ Race, match and playoff matchup pages show **Live positions** for each race of a
 
 ## Live positions page
 
-The page lists the drivers of the race's lineup with their team, race position, qualifying position, fastest lap and provisional points. Above the table it shows the race points, the match total and a chat line such as `Provisional: VRX 31 : 27 ADR · Race 1` to copy into Discord or the stream chat.
+The page lists the drivers of the race's lineup with their team, race position, qualifying position, fastest lap and provisional points. Above the table it shows the race points, the match total and a chat line such as `Provisional: VRX 31 : 27 ADR · Race 1` (the number only with several races) to copy into Discord or the stream chat.
 
 ### Modes
 
